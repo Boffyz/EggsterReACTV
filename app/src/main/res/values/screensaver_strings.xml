@@ -2,7 +2,27 @@
 <resources>
     <!-- Extras row -->
     <string name="extras_screensavers_title">Screensavers</string>
-    <string name="extras_screensavers_summary">Flying Through Space, with egg pictures</string>
+    <string name="extras_screensavers_summary">Flying Through Space and 3D Maze, with egg pictures</string>
+
+    <!-- Screensavers list and 3D Maze -->
+    <string name="ss_flying_summary">Egg pictures fly toward you through space</string>
+    <string name="ss_maze_name">3D Maze</string>
+    <string name="ss_maze_summary">Walk a brick maze, with egg pictures along the way</string>
+    <string name="ss_maze_desc">Walk through a maze in first person, like the old Windows screensaver. The pictures you pass are from the app, or your own.</string>
+    <string name="ss_maze_sets_header">Pictures in the maze</string>
+    <string name="ss_maze_speed">Walking speed: %1$d</string>
+    <string name="ss_maze_count">Pictures in the maze: %1$d</string>
+    <string name="ss_maze_picsize">Picture size: %1$d</string>
+    <string name="ss_maze_size_header">Maze size</string>
+    <string name="ss_maze_small">Small</string>
+    <string name="ss_maze_medium">Medium</string>
+    <string name="ss_maze_large">Large</string>
+    <string name="ss_walls_header">Walls</string>
+    <string name="ss_wall_brick">Red bricks</string>
+    <string name="ss_wall_stone">Gray stone</string>
+    <string name="ss_wall_ice">Blue tiles</string>
+    <string name="ss_maze_dream_hint">This opens Android\'s own screensaver settings. Choose 3D Maze (Eggster) there.</string>
+    <string name="ss_maze_dream_label">3D Maze (Eggster)</string>
 
     <!-- Settings screen -->
     <string name="ss_title">Screensavers</string>
@@ -23,8 +43,8 @@
     <string name="ss_rotate_right">Rotate right</string>
     <string name="ss_remove">Remove</string>
     <string name="ss_set_desserts">Desserts (Android dessert pictures)</string>
-    <string name="ss_set_nyandroid">Nyandroid</string>
-    <string name="ss_set_beans">Jellybean</string>
+    <string name="ss_set_nyandroid">Nyandroid (the rainbow cat frames)</string>
+    <string name="ss_set_beans">Jelly bean (the one with a face)</string>
     <string name="ss_set_stars">Stars</string>
     <string name="ss_set_egglogos">Egg logos (every egg\'s icon)</string>
     <string name="ss_set_platlogos">Android platform logos</string>
@@ -54,4 +74,3 @@
     <string name="ss_more_soon">More screensavers coming soon</string>
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
 </resources>
-

@@ -7,12 +7,12 @@ package areeb.xposed.eggster.screensavers;
 final class ScreensaverSettings {
 
     static final int SPEED_MIN = 1;
-    static final int SPEED_MAX = 50;
+    static final int SPEED_MAX = 10;
     static final int SPEED_DEFAULT = 5;
 
     static final int COUNT_MIN = 10;
     static final int COUNT_STEP = 10;
-    static final int COUNT_MAX = 200;
+    static final int COUNT_MAX = 150;
     static final int COUNT_DEFAULT = 60;
 
     static final int SIZE_MIN = 1;
@@ -31,6 +31,21 @@ final class ScreensaverSettings {
     /** The angle slider: 24 steps of 15 degrees (0 to 345). */
     static final int ANGLE_STEP = 15;
     static final int ANGLE_LEVELS = 24;
+
+    // ---- 3D Maze
+    static final int MAZE_SPEED_MIN = 1;
+    static final int MAZE_SPEED_MAX = 10;
+    static final int MAZE_SPEED_DEFAULT = 5;
+    static final int MAZE_COUNT_MIN = 5;
+    static final int MAZE_COUNT_STEP = 5;
+    static final int MAZE_COUNT_MAX = 60;
+    static final int MAZE_COUNT_DEFAULT = 20;
+    /** Maze size: 1 = small, 2 = medium, 3 = large. */
+    static final int MAZE_SIZE_DEFAULT = 2;
+    static final int WALL_BRICK = 0;
+    static final int WALL_STONE = 1;
+    static final int WALL_ICE = 2;
+    static final int WALL_STYLES = 3;
 
     private ScreensaverSettings() {
     }
@@ -67,6 +82,28 @@ final class ScreensaverSettings {
 
     static float angleDegrees(int level) {
         return clamp(level, 0, ANGLE_LEVELS - 1) * ANGLE_STEP;
+    }
+
+    /** How fast the walk is, in blocks per second (a maze cell is two blocks across). */
+    static double mazeWalkSpeed(int level) {
+        return 0.8 + 0.25 * clamp(level, MAZE_SPEED_MIN, MAZE_SPEED_MAX);
+    }
+
+    /** How fast the view turns at corners, in radians per second. */
+    static double mazeTurnSpeed(int level) {
+        return 2.0 + 0.2 * clamp(level, MAZE_SPEED_MIN, MAZE_SPEED_MAX);
+    }
+
+    /** Number of cells along each side of the maze. */
+    static int mazeCells(int sizeLevel) {
+        switch (clamp(sizeLevel, 1, 3)) {
+            case 1:
+                return 9;
+            case 2:
+                return 13;
+            default:
+                return 19;
+        }
     }
 
     static int clampCount(int count) {
