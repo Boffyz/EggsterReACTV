@@ -8,7 +8,7 @@ Eggster ReACTV
 
 Xposed Module for changing Android Easter Eggs, the little interactive thing that shows when you click on android version for 6 times (access it though settings>about device>software information)
 
-supports from **Android GingerBread**, all the way to **Vanilla Ice Cream (Android 15)** with (and without) *Root*
+supports from **Android GingerBread**, all the way to **Cinnamon Bun (Android 17)** and some extras with (and without) *Root*
 
 
 ## But why?
