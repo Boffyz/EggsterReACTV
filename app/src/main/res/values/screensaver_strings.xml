@@ -2,7 +2,7 @@
 <resources>
     <!-- Extras row -->
     <string name="extras_screensavers_title">Screensavers</string>
-    <string name="extras_screensavers_summary">Flying Through Space and 3D Maze, with egg pictures</string>
+    <string name="extras_screensavers_summary">really cool stuff</string>
 
     <!-- Screensavers list and 3D Maze -->
     <string name="ss_flying_summary">Egg pictures fly toward you through space</string>
@@ -73,4 +73,6 @@
     <string name="ss_dream_missing">This phone has no screensaver settings page.</string>
     <string name="ss_more_soon">More screensavers coming soon</string>
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
+</resources>
+e (Eggster)</string>
 </resources>

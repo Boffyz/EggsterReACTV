@@ -26,8 +26,7 @@ public enum Egg {
     FIFTEEN("FIFTEEN", "Vanilla Ice Cream"),
     SIXTEEN("SIXTEEN", "Baklava"),
     SEVENTEEN("SEVENTEEN", "Cinnamon Bun"),
-    LINEAGE("LINEAGE", "LineageOS"); // shown in the Extras section, not in the main list
-
+    LINEAGE("LINEAGE", "LineageOS");
 
     public static int BUILD = Build.VERSION.SDK_INT;
     private String name;
@@ -97,5 +96,8 @@ public enum Egg {
 
     public int getColorRes(Context context) {
         return context.getResources().getIdentifier(getColorId(), "color", "areeb.xposed.eggster");
+    }
+}
+tColorId(), "color", "areeb.xposed.eggster");
     }
 }
