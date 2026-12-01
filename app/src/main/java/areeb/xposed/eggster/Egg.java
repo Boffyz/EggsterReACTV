@@ -94,10 +94,8 @@ public enum Egg {
         return "color_" + id.toLowerCase();
     }
 
-    public int getColorRes(Context context) {
-        return context.getResources().getIdentifier(getColorId(), "color", "areeb.xposed.eggster");
-    }
-}
-tColorId(), "color", "areeb.xposed.eggster");
+            public int getColorRes(Context context) {
+        return context.getResources().getIdentifier(
+                getColorId(), "color", "areeb.xposed.eggster");
     }
 }
