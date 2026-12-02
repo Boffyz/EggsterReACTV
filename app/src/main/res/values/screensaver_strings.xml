@@ -22,6 +22,7 @@
     <string name="ss_wall_stone">Gray stone</string>
     <string name="ss_wall_ice">Blue tiles</string>
     <string name="ss_maze_dream_hint">This opens Android\'s own screensaver settings. Choose 3D Maze (Eggster) there.</string>
+    <string name="ss_more_soon">🚶</string>
     <string name="ss_maze_dream_label">3D Maze (Eggster)</string>
 
     <!-- Settings screen -->
@@ -71,6 +72,6 @@
     <string name="ss_dream_button">Use as my phone\'s screensaver</string>
     <string name="ss_dream_hint">This opens Android\'s own screensaver settings. Choose Flying Through Space (Eggster) there.</string>
     <string name="ss_dream_missing">This phone has no screensaver settings page.</string>
-    <string name="ss_more_soon">More screensavers coming soon</string>
+    <string name="ss_more_soon">🌌</string>
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
 </resources>
