@@ -16,7 +16,7 @@ final class ScreensaverSettings {
     static final int COUNT_DEFAULT = 60;
 
     static final int SIZE_MIN = 1;
-    static final int SIZE_MAX = 5;
+    static final int SIZE_MAX = 10;
     static final int SIZE_DEFAULT = 3;
 
     static final int ROT_MIN = 0;
