@@ -1,5 +1,6 @@
 package areeb.xposed.eggster;
 
+import java.util.Locale;
 import android.content.Context;
 import android.os.Build;
 
@@ -26,7 +27,8 @@ public enum Egg {
     FIFTEEN("FIFTEEN", "Vanilla Ice Cream"),
     SIXTEEN("SIXTEEN", "Baklava"),
     SEVENTEEN("SEVENTEEN", "Cinnamon Bun"),
-    LINEAGE("LINEAGE", "LineageOS");
+    LINEAGE("LINEAGE", "LineageOS"); // shown in the Extras section, not in the main list
+
 
     public static int BUILD = Build.VERSION.SDK_INT;
     private String name;
@@ -79,11 +81,11 @@ public enum Egg {
     }
 
     public String getPackage() {
-        return "areeb.xposed.eggster.eggs." + getId().toLowerCase() + ".PlatLogoActivity";
+        return "areeb.xposed.eggster.eggs." + getId().toLowerCase(Locale.ROOT) + ".PlatLogoActivity";
     }
 
     public String getDrawableId() {
-        return "logo_" + id.toLowerCase();
+        return "logo_" + id.toLowerCase(Locale.ROOT);
     }
 
     public int getDrawableRes(Context context) {
@@ -91,11 +93,10 @@ public enum Egg {
     }
 
     public String getColorId() {
-        return "color_" + id.toLowerCase();
+        return "color_" + id.toLowerCase(Locale.ROOT);
     }
 
-            public int getColorRes(Context context) {
-        return context.getResources().getIdentifier(
-                getColorId(), "color", "areeb.xposed.eggster");
+    public int getColorRes(Context context) {
+        return context.getResources().getIdentifier(getColorId(), "color", "areeb.xposed.eggster");
     }
 }
