@@ -139,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void handleActivation() {
         if (!PreferenceManager.isModuleActive()) {
-            Snackbar snackbar = Snackbar.make(eggList, "Xposed Module isn't enabled", Snackbar.LENGTH_INDEFINITE);
+            Snackbar snackbar = Snackbar.make(eggList, R.string.xposed_not_enabled, Snackbar.LENGTH_INDEFINITE);
             PackageManager packageManager = getPackageManager();
 
             final Intent intent = new Intent("de.robv.android.xposed.installer.OPEN_SECTION");
@@ -152,7 +152,7 @@ public class MainActivity extends AppCompatActivity {
             boolean isIntentSafe = activities.size() > 0;
 
             if (isIntentSafe) {
-                snackbar.setAction("Enable", new View.OnClickListener() {
+                snackbar.setAction(R.string.xposed_enable, new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         startActivity(intent);
@@ -168,21 +168,15 @@ public class MainActivity extends AppCompatActivity {
         final PreferenceManager pref = new PreferenceManager(this);
         if(isAppInstalled("tk.wasdennnoch.androidn_ify") && !pref.hasWarned()){
             AlertDialog.Builder alert = new AlertDialog.Builder(this);
-            alert.setTitle("Warning");
-            alert.setMessage("Android N-ify module detected!\n\nEggster is incompatible with above module" +
-                    " as they both target modification of Easter Egg and conflicts arise when that happens." +
-                    " And honestly, who loves conflicts? Even more disturbing is the fact the switch turning the" +
-                    " Easter Egg modification in N-ify module is currently broken (probably only on Marshmallow because" +
-                    " of the incompatibility of XSharedPreferences). So, you'll have to DISABLE it completely in" +
-                    " order for Eggster to work. Let's just cross our fingers and hope the issue resolves" +
-                    " soon.");
-            alert.setPositiveButton("IDK", new DialogInterface.OnClickListener() {
+            alert.setTitle(R.string.warn_title);
+            alert.setMessage(R.string.warn_message);
+            alert.setPositiveButton(R.string.warn_idk, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialogInterface, int i) {
                     pref.setWarned(false);
                 }
             });
-            alert.setNegativeButton("Got it!", new DialogInterface.OnClickListener() {
+            alert.setNegativeButton(R.string.warn_got_it, new DialogInterface.OnClickListener() {
                 @Override
                 public void onClick(DialogInterface dialogInterface, int i) {
                     pref.setWarned(true);
@@ -214,6 +208,30 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    /** The "Language" row in the About dialog: pick the app's language (see Languages). */
+    private void setupLanguageRow(View root, final android.app.Dialog dialog) {
+        final TextView row = (TextView) root.findViewById(R.id.languageRow);
+        row.setText(getString(R.string.lang_row, areeb.xposed.eggster.Languages.currentLabel(this)));
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle(R.string.lang_dialog_title)
+                        .setSingleChoiceItems(areeb.xposed.eggster.Languages.labels(MainActivity.this),
+                                areeb.xposed.eggster.Languages.currentIndex(),
+                                new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(android.content.DialogInterface picker, int which) {
+                                        picker.dismiss();
+                                        dialog.dismiss();
+                                        areeb.xposed.eggster.Languages.apply(which); // recreates the screen
+                                    }
+                                })
+                        .show();
+            }
+        });
     }
 
     private void showAbout() {
@@ -256,6 +274,7 @@ public class MainActivity extends AppCompatActivity {
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
         dialog.setContentView(root);
         dialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels, FrameLayout.LayoutParams.WRAP_CONTENT);
+        setupLanguageRow(root, dialog);
         dialog.show();
     }
 
@@ -281,7 +300,7 @@ public class MainActivity extends AppCompatActivity {
         view.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View view) {
-                Toast.makeText(getApplicationContext(), c.description, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), MainActivity.this.getString(c.descriptionRes), Toast.LENGTH_SHORT).show();
                 return false;
             }
         });
@@ -306,7 +325,7 @@ public class MainActivity extends AppCompatActivity {
                 try {
                     startActivity(i);
                 } catch (ActivityNotFoundException ane) {
-                    Toast.makeText(getApplicationContext(), "No app can handle it! Oooh!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), R.string.no_app_handles, Toast.LENGTH_SHORT).show();
                 }
             }
         });

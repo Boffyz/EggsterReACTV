@@ -3,28 +3,27 @@ package areeb.xposed.eggster.ui.list;
 import areeb.xposed.eggster.R;
 
 public class Contact {
-    public String url, description;
-    public int resId;
+    public String url;
+    public int descriptionRes, resId;
 
-    public Contact(String url, String description, int resId) {
+    public Contact(String url, int descriptionRes, int resId) {
         this.url = url;
-        this.description = description;
+        this.descriptionRes = descriptionRes;
         this.resId = resId;
     }
 
     public static Contact[] getContacts() {
         Contact[] contacts = {
-                new Contact("https://github.com/Boffyz/EggsterReACTV",
-                        "Source Code (this fork)", R.drawable.ic_git),          // this app's github source
+                new Contact("https://github.com/Boffyz/something",
+                        R.string.contact_source_fork, R.drawable.ic_git),          // Github (fork)
                 new Contact("https://boffy.neocities.org",
-                        "my website :3", R.drawable.ic_website),              // my website :3
+                        R.string.contact_website, R.drawable.ic_website),              // Personal website
                 new Contact("https://github.com/iamareebjamal/eggster_xposed",
-                        "original project source", R.drawable.ic_git),                 // source code
-                new Contact("https://xdaforums.com/t/xposed-eggster-3-replace-easter-eggs-on-your-android.3826805/",
-                        "original thread", R.drawable.ic_xda),            // original xda thread
+                        R.string.contact_original, R.drawable.ic_git),                 // Github (upstream)
+                new Contact("http://forum.xda-developers.com/xposed/modules/xposed-eggster-1-2-replace-easter-eggs-t2758583",
+                        R.string.contact_xda, R.drawable.ic_xda),            // XDA
         };
 
         return contacts;
     }
 }
-
