@@ -1,9 +1,6 @@
 Eggster ReACTV
 ==============
 <p align="center">
-	<img src="https://img.shields.io/badge/Xposed-green?style=social&logo=android" alt="meowscarada" width="1000" />  
-<p align="center">
-  
 ![Alt text](ic_web.png?raw=true "Logo")
 
 Xposed Module for changing Android Easter Eggs, the little interactive thing that shows when you click on android version for 6 times (access it though settings>about device>software information)
