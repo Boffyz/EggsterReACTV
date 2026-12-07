@@ -18,6 +18,9 @@ the original repo only had a few easter eggs+i wanted to learn how to make Andro
 
 no, it can **work without root**
 
+> [!NOTE]
+> Root is required for replacing the easter eggs, if you **don't have root**, you can *simply preview them*
+
 > [!CAUTION]
 > If you don't have Root yet want to Root your Phone, please bear in mind that Rooting comes with a number of risks and "downsides"
 
