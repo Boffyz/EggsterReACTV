@@ -37,6 +37,14 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         setTheme(R.style.AppTheme_NoActionBar);
         super.onCreate(savedInstanceState);
+        // Earlier versions switched the whole app's language. Clear that once: the language now
+        // only applies to the Screensavers (and the About text).
+        final android.content.SharedPreferences langPrefs = getSharedPreferences("language_prefs", MODE_PRIVATE);
+        if (!langPrefs.getBoolean("app_locale_reset", false)) {
+            langPrefs.edit().putBoolean("app_locale_reset", true).apply();
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    androidx.core.os.LocaleListCompat.getEmptyLocaleList());
+        }
         setContentView(R.layout.activity_main);
 
         handleOldPreferences();
@@ -57,6 +65,11 @@ public class MainActivity extends AppCompatActivity {
         View extrasFooter = getLayoutInflater().inflate(R.layout.extras_footer, eggList, false);
         eggList.addFooterView(extrasFooter, null, false);
         setupExtrasLineage(extrasFooter, eggAdapter);
+        final android.content.Context chosen = areeb.xposed.eggster.Languages.wrap(this);
+        ((TextView) extrasFooter.findViewById(R.id.extras_screensavers_title_text))
+                .setText(chosen.getString(R.string.extras_screensavers_title));
+        ((TextView) extrasFooter.findViewById(R.id.extras_screensavers_summary_text))
+                .setText(chosen.getString(R.string.extras_screensavers_summary));
         extrasFooter.findViewById(R.id.extras_screensavers).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -210,23 +223,25 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    /** The "Language" row in the About dialog: pick the app's language (see Languages). */
+    /** The "Screensaver language" row in the About dialog (see Languages). */
     private void setupLanguageRow(View root, final android.app.Dialog dialog) {
+        final android.content.Context chosen = areeb.xposed.eggster.Languages.wrap(this);
         final TextView row = (TextView) root.findViewById(R.id.languageRow);
-        row.setText(getString(R.string.lang_row, areeb.xposed.eggster.Languages.currentLabel(this)));
+        row.setText(chosen.getString(R.string.lang_row, areeb.xposed.eggster.Languages.currentLabel(chosen)));
         row.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(R.string.lang_dialog_title)
-                        .setSingleChoiceItems(areeb.xposed.eggster.Languages.labels(MainActivity.this),
-                                areeb.xposed.eggster.Languages.currentIndex(),
+                        .setTitle(chosen.getString(R.string.lang_dialog_title))
+                        .setSingleChoiceItems(areeb.xposed.eggster.Languages.labels(chosen),
+                                areeb.xposed.eggster.Languages.currentIndex(MainActivity.this),
                                 new android.content.DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(android.content.DialogInterface picker, int which) {
                                         picker.dismiss();
                                         dialog.dismiss();
-                                        areeb.xposed.eggster.Languages.apply(which); // recreates the screen
+                                        areeb.xposed.eggster.Languages.apply(MainActivity.this, which);
+                                        recreate(); // refreshes the Screensavers row; reopen About to see it
                                     }
                                 })
                         .show();
@@ -274,6 +289,8 @@ public class MainActivity extends AppCompatActivity {
         dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
         dialog.setContentView(root);
         dialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels, FrameLayout.LayoutParams.WRAP_CONTENT);
+        ((TextView) root.findViewById(R.id.aboutTv)).setText(
+                areeb.xposed.eggster.Languages.wrap(this).getString(R.string.app_about));
         setupLanguageRow(root, dialog);
         dialog.show();
     }
@@ -300,7 +317,7 @@ public class MainActivity extends AppCompatActivity {
         view.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View view) {
-                Toast.makeText(getApplicationContext(), MainActivity.this.getString(c.descriptionRes), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), areeb.xposed.eggster.Languages.wrap(MainActivity.this).getString(c.descriptionRes), Toast.LENGTH_SHORT).show();
                 return false;
             }
         });

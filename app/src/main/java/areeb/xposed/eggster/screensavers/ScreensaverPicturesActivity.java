@@ -28,6 +28,23 @@ import areeb.xposed.eggster.R;
 /** "My pictures": add images from the phone, turn each one 90 degrees, or remove it. */
 public class ScreensaverPicturesActivity extends AppCompatActivity {
 
+    // The Screensavers pages use the language chosen in the picker (see Languages)
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(areeb.xposed.eggster.Languages.wrap(newBase));
+    }
+
+    @Override
+    public void applyOverrideConfiguration(android.content.res.Configuration overrideConfiguration) {
+        final android.content.Context base = getBaseContext();
+        if (overrideConfiguration != null && base != null) {
+            final int uiMode = overrideConfiguration.uiMode;
+            overrideConfiguration.setTo(base.getResources().getConfiguration());
+            overrideConfiguration.uiMode = uiMode;
+        }
+        super.applyOverrideConfiguration(overrideConfiguration);
+    }
+
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private LinearLayout listContainer;
     private TextView emptyView;

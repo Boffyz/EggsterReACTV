@@ -1,19 +1,22 @@
 package areeb.xposed.eggster;
 
 import android.content.Context;
-
-import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.os.LocaleListCompat;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
 
 import java.util.Locale;
 
 /**
- * The languages the app can be switched to from the About dialog. Index 0 is "System default";
- * the others are named in their own language, so they can be found even if the app is in a
- * language you can't read. To add a language: add it here, in res/xml/locales_config.xml, and
- * add a res/values-XX/ folder with the translated text.
+ * The language of the Screensavers pages (the rest of the app stays as it is). The choice is saved
+ * here, and each Screensavers page wraps its context with wrap() so its text comes from that
+ * language. Index 0 is "System default"; the other languages are named in their own language.
+ *
+ * To add a language: add it below, then add a res/values-XX/ folder with the translated text.
  */
 public final class Languages {
+
+    private static final String FILE = "language_prefs";
+    private static final String KEY = "screensaver_language";
 
     /** Language tags, in the same order as the labels ("" means follow the system). */
     private static final String[] TAGS = {"", "en", "az", "ru"};
@@ -21,6 +24,10 @@ public final class Languages {
     private static final String[] NAMES = {null, "English", "Az\u0259rbaycanca", "\u0420\u0443\u0441\u0441\u043a\u0438\u0439"};
 
     private Languages() {
+    }
+
+    private static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
     /** The names shown in the picker. */
@@ -33,18 +40,11 @@ public final class Languages {
         return labels;
     }
 
-    /** Which entry of labels() is in use right now. */
-    public static int currentIndex() {
-        final LocaleListCompat locales = AppCompatDelegate.getApplicationLocales();
-        if (locales.isEmpty()) {
-            return 0;
-        }
-        final Locale locale = locales.get(0);
-        if (locale == null) {
-            return 0;
-        }
+    /** Which entry of labels() is chosen. */
+    public static int currentIndex(Context context) {
+        final String tag = prefs(context).getString(KEY, "");
         for (int i = 1; i < TAGS.length; i++) {
-            if (TAGS[i].equals(locale.getLanguage())) {
+            if (TAGS[i].equals(tag)) {
                 return i;
             }
         }
@@ -52,13 +52,24 @@ public final class Languages {
     }
 
     public static String currentLabel(Context context) {
-        return labels(context)[currentIndex()];
+        return labels(context)[currentIndex(context)];
     }
 
-    /** Switches the app to the language at that index. The screen is recreated in the new language. */
-    public static void apply(int index) {
-        AppCompatDelegate.setApplicationLocales(index <= 0 || index >= TAGS.length
-                ? LocaleListCompat.getEmptyLocaleList()
-                : LocaleListCompat.forLanguageTags(TAGS[index]));
+    /** Saves the choice. Screens must be recreated to show it. */
+    public static void apply(Context context, int index) {
+        prefs(context).edit()
+                .putString(KEY, index <= 0 || index >= TAGS.length ? "" : TAGS[index])
+                .apply();
+    }
+
+    /** A context whose text comes from the chosen language (or the same one if "System default"). */
+    public static Context wrap(Context base) {
+        final String tag = prefs(base).getString(KEY, "");
+        if (tag.isEmpty()) {
+            return base;
+        }
+        final Configuration config = new Configuration(base.getResources().getConfiguration());
+        config.setLocale(new Locale(tag));
+        return base.createConfigurationContext(config);
     }
 }

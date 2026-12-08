@@ -29,6 +29,23 @@ import areeb.xposed.eggster.R;
 /** The Screensavers page: choose what flies, tune the animation, preview it, set it as the phone's screensaver. */
 public class FlyingSettingsActivity extends AppCompatActivity {
 
+    // The Screensavers pages use the language chosen in the picker (see Languages)
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(areeb.xposed.eggster.Languages.wrap(newBase));
+    }
+
+    @Override
+    public void applyOverrideConfiguration(android.content.res.Configuration overrideConfiguration) {
+        final android.content.Context base = getBaseContext();
+        if (overrideConfiguration != null && base != null) {
+            final int uiMode = overrideConfiguration.uiMode;
+            overrideConfiguration.setTo(base.getResources().getConfiguration());
+            overrideConfiguration.uiMode = uiMode;
+        }
+        super.applyOverrideConfiguration(overrideConfiguration);
+    }
+
     private ScreensaverPrefs prefs;
     private FlyingView preview;
     private TextView speedLabel;

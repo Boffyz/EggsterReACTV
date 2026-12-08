@@ -86,12 +86,14 @@
                 android:paddingRight="10dp">
 
             <TextView
+                    android:id="@+id/extras_screensavers_title_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/extras_screensavers_title"
                     android:textSize="15sp"/>
 
             <TextView
+                    android:id="@+id/extras_screensavers_summary_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/extras_screensavers_summary"

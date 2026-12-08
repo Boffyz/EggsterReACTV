@@ -23,6 +23,23 @@ import areeb.xposed.eggster.R;
 /** The 3D Maze page: choose the pictures, the speed, the size of the maze and the walls; preview it. */
 public class MazeSettingsActivity extends AppCompatActivity {
 
+    // The Screensavers pages use the language chosen in the picker (see Languages)
+    @Override
+    protected void attachBaseContext(android.content.Context newBase) {
+        super.attachBaseContext(areeb.xposed.eggster.Languages.wrap(newBase));
+    }
+
+    @Override
+    public void applyOverrideConfiguration(android.content.res.Configuration overrideConfiguration) {
+        final android.content.Context base = getBaseContext();
+        if (overrideConfiguration != null && base != null) {
+            final int uiMode = overrideConfiguration.uiMode;
+            overrideConfiguration.setTo(base.getResources().getConfiguration());
+            overrideConfiguration.uiMode = uiMode;
+        }
+        super.applyOverrideConfiguration(overrideConfiguration);
+    }
+
     private MazePrefs prefs;
     private MazeView preview;
     private TextView speedLabel;

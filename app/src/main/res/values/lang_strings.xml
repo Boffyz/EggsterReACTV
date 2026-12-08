@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="lang_row">Language: %1$s</string>
+    <string name="lang_row">Screensaver language: %1$s</string>
     <string name="lang_system">System default</string>
-    <string name="lang_dialog_title">Language</string>
+    <string name="lang_dialog_title">Screensaver language</string>
     <string name="xposed_not_enabled">Xposed Module isn\'t enabled</string>
     <string name="xposed_enable">Enable</string>
     <string name="no_app_handles">No app can handle it! Oooh!</string>
