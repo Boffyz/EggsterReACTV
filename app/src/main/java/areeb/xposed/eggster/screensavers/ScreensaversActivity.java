@@ -16,21 +16,18 @@ import areeb.xposed.eggster.R;
 /** The Screensavers page: a list of the screensavers; tap one to preview it and change its settings. */
 public class ScreensaversActivity extends AppCompatActivity {
 
-    // The Screensavers pages use the language chosen in the picker (see Languages)
-    @Override
-    protected void attachBaseContext(android.content.Context newBase) {
-        super.attachBaseContext(areeb.xposed.eggster.Languages.wrap(newBase));
-    }
+    // The Screensavers pages show the language chosen in About (see Languages)
+    private android.content.res.Resources localizedResources;
 
     @Override
-    public void applyOverrideConfiguration(android.content.res.Configuration overrideConfiguration) {
-        final android.content.Context base = getBaseContext();
-        if (overrideConfiguration != null && base != null) {
-            final int uiMode = overrideConfiguration.uiMode;
-            overrideConfiguration.setTo(base.getResources().getConfiguration());
-            overrideConfiguration.uiMode = uiMode;
+    public android.content.res.Resources getResources() {
+        if (getBaseContext() == null) {
+            return super.getResources(); // still starting up
         }
-        super.applyOverrideConfiguration(overrideConfiguration);
+        if (localizedResources == null) {
+            localizedResources = areeb.xposed.eggster.Languages.localize(super.getResources(), this);
+        }
+        return localizedResources;
     }
 
     @Override
@@ -44,27 +41,6 @@ public class ScreensaversActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_title);
         }
-
-        final TextView languageRow = (TextView) findViewById(R.id.hub_language);
-        languageRow.setText(getString(R.string.lang_row, Languages.currentLabel(this)));
-        languageRow.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                new AlertDialog.Builder(ScreensaversActivity.this)
-                        .setTitle(R.string.lang_dialog_title)
-                        .setSingleChoiceItems(Languages.labels(ScreensaversActivity.this),
-                                Languages.currentIndex(ScreensaversActivity.this),
-                                new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface picker, int which) {
-                                        picker.dismiss();
-                                        Languages.apply(ScreensaversActivity.this, which);
-                                        recreate(); // shows the page in the new language
-                                    }
-                                })
-                        .show();
-            }
-        });
 
         findViewById(R.id.hub_flying).setOnClickListener(new View.OnClickListener() {
             @Override

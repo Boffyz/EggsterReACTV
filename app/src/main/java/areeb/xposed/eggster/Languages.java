@@ -3,6 +3,7 @@ package areeb.xposed.eggster;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 
 import java.util.Locale;
 
@@ -33,7 +34,7 @@ public final class Languages {
     /** The names shown in the picker. */
     public static String[] labels(Context context) {
         final String[] labels = new String[TAGS.length];
-        labels[0] = context.getString(R.string.lang_system);
+        labels[0] = text(context, R.string.lang_system);
         for (int i = 1; i < labels.length; i++) {
             labels[i] = NAMES[i];
         }
@@ -62,14 +63,25 @@ public final class Languages {
                 .apply();
     }
 
-    /** A context whose text comes from the chosen language (or the same one if "System default"). */
-    public static Context wrap(Context base) {
-        final String tag = prefs(base).getString(KEY, "");
+    /**
+     * Resources whose text comes from the chosen language (the same object if "System default").
+     * Built straight from the app's own files with the language forced, so it doesn't depend on the
+     * phone's per-app language handling.
+     */
+    @SuppressWarnings("deprecation")
+    public static Resources localize(Resources base, Context context) {
+        final String tag = prefs(context).getString(KEY, "");
         if (tag.isEmpty()) {
             return base;
         }
-        final Configuration config = new Configuration(base.getResources().getConfiguration());
+        final Configuration config = new Configuration(base.getConfiguration());
         config.setLocale(new Locale(tag));
-        return base.createConfigurationContext(config);
+        return new Resources(base.getAssets(), base.getDisplayMetrics(), config);
+    }
+
+    /** One piece of text in the chosen language. */
+    public static String text(Context context, int resId, Object... args) {
+        final Resources resources = localize(context.getResources(), context);
+        return args.length == 0 ? resources.getString(resId) : resources.getString(resId, args);
     }
 }

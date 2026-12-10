@@ -45,6 +45,15 @@ public class MainActivity extends AppCompatActivity {
             androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
                     androidx.core.os.LocaleListCompat.getEmptyLocaleList());
         }
+        if (langPrefs.getBoolean("reopen_about", false)) {
+            langPrefs.edit().remove("reopen_about").apply();
+            getWindow().getDecorView().post(new Runnable() {
+                @Override
+                public void run() {
+                    showAbout(); // so the new language is visible right away
+                }
+            });
+        }
         setContentView(R.layout.activity_main);
 
         handleOldPreferences();
@@ -65,11 +74,10 @@ public class MainActivity extends AppCompatActivity {
         View extrasFooter = getLayoutInflater().inflate(R.layout.extras_footer, eggList, false);
         eggList.addFooterView(extrasFooter, null, false);
         setupExtrasLineage(extrasFooter, eggAdapter);
-        final android.content.Context chosen = areeb.xposed.eggster.Languages.wrap(this);
         ((TextView) extrasFooter.findViewById(R.id.extras_screensavers_title_text))
-                .setText(chosen.getString(R.string.extras_screensavers_title));
+                .setText(areeb.xposed.eggster.Languages.text(MainActivity.this, R.string.extras_screensavers_title));
         ((TextView) extrasFooter.findViewById(R.id.extras_screensavers_summary_text))
-                .setText(chosen.getString(R.string.extras_screensavers_summary));
+                .setText(areeb.xposed.eggster.Languages.text(MainActivity.this, R.string.extras_screensavers_summary));
         extrasFooter.findViewById(R.id.extras_screensavers).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -225,15 +233,14 @@ public class MainActivity extends AppCompatActivity {
 
     /** The "Screensaver language" row in the About dialog (see Languages). */
     private void setupLanguageRow(View root, final android.app.Dialog dialog) {
-        final android.content.Context chosen = areeb.xposed.eggster.Languages.wrap(this);
         final TextView row = (TextView) root.findViewById(R.id.languageRow);
-        row.setText(chosen.getString(R.string.lang_row, areeb.xposed.eggster.Languages.currentLabel(chosen)));
+        row.setText(areeb.xposed.eggster.Languages.text(MainActivity.this, R.string.lang_row, areeb.xposed.eggster.Languages.currentLabel(MainActivity.this)));
         row.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(chosen.getString(R.string.lang_dialog_title))
-                        .setSingleChoiceItems(areeb.xposed.eggster.Languages.labels(chosen),
+                        .setTitle(areeb.xposed.eggster.Languages.text(MainActivity.this, R.string.lang_dialog_title))
+                        .setSingleChoiceItems(areeb.xposed.eggster.Languages.labels(MainActivity.this),
                                 areeb.xposed.eggster.Languages.currentIndex(MainActivity.this),
                                 new android.content.DialogInterface.OnClickListener() {
                                     @Override
@@ -241,7 +248,14 @@ public class MainActivity extends AppCompatActivity {
                                         picker.dismiss();
                                         dialog.dismiss();
                                         areeb.xposed.eggster.Languages.apply(MainActivity.this, which);
-                                        recreate(); // refreshes the Screensavers row; reopen About to see it
+                                        getSharedPreferences("language_prefs", MODE_PRIVATE).edit()
+                                                .putBoolean("reopen_about", true).apply();
+                                        // proof: the language's name and the word "Screensavers" in that language
+                                        Toast.makeText(getApplicationContext(),
+                                                areeb.xposed.eggster.Languages.currentLabel(MainActivity.this) + ": "
+                                                        + areeb.xposed.eggster.Languages.text(MainActivity.this, R.string.ss_title),
+                                                Toast.LENGTH_LONG).show();
+                                        recreate(); // refreshes the Screensavers row, then About reopens
                                     }
                                 })
                         .show();
@@ -290,7 +304,7 @@ public class MainActivity extends AppCompatActivity {
         dialog.setContentView(root);
         dialog.getWindow().setLayout(getResources().getDisplayMetrics().widthPixels, FrameLayout.LayoutParams.WRAP_CONTENT);
         ((TextView) root.findViewById(R.id.aboutTv)).setText(
-                areeb.xposed.eggster.Languages.wrap(this).getString(R.string.app_about));
+                areeb.xposed.eggster.Languages.text(this, R.string.app_about));
         setupLanguageRow(root, dialog);
         dialog.show();
     }
@@ -317,7 +331,7 @@ public class MainActivity extends AppCompatActivity {
         view.setOnLongClickListener(new View.OnLongClickListener() {
             @Override
             public boolean onLongClick(View view) {
-                Toast.makeText(getApplicationContext(), areeb.xposed.eggster.Languages.wrap(MainActivity.this).getString(c.descriptionRes), Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), areeb.xposed.eggster.Languages.text(MainActivity.this, c.descriptionRes), Toast.LENGTH_SHORT).show();
                 return false;
             }
         });
