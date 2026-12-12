@@ -15,13 +15,19 @@ public class Contact {
     public static Contact[] getContacts() {
         Contact[] contacts = {
                 new Contact("https://github.com/Boffyz/something",
-                        R.string.contact_source_fork, R.drawable.ic_git),          // Github (fork)
+                        R.string.contact_source_fork, R.drawable.ic_git),
                 new Contact("https://boffy.neocities.org",
-                        R.string.contact_website, R.drawable.ic_website),              // Personal website
+                        R.string.contact_website, R.drawable.ic_website),
                 new Contact("https://github.com/iamareebjamal/eggster_xposed",
-                        R.string.contact_original, R.drawable.ic_git),                 // Github (upstream)
+                        R.string.contact_original, R.drawable.ic_git),
                 new Contact("http://forum.xda-developers.com/xposed/modules/xposed-eggster-1-2-replace-easter-eggs-t2758583",
-                        R.string.contact_xda, R.drawable.ic_xda),            // XDA
+                        R.string.contact_xda, R.drawable.ic_xda),
+        };
+
+        return contacts;
+    }
+}
+         R.string.contact_xda, R.drawable.ic_xda),            // XDA
         };
 
         return contacts;

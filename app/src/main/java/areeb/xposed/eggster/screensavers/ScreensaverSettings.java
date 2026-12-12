@@ -7,16 +7,16 @@ package areeb.xposed.eggster.screensavers;
 final class ScreensaverSettings {
 
     static final int SPEED_MIN = 1;
-    static final int SPEED_MAX = 10;
+    static final int SPEED_MAX = 30;
     static final int SPEED_DEFAULT = 5;
 
     static final int COUNT_MIN = 10;
-    static final int COUNT_STEP = 10;
-    static final int COUNT_MAX = 150;
+    static final int COUNT_STEP = 5;
+    static final int COUNT_MAX = 200;
     static final int COUNT_DEFAULT = 60;
 
     static final int SIZE_MIN = 1;
-    static final int SIZE_MAX = 5;
+    static final int SIZE_MAX = 20;
     static final int SIZE_DEFAULT = 3;
 
     static final int ROT_MIN = 0;
@@ -34,11 +34,11 @@ final class ScreensaverSettings {
 
     // ---- 3D Maze
     static final int MAZE_SPEED_MIN = 1;
-    static final int MAZE_SPEED_MAX = 10;
+    static final int MAZE_SPEED_MAX = 20;
     static final int MAZE_SPEED_DEFAULT = 5;
     static final int MAZE_COUNT_MIN = 5;
     static final int MAZE_COUNT_STEP = 5;
-    static final int MAZE_COUNT_MAX = 60;
+    static final int MAZE_COUNT_MAX = 100;
     static final int MAZE_COUNT_DEFAULT = 20;
     /** Maze size: 1 = small, 2 = medium, 3 = large. */
     static final int MAZE_SIZE_DEFAULT = 2;

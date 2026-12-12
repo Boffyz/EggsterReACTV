@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+	<!-- necəsən? :3 -->
     <string name="extras_screensavers_title">Ekran qoruyucular</string>
     <string name="extras_screensavers_summary">Kosmosda uçuş və 3D Labirint, Easter Egg şəkilləri ilə</string>
+    
     <string name="ss_flying_summary">Şəkillər kosmosda sizə doğru uçur</string>
     <string name="ss_maze_name">3D Labirint</string>
     <string name="ss_maze_summary">Kərpic labirintdə gəzinti, yol boyu şəkillərlə</string>
+    
     <string name="ss_maze_desc">Köhnə Windows ekran qoruyucusu kimi, labirintdə birinci şəxsin gözü ilə gəzin. Rastlaşdığınız şəkillər tətbiqdən və ya sizin öz şəkillərinizdir.</string>
     <string name="ss_maze_sets_header">Labirintdəki şəkillər</string>
     <string name="ss_maze_speed">Yeriş sürəti: %1$d</string>
@@ -20,6 +23,7 @@
     <string name="ss_wall_ice">Mavi plitə</string>
     <string name="ss_maze_dream_hint">Android-in öz ekran qoruyucu ayarları açılacaq. Orada «3D Labirint (Eggster)» seçin.</string>
     <string name="ss_maze_dream_label">3D Labirint (Eggster)</string>
+    
     <string name="ss_title">Ekran qoruyucular</string>
     <string name="ss_saver_name">Kosmosda uçuş</string>
     <string name="ss_saver_desc">Klassik «kosmosda uçuş» ekran qoruyucusu, ancaq ulduzlar əvəzinə bu tətbiqdəki istənilən şəkillər uça bilər. Nəyin uçacağını seçin, burada önizləyin, sonra telefonunuzun ekran qoruyucusu kimi istifadə edin.</string>
@@ -38,8 +42,8 @@
     <string name="ss_rotate_right">Sağa çevir</string>
     <string name="ss_remove">Sil</string>
     <string name="ss_set_desserts">Desertlər (Android desert şəkilləri)</string>
-    <string name="ss_set_nyandroid">Nyandroid (göy qurşağı pişiyinin kadrları)</string>
-    <string name="ss_set_beans">Jele lobya (üzü olan)</string>
+    <string name="ss_set_nyandroid">Nyandroid (ICS android)</string>
+    <string name="ss_set_beans">JellyBean</string>
     <string name="ss_set_stars">Ulduzlar</string>
     <string name="ss_set_egglogos">Easter Egg loqoları (hər birinin ikonu)</string>
     <string name="ss_set_platlogos">Android platforma loqoları</string>
@@ -66,6 +70,6 @@
     <string name="ss_dream_button">Telefonun ekran qoruyucusu kimi istifadə et</string>
     <string name="ss_dream_hint">Android-in öz ekran qoruyucu ayarları açılacaq. Orada «Kosmosda uçuş (Eggster)» seçin.</string>
     <string name="ss_dream_missing">Bu telefonda ekran qoruyucu ayarları səhifəsi yoxdur.</string>
-    <string name="ss_more_soon">Tezliklə yeni ekran qoruyucular gələcək</string>
+    <string name="ss_more_soon">🇦🇿</string>
     <string name="ss_dream_label">Kosmosda uçuş (Eggster)</string>
 </resources>
