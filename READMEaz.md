@@ -49,7 +49,7 @@ Claude-un köməyi ilə (üzürlü sayın)
 
 ## Səhv (bug) tapdınız, nə etməlisiniz?
 
-Issue açın (nə sual var ki).
+Issue açın (github hesabınız varsa).
 
 Zəhmət olmasa, aşağıdakı məlumatları qeyd edin:
 
