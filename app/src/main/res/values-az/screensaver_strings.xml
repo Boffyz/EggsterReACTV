@@ -6,7 +6,7 @@
     
     <string name="ss_flying_summary">Şəkillər kosmosda sizə doğru uçur</string>
     <string name="ss_maze_name">3D Labirint</string>
-    <string name="ss_maze_summary">Kərpic labirintdə gəzinti, yol boyu şəkillərlə</string>
+    <string name="ss_maze_summary">Labirintdə gəzinti, yol boyu şəkillərlə</string>
     
     <string name="ss_maze_desc">Köhnə Windows ekran qoruyucusu kimi, labirintdə birinci şəxsin gözü ilə gəzin. Rastlaşdığınız şəkillər tətbiqdən və ya sizin öz şəkillərinizdir.</string>
     <string name="ss_maze_sets_header">Labirintdəki şəkillər</string>
