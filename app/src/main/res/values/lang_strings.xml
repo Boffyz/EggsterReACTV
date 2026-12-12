@@ -13,8 +13,8 @@
     <string name="menu_about_phone">About Phone</string>
     <string name="menu_licences">Licences</string>
     <string name="menu_about">About</string>
-    <string name="contact_source_fork">Source Code (this fork)</string>
-    <string name="contact_website">Website (Boffy)</string>
-    <string name="contact_original">Original project</string>
-    <string name="contact_xda">XDA (original thread)</string>
+    <string name="contact_source_fork">Source Code</string>
+    <string name="contact_website">my website :3</string>
+    <string name="contact_original">fork source</string>
+    <string name="contact_xda">original xda thread</string>
 </resources>
