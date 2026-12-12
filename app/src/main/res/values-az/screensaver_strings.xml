@@ -2,7 +2,7 @@
 <resources>
 	<!-- necəsən? :3 -->
     <string name="extras_screensavers_title">Ekran qoruyucular</string>
-    <string name="extras_screensavers_summary">Kosmosda uçuş və 3D Labirint, Easter Egg şəkilləri ilə</string>
+    <string name="extras_screensavers_summary">qəşəng şeylər</string>
     
     <string name="ss_flying_summary">Şəkillər kosmosda sizə doğru uçur</string>
     <string name="ss_maze_name">3D Labirint</string>
