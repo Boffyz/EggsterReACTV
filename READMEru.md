@@ -1,71 +1,66 @@
 
 # Eggster ReACTV
+==============
 
 <p align="center">
 
 ![Alt text](ic_web.png?raw=true "Logo")
 
-Android Easter Egg-lərini dəyişdirmək üçün Xposed modulu. Bunlar Android versiyasının üzərinə 6 dəfə kliklədikdə görünən kiçik interaktiv sürprizlərdir (Parametrlər > Cihaz haqqında > Proqram təminatı məlumatları bölməsindən daxil ola bilərsiniz).
+Xposed-модуль для изменения Android Easter Egg — небольших интерактивных пасхалок, которые появляются после 6 нажатий на версию Android (Настройки > Сведения об устройстве > Сведения о ПО).
 
-**Android GingerBread** versiyasından başlayaraq **Cinnamon Bun (Android 17)** versiyasına qədər dəstəkləyir. Həmçinin Root ilə və Root olmadan istifadə edilə bilən əlavə funksiyalar da mövcuddur.
+Поддерживаются версии начиная с **Android GingerBread** и заканчивая **Cinnamon Bun (Android 17)**, а также несколько дополнительных функций, работающих как с *Root*, так и без него.
 
-## privet?
+## Но зачем?
 
-Orijinal repozitoriyada cəmi bir neçə Easter Egg var idi + mən də Android Root/Xposed tətbiqlərinin hazırlanmasını öyrənmək istəyirdim :3
+В оригинальном репозитории было всего несколько Easter Egg + мне самому хотелось научиться создавать Android-приложения с Root/Xposed :3
 
-## Bu tətbiqin işləməsi üçün Root/Xposed lazımdır?
+## Нужен ли Root/Xposed для работы приложения?
 
-Xeyr, **Root olmadan da işləyə bilər**.
+Нет, оно может **работать и без Root**.
 
 > [!NOTE]
-> Easter Egg-ləri dəyişdirmək üçün Root tələb olunur. Əgər **Root girişiniz yoxdursa**, onları sadəcə *öncədən izləyə bilərsiniz*.
+> Root необходим для замены Easter Egg. Если у вас **нет Root-доступа**, вы всё равно можете просто *просматривать их*.
 
 > [!CAUTION]
-> Hələ Root əldə etməmisinizsə, amma telefonunuzu Root etmək istəyirsinizsə, nəzərə alın ki, Root prosesinin müəyyən riskləri və mənfi tərəfləri var.
+> Если у вас ещё нет Root, но вы хотите получить его на своём телефоне, имейте в виду, что Rooting сопряжён с определёнными рисками и недостатками.
 
-## Necə?
+## Как?
 
-Claude-un köməyi ilə (bağışlayın)
+С помощью Claude (простите).
 
-## vibecoded AI zibili >>>:((((
+## vibecoded AI-помойка >>>:((((
 
 *👍*
 
-## Haradan yükləmək olar?
+## Где скачать?
 
-**qardaş**
+**братан**
 
-## Ekran görüntüləri?
+## Скриншоты?
 
 <p align="center">
-	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261124-100816_Eggster.png" width="280" />
-	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261129-162728_Eggster.png" width="280" />
-	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261124-100823_Eggster.png" width="280" />
-	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261124-100831_Eggster.png" width="280" />
-	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261124-100837_Eggster.png" width="280" />
 	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261129-162627_Eggster.png" width="280" />
 	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261124-100856_Eggster.png" width="280" />
 	<img src="https://github.com/Boffyz/EggsterReACTV/blob/master/screenshots/Screenshot_20261124-100909_Eggster.png" width="280" />
 
-## Səhv (bug) tapdınız, nə etməlisiniz?
+## Нашли баг? Что делать?
 
-Issue açın (nə sual var ki).
+Создайте Issue (ну а что ещё?).
 
-Zəhmət olmasa, aşağıdakı məlumatları qeyd edin:
+Пожалуйста, укажите:
 
-- **Android versiyası**
-- **Cihazın modeli**
-- **Dünən nə yemisiniz**
-- **Xposed (LSPosed/Vector) framework versiyası**
-- **Problemi təkrarlamaq üçün atılan addımlar**
-- **Müvafiq log faylları**
-- **Ən sevdiyiniz ev heyvanı**
+- **Версию Android**
+- **Модель устройства**
+- **Что вы ели вчера**
+- **Версию Xposed (LSPosed/Vector) Framework**
+- **Шаги для воспроизведения проблемы**
+- **Соответствующие логи**
+- **Вашу любимую породу кошек**
 
-(Xahiş edirəm, sadəcə *"işləmir"* yazıb keçməyin 😭)
+(Пожалуйста, не пишите просто *«не работает»*, не выносите мне мозг 😭)
 
-## Əla layihədir! Necə dəstək ola bilərəm?
+## Классный проект! Как я могу его поддержать?
 
-Təşəkkürlər! Hazırda Buy Me a Coffee/Ko-fi (və ya Azərbaycandansınızsa kofe.al) səhifəsi açmaq planım yoxdur. Çünki düzünü desəm, şəxsi bank hesabı/debet kartı açmaq üçün hələ qanuni yaş həddinə çatmamışam.
+Спасибо! На данный момент я не планирую создавать страницу на Buy Me a Coffee/Ko-fi (или kofe.al, если вы из Азербайджана), потому что, честно говоря, я ещё не достиг возраста, необходимого для открытия личного банковского счёта/получения дебетовой карты.
 
-Amma bu layihəyə Star verə və ya bu fork edilmiş layihəyə hansı funksiyaları əlavə etməli olduğum barədə təklif
-lərinizi yaza bilərsiniz :)
+Но вы можете поставить Star этому проекту или оставить предложение о том, какие функции стоит добавить в этот форк :) 
