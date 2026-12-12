@@ -27,12 +27,4 @@ public class Contact {
         return contacts;
     }
 }
-     R.string.contact_xda, R.drawable.ic_xda),
-        };
 
-        return contacts;
-    }
-}
-contacts;
-    }
-}
