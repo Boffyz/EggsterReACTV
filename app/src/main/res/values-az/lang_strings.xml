@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lang_row">Ekran qoruyucu dili: %1$s</string>
+    <string name="lang_system">Sistem dili</string>
+    <string name="lang_dialog_title">Ekran qoruyucu dili</string>
+    <string name="contact_source_fork">Mənbə kodu (bu fork)</string>
+    <string name="contact_website">Vebsayt (Boffy)</string>
+    <string name="contact_original">Orijinal layihə</string>
+    <string name="contact_xda">XDA (orijinal mövzu)</string>
+</resources>

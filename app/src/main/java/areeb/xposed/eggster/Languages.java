@@ -65,10 +65,9 @@ public final class Languages {
 
     /**
      * Resources whose text comes from the chosen language (the same object if "System default").
-     * Built straight from the app's own files with the language forced, so it doesn't depend on the
-     * phone's per-app language handling.
+     * Made with Android's own createConfigurationContext, with the language forced, so it doesn't
+     * depend on the phone's per-app language handling and doesn't touch the rest of the app.
      */
-    @SuppressWarnings("deprecation")
     public static Resources localize(Resources base, Context context) {
         final String tag = prefs(context).getString(KEY, "");
         if (tag.isEmpty()) {
@@ -76,7 +75,7 @@ public final class Languages {
         }
         final Configuration config = new Configuration(base.getConfiguration());
         config.setLocale(new Locale(tag));
-        return new Resources(base.getAssets(), base.getDisplayMetrics(), config);
+        return context.createConfigurationContext(config).getResources();
     }
 
     /** One piece of text in the chosen language. */
