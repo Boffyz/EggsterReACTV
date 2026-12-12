@@ -1,6 +1,5 @@
 
 # Eggster ReACTV
-==============
 
 <p align="center">
 
