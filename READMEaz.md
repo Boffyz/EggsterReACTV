@@ -7,7 +7,7 @@
 
 Android Easter Egg-lərini dəyişdirmək üçün Xposed modulu. Bunlar Android versiyasının üzərinə 6 dəfə kliklədikdə görünən kiçik interaktiv sürprizlərdir (Parametrlər > Cihaz haqqında > Proqram təminatı/məlumatları bölməsindən daxil ola bilərsiniz).
 
-**Android GingerBread** versiyasından başlayaraq **Cinnamon Bun (Android 17)** versiyasına qədər dəstəkləyir. Həmçinin Root ilə Root olmadan istifadə edilə bilən əlavə funksiyalar da mövcuddur.
+**Android GingerBread (Android 2.3.7)** versiyasından başlayaraq **Cinnamon Bun (Android 17)** versiyasına qədər dəstəkləyir. Həmçinin Root ilə Root olmadan istifadə edilə bilən əlavə funksiyalar da mövcuddur.
 
 ## Bəs niyə?
 
