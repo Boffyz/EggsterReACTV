@@ -51,7 +51,7 @@
             android:id="@+id/languageRow"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/dialog_bg"
+            android:background="@color/colorPrimary"
             android:clickable="true"
             android:foreground="?attr/selectableItemBackground"
             android:gravity="center"
