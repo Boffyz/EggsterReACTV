@@ -16,7 +16,7 @@
                 android:value="true"/>
         <meta-data
                 android:name="xposeddescription"
-                android:value="Replace Easter Eggs present in Settings Menu to any of the available ones."/>
+                android:value="Replace Easter Eggs present in Settings Menu to any of the available ones with earlier android easter eggs."/>
         <meta-data
                 android:name="xposedscope"
                 android:resource="@array/xposed_scope"/>

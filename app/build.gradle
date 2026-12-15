@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace 'areeb.xposed.eggster'
+    namespace 'Boffyz.xposed.EggsterReACTV'
     compileSdk 36
 
     defaultConfig {
-        applicationId "areeb.xposed.eggster"
+        applicationId "Boffyz.xposed.EggsterReACTV"
         minSdk 21
         targetSdk 34
         versionCode 12
