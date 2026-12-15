@@ -1,4 +1,4 @@
-package Boffyz.xposed.EggsterReACTV;
+package areeb.xposed.eggster;
 
 import java.util.Locale;
 import android.content.Context;
