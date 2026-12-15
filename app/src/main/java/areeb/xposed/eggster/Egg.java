@@ -1,4 +1,4 @@
-package areeb.xposed.eggster;
+package Boffyz.xposed.EggsterReACTV;
 
 import java.util.Locale;
 import android.content.Context;
@@ -27,7 +27,7 @@ public enum Egg {
     FIFTEEN("FIFTEEN", "Vanilla Ice Cream"),
     SIXTEEN("SIXTEEN", "Baklava"),
     SEVENTEEN("SEVENTEEN", "Cinnamon Bun"),
-    LINEAGE("LINEAGE", "LineageOS"); // shown in the Extras section, not in the main list
+    LINEAGE("LINEAGE", "LineageOS");
 
 
     public static int BUILD = Build.VERSION.SDK_INT;
