@@ -204,7 +204,7 @@
         </activity>
 
         <provider
-                android:authorities="areeb.xposed.eggster"
+                android:authorities="Boffyz.xposed.EggsterReACTV"
                 android:name=".preferences.XPreferenceProvider"
                 android:exported="true"/>
         <!-- Oreo octopus aquarium, ported from AOSP -->
@@ -367,7 +367,7 @@
 
         <provider
                 android:name="androidx.core.content.FileProvider"
-                android:authorities="areeb.xposed.eggster.fileprovider"
+                android:authorities="Boffyz.xposed.EggsterReACTV.fileprovider"
                 android:exported="false"
                 android:grantUriPermissions="true">
             <meta-data

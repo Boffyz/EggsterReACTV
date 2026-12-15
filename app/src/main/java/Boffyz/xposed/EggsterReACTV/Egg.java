@@ -1,4 +1,4 @@
-package areeb.xposed.eggster;
+package Boffyz.xposed.EggsterReACTV;
 
 import java.util.Locale;
 import android.content.Context;
@@ -81,7 +81,7 @@ public enum Egg {
     }
 
     public String getPackage() {
-        return "areeb.xposed.eggster.eggs." + getId().toLowerCase(Locale.ROOT) + ".PlatLogoActivity";
+        return "Boffyz.xposed.EggsterReACTV.eggs." + getId().toLowerCase(Locale.ROOT) + ".PlatLogoActivity";
     }
 
     public String getDrawableId() {
@@ -89,7 +89,7 @@ public enum Egg {
     }
 
     public int getDrawableRes(Context context) {
-        return context.getResources().getIdentifier(getDrawableId(), "drawable", "areeb.xposed.eggster");
+        return context.getResources().getIdentifier(getDrawableId(), "drawable", "Boffyz.xposed.EggsterReACTV");
     }
 
     public String getColorId() {
@@ -97,6 +97,6 @@ public enum Egg {
     }
 
     public int getColorRes(Context context) {
-        return context.getResources().getIdentifier(getColorId(), "color", "areeb.xposed.eggster");
+        return context.getResources().getIdentifier(getColorId(), "color", "Boffyz.xposed.EggsterReACTV");
     }
 }

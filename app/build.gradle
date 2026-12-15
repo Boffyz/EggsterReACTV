@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace 'areeb.xposed.eggster'
+    namespace 'Boffyz.xposed.EggsterReACTV'
     compileSdk 36
 
     defaultConfig {

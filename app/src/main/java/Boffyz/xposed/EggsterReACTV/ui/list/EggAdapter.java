@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.ui.list;
+package Boffyz.xposed.EggsterReACTV.ui.list;
 
 import android.content.Context;
 import android.content.Intent;
@@ -12,9 +12,9 @@ import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-import areeb.xposed.eggster.Egg;
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.preferences.PreferenceManager;
+import Boffyz.xposed.EggsterReACTV.Egg;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.preferences.PreferenceManager;
 
 import java.util.ArrayList;
 
@@ -92,7 +92,7 @@ public class EggAdapter extends ArrayAdapter<Egg> {
             public void onClick(View view) {
                 context.startActivity(new Intent(Intent.ACTION_MAIN).setFlags(
                         Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-                        .setClassName("areeb.xposed.eggster",
+                        .setClassName("Boffyz.xposed.EggsterReACTV",
                                 egg.getPackage()));
             }
         });

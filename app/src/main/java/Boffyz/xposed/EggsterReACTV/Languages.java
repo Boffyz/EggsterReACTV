@@ -1,4 +1,4 @@
-package areeb.xposed.eggster;
+package Boffyz.xposed.EggsterReACTV;
 
 import android.content.Context;
 import android.content.SharedPreferences;

@@ -1,6 +1,6 @@
-package areeb.xposed.eggster.ui.list;
+package Boffyz.xposed.EggsterReACTV.ui.list;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class Contact {
     public String url;

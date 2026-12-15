@@ -1,11 +1,11 @@
-package areeb.xposed.eggster;
+package Boffyz.xposed.EggsterReACTV;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 
-import areeb.xposed.eggster.ui.MainActivity;
+import Boffyz.xposed.EggsterReACTV.ui.MainActivity;
 
 /**
  * Decides where the back button goes from inside an egg screen:
@@ -20,7 +20,7 @@ import areeb.xposed.eggster.ui.MainActivity;
 public final class EggNav {
 
     /** Added by the Xposed hook when it opens an egg; carried along to every later stage. */
-    public static final String EXTRA_FROM_SETTINGS = "areeb.xposed.eggster.FROM_SETTINGS";
+    public static final String EXTRA_FROM_SETTINGS = "Boffyz.xposed.EggsterReACTV.FROM_SETTINGS";
 
     private EggNav() {
     }
