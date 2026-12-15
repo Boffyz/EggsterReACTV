@@ -25,7 +25,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-            <areeb.xposed.eggster.screensavers.FlyingView
+            <Boffyz.xposed.EggsterReACTV.screensavers.FlyingView
                     android:id="@+id/preview"
                     android:layout_width="match_parent"
                     android:layout_height="220dp"/>
