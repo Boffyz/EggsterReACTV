@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.pie;
+package Boffyz.xposed.EggsterReACTV.eggs.pie;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.animation.TimeAnimator;
 import android.app.Activity;

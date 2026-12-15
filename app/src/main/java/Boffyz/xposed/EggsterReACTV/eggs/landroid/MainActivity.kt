@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.landroid
+package Boffyz.xposed.EggsterReACTV.eggs.landroid
 
-import areeb.xposed.eggster.EggNav
+import Boffyz.xposed.EggsterReACTV.EggNav
 import android.content.Intent
 
 import android.content.res.Resources

@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;

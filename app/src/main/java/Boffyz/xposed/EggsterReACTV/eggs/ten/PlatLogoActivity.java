@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.ten;
+package Boffyz.xposed.EggsterReACTV.eggs.ten;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.animation.ObjectAnimator;
 import android.animation.TimeAnimator;
@@ -44,7 +44,7 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 import org.json.JSONObject;
 

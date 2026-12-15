@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.utils;
+package Boffyz.xposed.EggsterReACTV.utils;
 
 
 /*
@@ -27,7 +27,7 @@ import android.os.Build;
 import android.util.AttributeSet;
 import android.view.InflateException;
 import android.view.animation.Interpolator;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 /**
  * An interpolator that can traverse a Path that extends from <code>Point</code>

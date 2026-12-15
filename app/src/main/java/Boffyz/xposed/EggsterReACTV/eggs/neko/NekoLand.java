@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.neko;
+package Boffyz.xposed.EggsterReACTV.eggs.neko;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.Manifest;
 import android.app.ActionBar;
@@ -48,8 +48,8 @@ import androidx.core.content.FileProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.eggs.neko.PrefState.PrefsListener;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.eggs.neko.PrefState.PrefsListener;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -296,7 +296,7 @@ public class NekoLand extends Activity implements PrefsListener {
                 OutputStream os = new FileOutputStream(png);
                 bitmap.compress(Bitmap.CompressFormat.PNG, 0, os);
                 os.close();
-                Uri uri = FileProvider.getUriForFile(this, "areeb.xposed.eggster.fileprovider", png);
+                Uri uri = FileProvider.getUriForFile(this, "Boffyz.xposed.EggsterReACTV.fileprovider", png);
                 Intent intent = new Intent(Intent.ACTION_SEND);
                 intent.putExtra(Intent.EXTRA_STREAM, uri);
                 intent.putExtra(Intent.EXTRA_SUBJECT, cat.getName());

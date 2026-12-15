@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.neko;
+package Boffyz.xposed.EggsterReACTV.eggs.neko;
 
-import static areeb.xposed.eggster.eggs.neko.Cat.PURR;
-import static areeb.xposed.eggster.eggs.neko.NekoLand.CHAN_ID;
+import static Boffyz.xposed.EggsterReACTV.eggs.neko.Cat.PURR;
+import static Boffyz.xposed.EggsterReACTV.eggs.neko.NekoLand.CHAN_ID;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -32,7 +32,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 import java.util.List;
 import java.util.Random;

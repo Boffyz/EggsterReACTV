@@ -1,6 +1,6 @@
-package areeb.xposed.eggster.eggs.n;
+package Boffyz.xposed.EggsterReACTV.eggs.n;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -17,8 +17,8 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.utils.PathInterpolator;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.utils.PathInterpolator;
 
 public class PlatLogoActivity extends Activity {
     FrameLayout mLayout;
@@ -75,8 +75,8 @@ public class PlatLogoActivity extends Activity {
 
                         startActivity(new Intent(Intent.ACTION_MAIN).setFlags(
                                 Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-                                .setClassName("areeb.xposed.eggster",
-                                        "areeb.xposed.eggster.eggs.mm.MLandActivity"));
+                                .setClassName("Boffyz.xposed.EggsterReACTV",
+                                        "Boffyz.xposed.EggsterReACTV.eggs.mm.MLandActivity"));
                         finish();
                         return true;
                     }

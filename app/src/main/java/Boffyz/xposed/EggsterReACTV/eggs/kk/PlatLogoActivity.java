@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.kk;
+package Boffyz.xposed.EggsterReACTV.eggs.kk;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -33,7 +33,7 @@ import android.widget.FrameLayout;
 import android.widget.FrameLayout.LayoutParams;
 import android.widget.ImageView;
 import android.widget.TextView;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class PlatLogoActivity extends Activity {
     static final int BGCOLOR = 0xffed1d24;
@@ -151,8 +151,8 @@ public class PlatLogoActivity extends Activity {
             public boolean onLongClick(View v) {
                 startActivity(new Intent(Intent.ACTION_MAIN).setFlags(
                         Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-                        .setClassName("areeb.xposed.eggster",
-                                "areeb.xposed.eggster.eggs.kk.DessertCase"));
+                        .setClassName("Boffyz.xposed.EggsterReACTV",
+                                "Boffyz.xposed.EggsterReACTV.eggs.kk.DessertCase"));
                 finish();
                 return true;
             }

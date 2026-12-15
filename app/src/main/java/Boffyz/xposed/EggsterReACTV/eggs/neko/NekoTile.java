@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.neko;
+package Boffyz.xposed.EggsterReACTV.eggs.neko;
 
 import android.content.Intent;
 import android.service.quicksettings.Tile;
 import android.service.quicksettings.TileService;
 import android.util.Log;
 
-import areeb.xposed.eggster.eggs.neko.PrefState.PrefsListener;
+import Boffyz.xposed.EggsterReACTV.eggs.neko.PrefState.PrefsListener;
 
 public class NekoTile extends TileService implements PrefsListener {
 

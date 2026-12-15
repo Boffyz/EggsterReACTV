@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.lineage.squid;
+package Boffyz.xposed.EggsterReACTV.eggs.lineage.squid;
 
 import android.animation.TimeAnimator;
 import android.content.Context;
@@ -36,7 +36,7 @@ import androidx.annotation.Nullable;
 import androidx.dynamicanimation.animation.SpringAnimation;
 import androidx.dynamicanimation.animation.FloatValueHolder;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class OctopusDrawable extends Drawable {
     private static final float BASE_SCALE = 100f;

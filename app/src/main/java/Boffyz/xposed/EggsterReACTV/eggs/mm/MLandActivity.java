@@ -1,6 +1,6 @@
-package areeb.xposed.eggster.eggs.mm;
+package Boffyz.xposed.EggsterReACTV.eggs.mm;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 import android.content.Intent;
 
 import android.app.Activity;
@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
 import android.widget.ImageView;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class MLandActivity extends Activity {
     MLand mLand;

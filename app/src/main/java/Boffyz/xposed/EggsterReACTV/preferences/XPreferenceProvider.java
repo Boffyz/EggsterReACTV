@@ -1,6 +1,6 @@
-package areeb.xposed.eggster.preferences;
+package Boffyz.xposed.EggsterReACTV.preferences;
 
-import areeb.xposed.eggster.EggsPoached;
+import Boffyz.xposed.EggsterReACTV.EggsPoached;
 import com.crossbowffs.remotepreferences.RemotePreferenceProvider;
 
 public class XPreferenceProvider extends RemotePreferenceProvider {

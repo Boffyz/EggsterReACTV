@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.ten
+package Boffyz.xposed.EggsterReACTV.eggs.ten
 
 import android.content.Context
 import android.graphics.Bitmap

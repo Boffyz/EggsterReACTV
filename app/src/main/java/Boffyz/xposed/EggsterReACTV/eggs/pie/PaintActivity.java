@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.pie;
+package Boffyz.xposed.EggsterReACTV.eggs.pie;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 import android.content.Intent;
 
 import static android.view.MotionEvent.ACTION_CANCEL;
@@ -38,7 +38,7 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.Magnifier;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 import java.util.Arrays;
 import java.util.stream.IntStream;

@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.neko;
+package Boffyz.xposed.EggsterReACTV.eggs.neko;
 
 import android.content.Context;
 import android.content.SharedPreferences;

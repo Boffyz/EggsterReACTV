@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.eggs.lp;
+package Boffyz.xposed.EggsterReACTV.eggs.lp;
 
 import android.annotation.TargetApi;
 import android.content.Context;
@@ -15,8 +15,8 @@ import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.utils.Misc;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.utils.Misc;
 import android.animation.TimeAnimator;
 
 import java.util.ArrayList;

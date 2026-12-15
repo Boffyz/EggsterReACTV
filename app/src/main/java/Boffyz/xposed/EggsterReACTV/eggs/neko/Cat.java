@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.neko;
+package Boffyz.xposed.EggsterReACTV.eggs.neko;
 
-import static areeb.xposed.eggster.eggs.neko.NekoLand.CHAN_ID;
+import static Boffyz.xposed.EggsterReACTV.eggs.neko.NekoLand.CHAN_ID;
 
 import android.app.Notification;
 import android.app.PendingIntent;
@@ -35,7 +35,7 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.Icon;
 import android.os.Bundle;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 import java.io.ByteArrayOutputStream;
 import java.lang.reflect.InvocationTargetException;
@@ -49,8 +49,8 @@ public class Cat extends Drawable {
 
     public static final boolean ALL_CATS_IN_ONE_CONVERSATION = true;
 
-    public static final String GLOBAL_SHORTCUT_ID = "areeb.xposed.eggster.eggs.neko:allcats";
-    public static final String SHORTCUT_ID_PREFIX = "areeb.xposed.eggster.eggs.neko:cat:";
+    public static final String GLOBAL_SHORTCUT_ID = "Boffyz.xposed.EggsterReACTV.eggs.neko:allcats";
+    public static final String SHORTCUT_ID_PREFIX = "Boffyz.xposed.EggsterReACTV.eggs.neko:cat:";
 
     private Random mNotSoRandom;
     private Bitmap mBitmap;

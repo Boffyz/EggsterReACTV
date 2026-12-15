@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 /** The pictures the screensaver can fly: sets of images that already live inside the app. */
 public final class SpriteLibrary {

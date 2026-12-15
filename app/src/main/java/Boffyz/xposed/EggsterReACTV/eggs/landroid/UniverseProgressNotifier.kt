@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.landroid
+package Boffyz.xposed.EggsterReACTV.eggs.landroid
 
-import areeb.xposed.eggster.R
+import Boffyz.xposed.EggsterReACTV.R
 
 import android.app.Notification
 import android.app.NotificationChannel

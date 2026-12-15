@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.pie
+package Boffyz.xposed.EggsterReACTV.eggs.pie
 
 import android.content.Context
 import android.transition.Transition

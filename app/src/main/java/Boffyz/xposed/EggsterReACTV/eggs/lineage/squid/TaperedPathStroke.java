@@ -15,7 +15,7 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.lineage.squid;
+package Boffyz.xposed.EggsterReACTV.eggs.lineage.squid;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;

@@ -1,13 +1,13 @@
-package areeb.xposed.eggster.eggs.lp;
+package Boffyz.xposed.EggsterReACTV.eggs.lp;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 import android.content.Intent;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.TextView;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 
 public class LLandActivity extends Activity {

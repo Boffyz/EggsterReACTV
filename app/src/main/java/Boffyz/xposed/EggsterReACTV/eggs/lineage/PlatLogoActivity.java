@@ -4,9 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-package areeb.xposed.eggster.eggs.lineage;
+package Boffyz.xposed.EggsterReACTV.eggs.lineage;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.animation.TimeAnimator;
 import android.app.Activity;
@@ -28,8 +28,8 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.eggs.lineage.squid.Ocquarium;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.eggs.lineage.squid.Ocquarium;
 
 public class PlatLogoActivity extends Activity {
     private FrameLayout mLayout;

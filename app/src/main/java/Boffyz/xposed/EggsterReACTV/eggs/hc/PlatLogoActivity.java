@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.hc;
+package Boffyz.xposed.EggsterReACTV.eggs.hc;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 import android.content.Intent;
 
 import android.app.Activity;
@@ -24,7 +24,7 @@ import android.os.Bundle;
 import android.view.MotionEvent;
 import android.widget.ImageView;
 import android.widget.Toast;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class PlatLogoActivity extends Activity {
     Toast mToast;

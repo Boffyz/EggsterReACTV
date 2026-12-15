@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.app.Activity;
 import android.os.Build;

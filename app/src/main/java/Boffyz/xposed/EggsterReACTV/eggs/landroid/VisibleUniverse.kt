@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.landroid
+package Boffyz.xposed.EggsterReACTV.eggs.landroid
 
 import android.os.Build
 import androidx.compose.foundation.layout.Spacer

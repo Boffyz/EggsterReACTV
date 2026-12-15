@@ -19,9 +19,9 @@
 *  Contact: jamal.areeb@gmail.com
 */
 
-package areeb.xposed.eggster.eggs.jb;
+package Boffyz.xposed.EggsterReACTV.eggs.jb;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -36,7 +36,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class PlatLogoActivity extends Activity {
     final Handler mHandler = new Handler();
@@ -117,8 +117,8 @@ public class PlatLogoActivity extends Activity {
             public boolean onLongClick(View v) {
                 startActivity(new Intent(Intent.ACTION_MAIN).setFlags(
                         Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-                        .setClassName("areeb.xposed.eggster",
-                                "areeb.xposed.eggster.eggs.jb.BeanBag"));
+                        .setClassName("Boffyz.xposed.EggsterReACTV",
+                                "Boffyz.xposed.EggsterReACTV.eggs.jb.BeanBag"));
                 finish();
                 return true;
             }

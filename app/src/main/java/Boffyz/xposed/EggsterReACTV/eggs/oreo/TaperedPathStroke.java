@@ -12,7 +12,7 @@
  * permissions and limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.oreo;
+package Boffyz.xposed.EggsterReACTV.eggs.oreo;
 
 import android.graphics.Canvas;
 import android.graphics.Paint;

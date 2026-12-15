@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -24,7 +24,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import java.util.Set;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 /** The Screensavers page: choose what flies, tune the animation, preview it, set it as the phone's screensaver. */
 public class FlyingSettingsActivity extends AppCompatActivity {
@@ -38,7 +38,7 @@ public class FlyingSettingsActivity extends AppCompatActivity {
             return super.getResources(); // still starting up
         }
         if (localizedResources == null) {
-            localizedResources = areeb.xposed.eggster.Languages.localize(super.getResources(), this);
+            localizedResources = Boffyz.xposed.EggsterReACTV.Languages.localize(super.getResources(), this);
         }
         return localizedResources;
     }

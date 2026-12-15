@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -23,7 +23,7 @@ import androidx.appcompat.widget.Toolbar;
 import java.io.File;
 import java.util.List;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 /** "My pictures": add images from the phone, turn each one 90 degrees, or remove it. */
 public class ScreensaverPicturesActivity extends AppCompatActivity {
@@ -37,7 +37,7 @@ public class ScreensaverPicturesActivity extends AppCompatActivity {
             return super.getResources(); // still starting up
         }
         if (localizedResources == null) {
-            localizedResources = areeb.xposed.eggster.Languages.localize(super.getResources(), this);
+            localizedResources = Boffyz.xposed.EggsterReACTV.Languages.localize(super.getResources(), this);
         }
         return localizedResources;
     }

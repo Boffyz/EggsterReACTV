@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.ten
+package Boffyz.xposed.EggsterReACTV.eggs.ten
 
-import areeb.xposed.eggster.EggNav
+import Boffyz.xposed.EggsterReACTV.EggNav
 import android.content.Intent
 
 import android.app.Activity
@@ -39,7 +39,7 @@ import android.widget.GridLayout
 
 import java.util.Random
 
-import areeb.xposed.eggster.R
+import Boffyz.xposed.EggsterReACTV.R
 
 const val TAG = "Quares"
 

@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -10,8 +10,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import areeb.xposed.eggster.Languages;
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.Languages;
+import Boffyz.xposed.EggsterReACTV.R;
 
 /** The Screensavers page: a list of the screensavers; tap one to preview it and change its settings. */
 public class ScreensaversActivity extends AppCompatActivity {
@@ -25,7 +25,7 @@ public class ScreensaversActivity extends AppCompatActivity {
             return super.getResources(); // still starting up
         }
         if (localizedResources == null) {
-            localizedResources = areeb.xposed.eggster.Languages.localize(super.getResources(), this);
+            localizedResources = Boffyz.xposed.EggsterReACTV.Languages.localize(super.getResources(), this);
         }
         return localizedResources;
     }

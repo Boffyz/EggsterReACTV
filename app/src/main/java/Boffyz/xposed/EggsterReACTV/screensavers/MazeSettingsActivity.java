@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -18,7 +18,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import java.util.Set;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 /** The 3D Maze page: choose the pictures, the speed, the size of the maze and the walls; preview it. */
 public class MazeSettingsActivity extends AppCompatActivity {
@@ -32,7 +32,7 @@ public class MazeSettingsActivity extends AppCompatActivity {
             return super.getResources(); // still starting up
         }
         if (localizedResources == null) {
-            localizedResources = areeb.xposed.eggster.Languages.localize(super.getResources(), this);
+            localizedResources = Boffyz.xposed.EggsterReACTV.Languages.localize(super.getResources(), this);
         }
         return localizedResources;
     }

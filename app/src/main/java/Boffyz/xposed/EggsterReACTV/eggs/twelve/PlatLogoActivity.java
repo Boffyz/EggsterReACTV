@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.twelve;
+package Boffyz.xposed.EggsterReACTV.eggs.twelve;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import static android.graphics.PixelFormat.TRANSLUCENT;
 
@@ -45,8 +45,8 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 import android.widget.ImageView;
 
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.eggs.common.SettableClockView;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.eggs.common.SettableClockView;
 
 
 import java.time.Clock;

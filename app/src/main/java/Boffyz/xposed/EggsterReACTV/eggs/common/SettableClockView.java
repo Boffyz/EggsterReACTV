@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.eggs.common;
+package Boffyz.xposed.EggsterReACTV.eggs.common;
 
 import android.content.Context;
 import android.graphics.Canvas;

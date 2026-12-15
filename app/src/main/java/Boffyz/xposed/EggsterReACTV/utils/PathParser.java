@@ -12,7 +12,7 @@
  * the License.
  */
 
-package areeb.xposed.eggster.utils;
+package Boffyz.xposed.EggsterReACTV.utils;
 
 import android.graphics.Path;
 import android.util.Log;

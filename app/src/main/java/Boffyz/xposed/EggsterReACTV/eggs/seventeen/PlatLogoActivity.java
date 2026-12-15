@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.seventeen;
+package Boffyz.xposed.EggsterReACTV.eggs.seventeen;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import static android.os.VibrationEffect.Composition.PRIMITIVE_SPIN;
 
@@ -66,8 +66,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.eggs.landroid.MainActivity;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.eggs.landroid.MainActivity;
 
 import org.json.JSONObject;
 

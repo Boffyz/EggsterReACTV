@@ -1,4 +1,4 @@
-package areeb.xposed.eggster.screensavers;
+package Boffyz.xposed.EggsterReACTV.screensavers;
 
 /**
  * The numbers behind the screensaver's settings sliders. Plain Java (no Android classes) so the

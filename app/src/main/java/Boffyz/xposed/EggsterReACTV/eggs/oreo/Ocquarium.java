@@ -12,9 +12,9 @@
  * permissions and limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.oreo;
+package Boffyz.xposed.EggsterReACTV.eggs.oreo;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 import android.content.Intent;
 
 import android.app.Activity;
@@ -25,7 +25,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-import areeb.xposed.eggster.R;
+import Boffyz.xposed.EggsterReACTV.R;
 
 public class Ocquarium extends Activity {
     ImageView mImageView;

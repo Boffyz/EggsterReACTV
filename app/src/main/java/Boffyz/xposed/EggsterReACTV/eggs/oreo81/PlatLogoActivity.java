@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-package areeb.xposed.eggster.eggs.oreo81;
+package Boffyz.xposed.EggsterReACTV.eggs.oreo81;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -31,8 +31,8 @@ import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.eggs.oreo.Ocquarium;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.eggs.oreo.Ocquarium;
 
 /**
  * Android 8.1 (Oreo) logo screen with the cookie, ported from AOSP. Tap the circle a few times, then long-press

@@ -1,9 +1,9 @@
-package areeb.xposed.eggster.preferences;
+package Boffyz.xposed.EggsterReACTV.preferences;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import areeb.xposed.eggster.Egg;
-import areeb.xposed.eggster.EggsPoached;
+import Boffyz.xposed.EggsterReACTV.Egg;
+import Boffyz.xposed.EggsterReACTV.EggsPoached;
 import com.crossbowffs.remotepreferences.RemotePreferences;
 
 public class XPreferenceManager {

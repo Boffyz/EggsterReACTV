@@ -1,6 +1,6 @@
-package areeb.xposed.eggster.eggs.lp;
+package Boffyz.xposed.EggsterReACTV.eggs.lp;
 
-import areeb.xposed.eggster.EggNav;
+import Boffyz.xposed.EggsterReACTV.EggNav;
 
 import android.animation.ObjectAnimator;
 import android.annotation.TargetApi;
@@ -24,8 +24,8 @@ import android.util.DisplayMetrics;
 import android.view.*;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import areeb.xposed.eggster.R;
-import areeb.xposed.eggster.utils.PathInterpolator;
+import Boffyz.xposed.EggsterReACTV.R;
+import Boffyz.xposed.EggsterReACTV.utils.PathInterpolator;
 
 public class PlatLogoActivity extends Activity {
     final static int[] FLAVORS = {
@@ -221,8 +221,8 @@ public class PlatLogoActivity extends Activity {
 
                             startActivity(new Intent(Intent.ACTION_MAIN).setFlags(
                                     Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-                                    .setClassName("areeb.xposed.eggster",
-                                            "areeb.xposed.eggster.eggs.lp.LLandActivity"));
+                                    .setClassName("Boffyz.xposed.EggsterReACTV",
+                                            "Boffyz.xposed.EggsterReACTV.eggs.lp.LLandActivity"));
                             finish();
 
                             return true;
