@@ -71,6 +71,10 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(this))) {
+    toolbar.setBackgroundResource(R.drawable.holo_toolbar);
+}
+
         eggList = (ListView) findViewById(R.id.egg_list);
 
         ArrayList<Egg> eggs = new ArrayList<>();
@@ -473,6 +477,11 @@ private void setupThemeRow(View root, final Dialog dialog) {
                 new ColorDrawable(android.graphics.Color.TRANSPARENT));
 
         dialog.setContentView(root);
+
+if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(this))) {
+    root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.holo_dialog_bg);
+    root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.holo_dialog_bg);
+}
 
         dialog.getWindow().setLayout(
                 getResources().getDisplayMetrics().widthPixels,
