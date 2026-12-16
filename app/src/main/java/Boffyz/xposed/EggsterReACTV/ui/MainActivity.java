@@ -317,8 +317,66 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    /** The "Screensaver language" row in the About dialog (see Languages). */
-    private void setupLanguageRow(View root, final android.app.Dialog dialog) {
+/** The "Screensaver language" row in the About dialog (see Languages). */
+private void setupLanguageRow(View root, final android.app.Dialog dialog) {
+
+    final TextView row =
+            (TextView) root.findViewById(R.id.languageRow);
+
+    row.setText(Boffyz.xposed.EggsterReACTV.Languages.text(
+            MainActivity.this,
+            R.string.lang_row,
+            Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)));
+
+    row.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+
+            new AlertDialog.Builder(MainActivity.this)
+                    .setTitle(Boffyz.xposed.EggsterReACTV.Languages.text(
+                            MainActivity.this,
+                            R.string.lang_dialog_title))
+
+                    .setSingleChoiceItems(
+                            Boffyz.xposed.EggsterReACTV.Languages.labels(MainActivity.this),
+                            Boffyz.xposed.EggsterReACTV.Languages.currentIndex(MainActivity.this),
+
+                            new android.content.DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(
+                                        android.content.DialogInterface picker,
+                                        int which) {
+
+                                    picker.dismiss();
+                                    dialog.dismiss();
+
+                                    Boffyz.xposed.EggsterReACTV.Languages.apply(
+                                            MainActivity.this, which);
+
+                                    getSharedPreferences(
+                                            "language_prefs", MODE_PRIVATE)
+                                            .edit()
+                                            .putBoolean("reopen_about", true)
+                                            .apply();
+
+                                    // proof: the language's name and the word "Screensavers" in that language
+                                    Toast.makeText(
+                                            getApplicationContext(),
+                                            Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)
+                                                    + ": "
+                                                    + Boffyz.xposed.EggsterReACTV.Languages.text(
+                                                            MainActivity.this,
+                                                            R.string.ss_title),
+                                            Toast.LENGTH_LONG).show();
+
+                                    recreate();
+                                }
+                            })
+                    .show();
+        }
+    });
+}
+
 private void setupThemeRow(View root, final Dialog dialog) {
 
     final TextView row = (TextView) root.findViewById(R.id.themeRow);
@@ -352,62 +410,6 @@ private void setupThemeRow(View root, final Dialog dialog) {
         }
     });
 }
-        final TextView row =
-                (TextView) root.findViewById(R.id.languageRow);
-
-        row.setText(Boffyz.xposed.EggsterReACTV.Languages.text(
-                MainActivity.this,
-                R.string.lang_row,
-                Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)));
-
-        row.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                new AlertDialog.Builder(MainActivity.this)
-                        .setTitle(Boffyz.xposed.EggsterReACTV.Languages.text(
-                                MainActivity.this,
-                                R.string.lang_dialog_title))
-
-                        .setSingleChoiceItems(
-                                Boffyz.xposed.EggsterReACTV.Languages.labels(MainActivity.this),
-                                Boffyz.xposed.EggsterReACTV.Languages.currentIndex(MainActivity.this),
-
-                                new android.content.DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(
-                                            android.content.DialogInterface picker,
-                                            int which) {
-
-                                        picker.dismiss();
-                                        dialog.dismiss();
-
-                                        Boffyz.xposed.EggsterReACTV.Languages.apply(
-                                                MainActivity.this, which);
-
-                                        getSharedPreferences(
-                                                "language_prefs", MODE_PRIVATE)
-                                                .edit()
-                                                .putBoolean("reopen_about", true)
-                                                .apply();
-
-                                        // proof: the language's name and the word "Screensavers" in that language
-                                        Toast.makeText(
-                                                getApplicationContext(),
-                                                Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)
-                                                        + ": "
-                                                        + Boffyz.xposed.EggsterReACTV.Languages.text(
-                                                                MainActivity.this,
-                                                                R.string.ss_title),
-                                                Toast.LENGTH_LONG).show();
-
-                                        recreate();
-                                    }
-                                })
-                        .show();
-            }
-        });
-    }
 
     private void showAbout() {
 
@@ -603,6 +605,15 @@ private void setupThemeRow(View root, final Dialog dialog) {
 
         if (ver < 11) {
             new PreferenceManager(getApplicationContext()).clear();
+        }
+
+        pref.edit()
+                .putInt("version", BuildConfig.VERSION_CODE)
+                .commit();
+    }
+}
+
+      new PreferenceManager(getApplicationContext()).clear();
         }
 
         pref.edit()
