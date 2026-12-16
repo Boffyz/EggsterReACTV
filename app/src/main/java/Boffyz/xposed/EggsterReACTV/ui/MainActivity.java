@@ -1,4 +1,3 @@
-
 package Boffyz.xposed.EggsterReACTV.ui;
 
 import android.app.Dialog;
@@ -8,7 +7,7 @@ import android.content.res.TypedArray;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
-
+import Boffyz.xposed.EggsterReACTV.ThemeManager;
 import com.google.android.material.snackbar.Snackbar;
 
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
@@ -41,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        setTheme(R.style.AppTheme_NoActionBar);
+       ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
 
         // Earlier versions switched the whole app's language. Clear that once: the language now
@@ -320,7 +319,39 @@ public class MainActivity extends AppCompatActivity {
 
     /** The "Screensaver language" row in the About dialog (see Languages). */
     private void setupLanguageRow(View root, final android.app.Dialog dialog) {
+private void setupThemeRow(View root, final Dialog dialog) {
 
+    final TextView row = (TextView) root.findViewById(R.id.themeRow);
+
+    row.setText("Theme: " + ThemeManager.labels()[ThemeManager.currentIndex(this)]);
+
+    row.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+
+            new AlertDialog.Builder(MainActivity.this)
+                    .setTitle("Theme")
+                    .setSingleChoiceItems(
+                            ThemeManager.labels(),
+                            ThemeManager.currentIndex(MainActivity.this),
+                            new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface picker, int which) {
+
+                                    picker.dismiss();
+                                    dialog.dismiss();
+
+                                    ThemeManager.setThemeId(
+                                            MainActivity.this,
+                                            ThemeManager.ids()[which]);
+
+                                    recreate();
+                                }
+                            })
+                    .show();
+        }
+    });
+}
         final TextView row =
                 (TextView) root.findViewById(R.id.languageRow);
 
@@ -450,7 +481,7 @@ public class MainActivity extends AppCompatActivity {
                         this, R.string.app_about));
 
         setupLanguageRow(root, dialog);
-
+        setupThemeRow(root, dialog);
         dialog.show();
     }
 
@@ -579,3 +610,4 @@ public class MainActivity extends AppCompatActivity {
                 .commit();
     }
 }
+
