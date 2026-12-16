@@ -613,12 +613,3 @@ private void setupThemeRow(View root, final Dialog dialog) {
     }
 }
 
-      new PreferenceManager(getApplicationContext()).clear();
-        }
-
-        pref.edit()
-                .putInt("version", BuildConfig.VERSION_CODE)
-                .commit();
-    }
-}
-
