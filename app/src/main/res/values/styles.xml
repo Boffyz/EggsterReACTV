@@ -32,15 +32,6 @@
     <item name="android:navigationBarColor">#ff000000</item>
 </style>
 
-<!-- Holo / Cyanogen: dark, cyan accent -->
-    <item name="android:windowBackground">#111111</item>
-    <item name="colorPrimary">#1A1A1A</item>
-    <item name="colorPrimaryDark">#000000</item>
-    <item name="colorAccent">#33B5E5</item>
-    <item name="android:textColorPrimary">#FFFFFF</item>
-    <item name="android:textColorSecondary">#B3FFFFFF</item>
-</style>
-
 <!-- Gingerbread: light, warm/off-white with yellow-orange accent -->
 <style name="AppTheme.NoActionBar.Gingerbread" parent="Theme.AppCompat.Light.NoActionBar">
     <item name="android:windowBackground">#FAF7EA</item>
@@ -60,34 +51,32 @@
     <item name="android:textColorPrimary">#FFFFFF</item>
     <item name="android:textColorSecondary">#B3FFFFFF</item>
 </style>
-    <style name="AppTheme.Launcher">
-        <item name="android:windowBackground">@drawable/launch_screen</item>
-    </style>
 
-    <!-- Base application theme. -->
-    <style name="AppTheme" parent="Theme.AppCompat">
-        <!-- Customize your theme here. -->
-        <item name="android:windowBackground">@color/blue_grey</item>
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccent</item>
-    </style>
+<style name="AppTheme.Launcher">
+    <item name="android:windowBackground">@drawable/launch_screen</item>
+</style>
 
-    <style name="AppTheme.Dialog" parent="Theme.AppCompat.Light.DarkActionBar"/>
+<!-- Base application theme. -->
+<style name="AppTheme" parent="Theme.AppCompat">
+    <!-- Customize your theme here. -->
+    <item name="android:windowBackground">@color/blue_grey</item>
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+    <item name="colorAccent">@color/colorAccent</item>
+</style>
 
-    <style name="Theme.Wallpaper" parent="android:Theme.Wallpaper.NoTitleBar">
-    </style>
+<style name="AppTheme.Dialog" parent="Theme.AppCompat.Light.DarkActionBar"/>
 
-    <style name="AppTheme.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-    </style>
+<style name="Theme.Wallpaper" parent="android:Theme.Wallpaper.NoTitleBar">
+</style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
+<style name="AppTheme.NoActionBar">
+    <item name="windowActionBar">false</item>
+    <item name="windowNoTitle">true</item>
+</style>
 
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
+<style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
 
-</resources>
-"AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
+<style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
 
 </resources>
