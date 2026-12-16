@@ -33,6 +33,7 @@
 </style>
 
 <!-- Holo / Cyanogen: dark, cyan accent -->
+<style name="AppTheme.NoActionBar.Cyanogen" parent="Theme.AppCompat.NoActionBar">
     <item name="android:windowBackground">#111111</item>
     <item name="colorPrimary">#1A1A1A</item>
     <item name="colorPrimaryDark">#000000</item>
@@ -86,8 +87,5 @@
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
-
-</resources>
-"AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
 
 </resources>
