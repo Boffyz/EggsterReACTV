@@ -493,6 +493,15 @@ public class MainActivity extends AppCompatActivity {
             // red bars use ?attr/colorPrimary — make sure text on them is white
             ((TextView) root.findViewById(R.id.languageRow)).setTextColor(0xFFFFFFFF);
             ((TextView) root.findViewById(R.id.themeRow)).setTextColor(0xFFFFFFFF);
+
+            // tint the contact icons white so they stand out on the red panel
+            LinearLayout contactPanel = (LinearLayout) root.findViewById(R.id.contactPanel);
+            for (int i = 0; i < contactPanel.getChildCount(); i++) {
+                View child = contactPanel.getChildAt(i);
+                if (child instanceof ImageView) {
+                    ((ImageView) child).setColorFilter(0xFFFFFFFF);
+                }
+            }
         }
 
         dialog.getWindow().setLayout(
@@ -530,24 +539,7 @@ public class MainActivity extends AppCompatActivity {
                     TypedValue.COMPLEX_UNIT_DIP,
                     15,
                     getResources().getDisplayMetrics());
-
-            im.setPadding(padding, padding, padding, padding);
-
-            setBorderlessBackground(im);
-            setClickHandlers(im, c);
-
-            contactPanel.addView(im);
-        }
-    }
-
-    private void setClickHandlers(View view, final Contact c) {
-
-        view.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View view) {
-
-                Toast.makeText(
-                        MainActivity.this,
+               MainActivity.this,
                         Boffyz.xposed.EggsterReACTV.Languages.text(
                                 MainActivity.this,
                                 c.descriptionRes),
