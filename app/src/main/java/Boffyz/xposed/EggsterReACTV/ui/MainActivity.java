@@ -7,6 +7,7 @@ import android.content.res.TypedArray;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+
 import Boffyz.xposed.EggsterReACTV.ThemeManager;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -40,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-       ThemeManager.apply(this);
+        ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
 
         // Earlier versions switched the whole app's language. Clear that once: the language now
@@ -71,9 +72,13 @@ public class MainActivity extends AppCompatActivity {
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(this))) {
-    toolbar.setBackgroundResource(R.drawable.holo_toolbar);
-}
+        String themeId = ThemeManager.getThemeId(this);
+        if (ThemeManager.HOLO.equals(themeId)) {
+            toolbar.setBackgroundResource(R.drawable.holo_toolbar);
+        } else if (ThemeManager.CANDYCANE.equals(themeId)) {
+            toolbar.setBackgroundResource(R.drawable.candy_toolbar);
+            toolbar.setTitleTextColor(0xFFFFFFFF);
+        }
 
         eggList = (ListView) findViewById(R.id.egg_list);
 
@@ -321,99 +326,99 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-/** The "Screensaver language" row in the About dialog (see Languages). */
-private void setupLanguageRow(View root, final android.app.Dialog dialog) {
+    /** The "Screensaver language" row in the About dialog (see Languages). */
+    private void setupLanguageRow(View root, final android.app.Dialog dialog) {
 
-    final TextView row =
-            (TextView) root.findViewById(R.id.languageRow);
+        final TextView row =
+                (TextView) root.findViewById(R.id.languageRow);
 
-    row.setText(Boffyz.xposed.EggsterReACTV.Languages.text(
-            MainActivity.this,
-            R.string.lang_row,
-            Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)));
+        row.setText(Boffyz.xposed.EggsterReACTV.Languages.text(
+                MainActivity.this,
+                R.string.lang_row,
+                Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)));
 
-    row.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
 
-            new AlertDialog.Builder(MainActivity.this)
-                    .setTitle(Boffyz.xposed.EggsterReACTV.Languages.text(
-                            MainActivity.this,
-                            R.string.lang_dialog_title))
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle(Boffyz.xposed.EggsterReACTV.Languages.text(
+                                MainActivity.this,
+                                R.string.lang_dialog_title))
 
-                    .setSingleChoiceItems(
-                            Boffyz.xposed.EggsterReACTV.Languages.labels(MainActivity.this),
-                            Boffyz.xposed.EggsterReACTV.Languages.currentIndex(MainActivity.this),
+                        .setSingleChoiceItems(
+                                Boffyz.xposed.EggsterReACTV.Languages.labels(MainActivity.this),
+                                Boffyz.xposed.EggsterReACTV.Languages.currentIndex(MainActivity.this),
 
-                            new android.content.DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(
-                                        android.content.DialogInterface picker,
-                                        int which) {
+                                new android.content.DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(
+                                            android.content.DialogInterface picker,
+                                            int which) {
 
-                                    picker.dismiss();
-                                    dialog.dismiss();
+                                        picker.dismiss();
+                                        dialog.dismiss();
 
-                                    Boffyz.xposed.EggsterReACTV.Languages.apply(
-                                            MainActivity.this, which);
+                                        Boffyz.xposed.EggsterReACTV.Languages.apply(
+                                                MainActivity.this, which);
 
-                                    getSharedPreferences(
-                                            "language_prefs", MODE_PRIVATE)
-                                            .edit()
-                                            .putBoolean("reopen_about", true)
-                                            .apply();
+                                        getSharedPreferences(
+                                                "language_prefs", MODE_PRIVATE)
+                                                .edit()
+                                                .putBoolean("reopen_about", true)
+                                                .apply();
 
-                                    // proof: the language's name and the word "Screensavers" in that language
-                                    Toast.makeText(
-                                            getApplicationContext(),
-                                            Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)
-                                                    + ": "
-                                                    + Boffyz.xposed.EggsterReACTV.Languages.text(
-                                                            MainActivity.this,
-                                                            R.string.ss_title),
-                                            Toast.LENGTH_LONG).show();
+                                        // proof: the language's name and the word "Screensavers" in that language
+                                        Toast.makeText(
+                                                getApplicationContext(),
+                                                Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)
+                                                        + ": "
+                                                        + Boffyz.xposed.EggsterReACTV.Languages.text(
+                                                                MainActivity.this,
+                                                                R.string.ss_title),
+                                                Toast.LENGTH_LONG).show();
 
-                                    recreate();
-                                }
-                            })
-                    .show();
-        }
-    });
-}
+                                        recreate();
+                                    }
+                                })
+                        .show();
+            }
+        });
+    }
 
-private void setupThemeRow(View root, final Dialog dialog) {
+    private void setupThemeRow(View root, final Dialog dialog) {
 
-    final TextView row = (TextView) root.findViewById(R.id.themeRow);
+        final TextView row = (TextView) root.findViewById(R.id.themeRow);
 
-    row.setText("Theme: " + ThemeManager.labels()[ThemeManager.currentIndex(this)]);
+        row.setText("Theme: " + ThemeManager.labels()[ThemeManager.currentIndex(this)]);
 
-    row.setOnClickListener(new View.OnClickListener() {
-        @Override
-        public void onClick(View v) {
+        row.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
 
-            new AlertDialog.Builder(MainActivity.this)
-                    .setTitle("Theme")
-                    .setSingleChoiceItems(
-                            ThemeManager.labels(),
-                            ThemeManager.currentIndex(MainActivity.this),
-                            new DialogInterface.OnClickListener() {
-                                @Override
-                                public void onClick(DialogInterface picker, int which) {
+                new AlertDialog.Builder(MainActivity.this)
+                        .setTitle("Theme")
+                        .setSingleChoiceItems(
+                                ThemeManager.labels(),
+                                ThemeManager.currentIndex(MainActivity.this),
+                                new DialogInterface.OnClickListener() {
+                                    @Override
+                                    public void onClick(DialogInterface picker, int which) {
 
-                                    picker.dismiss();
-                                    dialog.dismiss();
+                                        picker.dismiss();
+                                        dialog.dismiss();
 
-                                    ThemeManager.setThemeId(
-                                            MainActivity.this,
-                                            ThemeManager.ids()[which]);
+                                        ThemeManager.setThemeId(
+                                                MainActivity.this,
+                                                ThemeManager.ids()[which]);
 
-                                    recreate();
-                                }
-                            })
-                    .show();
-        }
-    });
-}
+                                        recreate();
+                                    }
+                                })
+                        .show();
+            }
+        });
+    }
 
     private void showAbout() {
 
@@ -478,10 +483,17 @@ private void setupThemeRow(View root, final Dialog dialog) {
 
         dialog.setContentView(root);
 
-if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(this))) {
-    root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.holo_dialog_bg);
-    root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.holo_dialog_bg);
-}
+        String aboutTheme = ThemeManager.getThemeId(this);
+        if (ThemeManager.HOLO.equals(aboutTheme)) {
+            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.holo_dialog_bg);
+            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.holo_dialog_bg);
+        } else if (ThemeManager.CANDYCANE.equals(aboutTheme)) {
+            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.candy_dialog_bg);
+            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.candy_dialog_bg);
+            // red bars use ?attr/colorPrimary — make sure text on them is white
+            ((TextView) root.findViewById(R.id.languageRow)).setTextColor(0xFFFFFFFF);
+            ((TextView) root.findViewById(R.id.themeRow)).setTextColor(0xFFFFFFFF);
+        }
 
         dialog.getWindow().setLayout(
                 getResources().getDisplayMetrics().widthPixels,
@@ -535,8 +547,7 @@ if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(this))) {
             public boolean onLongClick(View view) {
 
                 Toast.makeText(
-                        getApplicationContext(),
-                        Boffyz.xposed.EggsterReACTV.Languages.text(
+              Boffyz.xposed.EggsterReACTV.Languages.text(
                                 MainActivity.this,
                                 c.descriptionRes),
                         Toast.LENGTH_SHORT).show();

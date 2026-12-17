@@ -79,6 +79,39 @@
     </style>
 
 
+    <!-- Candy Cane Theme -->
+<style name="Widget.Eggster.Button.Candy" parent="Widget.AppCompat.Button">
+    <item name="android:background">@drawable/candy_btn</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:minHeight">36dp</item>
+</style>
+
+<style name="Widget.Eggster.Switch.Candy" parent="Widget.AppCompat.CompoundButton.Switch">
+    <item name="android:track">@drawable/candy_switch_track</item>
+    <item name="android:thumb">@drawable/candy_switch_thumb</item>
+</style>
+
+<style name="AppTheme.NoActionBar.Candycane" parent="Theme.AppCompat.Light.NoActionBar">
+    <item name="android:windowBackground">#FFF9F5</item>
+    <item name="colorPrimary">#D32F2F</item>
+    <item name="colorPrimaryDark">#B71C1C</item>
+    <item name="colorAccent">#D32F2F</item>
+    <item name="colorControlNormal">#C0A0A0</item>
+    <item name="colorControlActivated">#D32F2F</item>
+    <item name="colorControlHighlight">#30D32F2F</item>
+    <item name="android:textColorPrimary">#2A1A1A</item>
+    <item name="android:textColorSecondary">#6D4C4C</item>
+    <item name="android:textColorHint">#A08888</item>
+
+    <item name="buttonStyle">@style/Widget.Eggster.Button.Candy</item>
+    <item name="switchStyle">@style/Widget.Eggster.Switch.Candy</item>
+
+    <item name="android:listDivider">@drawable/candy_divider</item>
+    <item name="android:statusBarColor">#B71C1C</item>
+    <item name="android:navigationBarColor">#B71C1C</item>
+</style>
+
     <!-- Launcher Theme -->
     <style name="AppTheme.Launcher">
         <item name="android:windowBackground">@drawable/launch_screen</item>
