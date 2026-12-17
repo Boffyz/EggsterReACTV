@@ -46,6 +46,37 @@
 
     </style>
 
+<!-- Flat borderless button: used for Holo dialog buttons (positive/negative/neutral) -->
+<style name="Widget.Eggster.Button.Holo.Borderless" parent="Widget.AppCompat.Button.Borderless">
+    <item name="android:textColor">#33B5E5</item>
+    <item name="android:textAllCaps">false</item>
+    <item name="android:textSize">14sp</item>
+</style>
+
+<!-- Holo dialog theme: square, dark, blue border, flat blue buttons -->
+<style name="HoloDialog" parent="Theme.AppCompat.Dialog.Alert">
+    <item name="android:windowBackground">@drawable/holo_dialog_panel</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="colorPrimary">#33B5E5</item>
+    <item name="colorAccent">#33B5E5</item>
+    <item name="colorControlNormal">#9A9A9A</item>
+    <item name="colorControlActivated">#33B5E5</item>
+    <item name="android:textColorPrimary">#FFFFFF</item>
+    <item name="android:textColorSecondary">#BEBEBE</item>
+    <item name="android:textColorPrimaryInverse">#FFFFFF</item>
+    <item name="android:textColorHint">#808080</item>
+    <item name="buttonBarButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+    <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+    <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+    <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
+</style>
+
+<item name="alertDialogTheme">@style/HoloDialog</item>
+<item name="android:alertDialogTheme">@style/HoloDialog</item>
+<item name="android:listSelector">@drawable/holo_list_selector</item>
+
+<!-- Holo text secondary was a specific grey, not white with alpha -->
+<item name="android:textColorSecondary">#BEBEBE</item>
 
     <!-- Gingerbread Theme -->
     <style name="AppTheme.NoActionBar.Gingerbread"
