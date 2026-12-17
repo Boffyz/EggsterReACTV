@@ -71,7 +71,6 @@
     <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
 </style>
 
-<item name="android:alertDialogTheme">@style/HoloDialog</item>
 <item name="android:listSelector">@drawable/holo_list_selector</item>
 
 <!-- Holo text secondary was a specific grey, not white with alpha -->
