@@ -442,10 +442,10 @@ public class MainActivity extends AppCompatActivity {
 
                         if (ayy < 5)
                             tv.setText(tv.getText()
-                                    + "\n\nThere sure are a lot of Varshneys in my life");
+                                    + "\n\nthe plush on top of this text is a meowth plush from Japan");
                         else if (ayy == 5)
                             tv.setText(tv.getText()
-                                    + "\n\nEnough of that now dude");
+                                    + "\n\nbro");
 
                         ayy++;
 
@@ -454,7 +454,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                 });
 
-        // Hidden: tap the picture 6 times to open the custom egg
+        // custom easter egg based on ICS 
         root.findViewById(R.id.imageView)
                 .setOnClickListener(new View.OnClickListener() {
                     @Override
