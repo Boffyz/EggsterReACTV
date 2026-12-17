@@ -4,6 +4,6 @@
     <string-array name="xposed_scope">
         <item>android</item>
         <item>com.android.egg</item>
-        <item>areeb.xposed.eggster</item>
+        <item>Boffyz.xposed.EggsterReACTV</item>
     </string-array>
 </resources>
