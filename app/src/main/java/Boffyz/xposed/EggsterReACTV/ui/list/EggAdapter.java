@@ -160,6 +160,3 @@ public View getView(int position, View convertView, ViewGroup parent) {
         });
     }
 }
-  });
-    }
-}
