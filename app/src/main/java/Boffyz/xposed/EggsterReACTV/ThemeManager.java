@@ -13,21 +13,22 @@ public final class ThemeManager {
     public static final String GINGERBREAD = "gingerbread";
     public static final String MODERN = "modern";
     public static final String CANDYCANE = "candycane";
+
     private ThemeManager() {}
 
-public static String[] labels() {
-    return new String[]{
-            "Classic",
-            "Holo / Cyanogen",
-            "Gingerbread",
-            "Modern Material",
-            "Candy Cane"
-    };
-}
+    public static String[] labels() {
+        return new String[]{
+                "Classic",
+                "Holo / Cyanogen",
+                "Gingerbread",
+                "Modern Material",
+                "Candy Cane"
+        };
+    }
 
-public static String[] ids() {
-    return new String[]{CLASSIC, HOLO, GINGERBREAD, MODERN, CANDYCANE};
-}
+    public static String[] ids() {
+        return new String[]{CLASSIC, HOLO, GINGERBREAD, MODERN, CANDYCANE};
+    }
 
     public static String getThemeId(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
@@ -49,17 +50,18 @@ public static String[] ids() {
     }
 
     /** Call before super.onCreate() in every app-UI activity you want themed. */
-public static void apply(Activity activity) {
-    String id = getThemeId(activity);
-    if (HOLO.equals(id)) {
-        activity.setTheme(R.style.AppTheme_NoActionBar_Holo);
-    } else if (GINGERBREAD.equals(id)) {
-        activity.setTheme(R.style.AppTheme_NoActionBar_Gingerbread);
-    } else if (MODERN.equals(id)) {
-        activity.setTheme(R.style.AppTheme_NoActionBar_Modern);
-    } else if (CANDYCANE.equals(id)) {
-        activity.setTheme(R.style.AppTheme_NoActionBar_Candycane);
-    } else {
-        activity.setTheme(R.style.AppTheme_NoActionBar);
+    public static void apply(Activity activity) {
+        String id = getThemeId(activity);
+        if (HOLO.equals(id)) {
+            activity.setTheme(R.style.AppTheme_NoActionBar_Holo);
+        } else if (GINGERBREAD.equals(id)) {
+            activity.setTheme(R.style.AppTheme_NoActionBar_Gingerbread);
+        } else if (MODERN.equals(id)) {
+            activity.setTheme(R.style.AppTheme_NoActionBar_Modern);
+        } else if (CANDYCANE.equals(id)) {
+            activity.setTheme(R.style.AppTheme_NoActionBar_Candycane);
+        } else {
+            activity.setTheme(R.style.AppTheme_NoActionBar);
+        }
     }
 }
