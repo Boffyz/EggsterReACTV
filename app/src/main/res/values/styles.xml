@@ -43,6 +43,7 @@
 
         <item name="android:statusBarColor">#FF000000</item>
         <item name="android:navigationBarColor">#FF000000</item>
+        <item name="android:listSelector">@drawable/holo_list_selector</item>
 
     </style>
 
@@ -71,10 +72,6 @@
     <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
 </style>
 
-<item name="android:listSelector">@drawable/holo_list_selector</item>
-
-<!-- Holo text secondary was a specific grey, not white with alpha -->
-<item name="android:textColorSecondary">#BEBEBE</item>
 
     <!-- Gingerbread Theme -->
     <style name="AppTheme.NoActionBar.Gingerbread"
