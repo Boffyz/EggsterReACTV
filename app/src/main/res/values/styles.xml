@@ -1,93 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-<style name="Widget.Eggster.Button.Holo" parent="Widget.AppCompat.Button">
-    <item name="android:background">@drawable/holo_btn</item>
-    <item name="android:textColor">#ffffffff</item>
-    <item name="android:textAllCaps">false</item>
-    <item name="android:minHeight">36dp</item>
-</style>
 
-<style name="Widget.Eggster.Switch.Holo" parent="Widget.AppCompat.CompoundButton.Switch">
-    <item name="android:track">@drawable/holo_switch_track</item>
-    <item name="android:thumb">@drawable/holo_switch_thumb</item>
-</style>
+    <!-- Holo Button -->
+    <style name="Widget.Eggster.Button.Holo"
+        parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/holo_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">36dp</item>
+    </style>
 
-<!-- Holo / Cyanogen -->
-<style name="AppTheme.NoActionBar.Holo" parent="Theme.AppCompat.NoActionBar">
-    <item name="android:windowBackground">#ff000000</item>
-    <item name="colorPrimary">#ff111111</item>
-    <item name="colorPrimaryDark">#ff000000</item>
-    <item name="colorAccent">#ff33b5e5</item>
-    <item name="colorControlNormal">#ff9a9a9a</item>
-    <item name="colorControlActivated">#ff33b5e5</item>
-    <item name="colorControlHighlight">#4033b5e5</item>
-    <item name="android:textColorPrimary">#ffffffff</item>
-    <item name="android:textColorSecondary">#ffbebebe</item>
-    <item name="android:textColorHint">#ff808080</item>
+    <!-- Holo Switch -->
+    <style name="Widget.Eggster.Switch.Holo"
+        parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/holo_switch_track</item>
+        <item name="android:thumb">@drawable/holo_switch_thumb</item>
+    </style>
 
-    <item name="buttonStyle">@style/Widget.Eggster.Button.Holo</item>
-    <item name="switchStyle">@style/Widget.Eggster.Switch.Holo</item>
 
-    <item name="android:listDivider">@drawable/holo_list_divider</item>
-    <item name="android:statusBarColor">#ff000000</item>
-    <item name="android:navigationBarColor">#ff000000</item>
-</style>
+    <!-- Holo / Cyanogen Theme -->
+    <style name="AppTheme.NoActionBar.Holo"
+        parent="Theme.AppCompat.NoActionBar">
 
-<!-- Holo / Cyanogen: dark, cyan accent -->
-    <item name="android:windowBackground">#111111</item>
-    <item name="colorPrimary">#1A1A1A</item>
-    <item name="colorPrimaryDark">#000000</item>
-    <item name="colorAccent">#33B5E5</item>
-    <item name="android:textColorPrimary">#FFFFFF</item>
-    <item name="android:textColorSecondary">#B3FFFFFF</item>
-</style>
+        <item name="android:windowBackground">#FF000000</item>
 
-<!-- Gingerbread: light, warm/off-white with yellow-orange accent -->
-<style name="AppTheme.NoActionBar.Gingerbread" parent="Theme.AppCompat.Light.NoActionBar">
-    <item name="android:windowBackground">#FAF7EA</item>
-    <item name="colorPrimary">#F2F2F2</item>
-    <item name="colorPrimaryDark">#D0D0D0</item>
-    <item name="colorAccent">#E6A100</item>
-    <item name="android:textColorPrimary">#222222</item>
-    <item name="android:textColorSecondary">#555555</item>
-</style>
+        <item name="colorPrimary">#FF111111</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF33B5E5</item>
 
-<!-- Modern Material -->
-<style name="AppTheme.NoActionBar.Modern" parent="Theme.MaterialComponents.NoActionBar">
-    <item name="android:windowBackground">#121212</item>
-    <item name="colorPrimary">#BB86FC</item>
-    <item name="colorPrimaryDark">#3700B3</item>
-    <item name="colorAccent">#03DAC6</item>
-    <item name="android:textColorPrimary">#FFFFFF</item>
-    <item name="android:textColorSecondary">#B3FFFFFF</item>
-</style>
+        <item name="colorControlNormal">#FF9A9A9A</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="colorControlHighlight">#4033B5E5</item>
+
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorHint">#FF808080</item>
+
+        <item name="buttonStyle">@style/Widget.Eggster.Button.Holo</item>
+        <item name="switchStyle">@style/Widget.Eggster.Switch.Holo</item>
+
+        <item name="android:listDivider">@drawable/holo_list_divider</item>
+
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+
+    </style>
+
+
+    <!-- Gingerbread Theme -->
+    <style name="AppTheme.NoActionBar.Gingerbread"
+        parent="Theme.AppCompat.Light.NoActionBar">
+
+        <item name="android:windowBackground">#FFFAF7EA</item>
+
+        <item name="colorPrimary">#FFF2F2F2</item>
+        <item name="colorPrimaryDark">#FFD0D0D0</item>
+        <item name="colorAccent">#FFE6A100</item>
+
+        <item name="android:textColorPrimary">#FF222222</item>
+        <item name="android:textColorSecondary">#FF555555</item>
+
+    </style>
+
+
+    <!-- Modern Material Theme -->
+    <style name="AppTheme.NoActionBar.Modern"
+        parent="Theme.MaterialComponents.NoActionBar">
+
+        <item name="android:windowBackground">#FF121212</item>
+
+        <item name="colorPrimary">#FFBB86FC</item>
+        <item name="colorPrimaryDark">#FF3700B3</item>
+        <item name="colorAccent">#FF03DAC6</item>
+
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#B3FFFFFF</item>
+
+    </style>
+
+
+    <!-- Launcher Theme -->
     <style name="AppTheme.Launcher">
         <item name="android:windowBackground">@drawable/launch_screen</item>
     </style>
 
-    <!-- Base application theme. -->
+
+    <!-- Original Eggster Application Theme -->
     <style name="AppTheme" parent="Theme.AppCompat">
-        <!-- Customize your theme here. -->
+
         <item name="android:windowBackground">@color/blue_grey</item>
+
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
+
     </style>
 
-    <style name="AppTheme.Dialog" parent="Theme.AppCompat.Light.DarkActionBar"/>
 
-    <style name="Theme.Wallpaper" parent="android:Theme.Wallpaper.NoTitleBar">
-    </style>
+    <!-- Dialog Theme -->
+    <style name="AppTheme.Dialog"
+        parent="Theme.AppCompat.Light.DarkActionBar" />
 
-    <style name="AppTheme.NoActionBar">
+
+    <!-- Wallpaper Theme -->
+    <style name="Theme.Wallpaper"
+        parent="android:Theme.Wallpaper.NoTitleBar" />
+
+
+    <!-- No Action Bar Theme -->
+    <style name="AppTheme.NoActionBar"
+        parent="Theme.AppCompat">
+
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+
     </style>
 
-    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar"/>
 
-    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
+    <!-- Action Bar Overlay -->
+    <style name="AppTheme.AppBarOverlay"
+        parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+
+    <!-- Popup Overlay -->
+    <style name="AppTheme.PopupOverlay"
+        parent="ThemeOverlay.AppCompat.Light" />
 
 </resources>
-"AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light"/>
 
-</resources>
