@@ -58,7 +58,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Custom hidden egg (opened by tapping the icon in About 6 times) -->
+        <!-- secret easter egg inside of EggsterReACTV-->
         <activity
                 android:name=".eggs.custom.CustomLogoActivity"
                 android:exported="false"
@@ -443,5 +443,8 @@
         </service>
 
     </application>
+
+</manifest>
+lication>
 
 </manifest>

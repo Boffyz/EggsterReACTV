@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Eggster</string>
+    <string name="app_name">EggsterReACTV</string>
     <string name="app_about">Eggster is an Xposed Module that allows you to change your default Easter Egg present
      in Settings>About Phone(software information) to any of the present Official Easter Eggs.\n\nHow to use:\n
      1. Enable system framework, android easter egg and android system in Xposed/lsposed(vector)\n
