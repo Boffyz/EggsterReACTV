@@ -547,7 +547,8 @@ public class MainActivity extends AppCompatActivity {
             public boolean onLongClick(View view) {
 
                 Toast.makeText(
-              Boffyz.xposed.EggsterReACTV.Languages.text(
+                        MainActivity.this,
+                        Boffyz.xposed.EggsterReACTV.Languages.text(
                                 MainActivity.this,
                                 c.descriptionRes),
                         Toast.LENGTH_SHORT).show();
@@ -632,4 +633,3 @@ public class MainActivity extends AppCompatActivity {
                 .commit();
     }
 }
-
