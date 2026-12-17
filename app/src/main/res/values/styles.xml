@@ -71,7 +71,6 @@
     <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.Button.Holo.Borderless</item>
 </style>
 
-<item name="alertDialogTheme">@style/HoloDialog</item>
 <item name="android:alertDialogTheme">@style/HoloDialog</item>
 <item name="android:listSelector">@drawable/holo_list_selector</item>
 
@@ -189,6 +188,10 @@
     <!-- Popup Overlay -->
     <style name="AppTheme.PopupOverlay"
         parent="ThemeOverlay.AppCompat.Light" />
+
+</resources>
+
+arent="ThemeOverlay.AppCompat.Light" />
 
 </resources>
 
