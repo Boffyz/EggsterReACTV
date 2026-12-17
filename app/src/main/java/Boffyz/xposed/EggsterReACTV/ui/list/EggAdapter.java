@@ -15,7 +15,7 @@ import android.widget.TextView;
 import Boffyz.xposed.EggsterReACTV.Egg;
 import Boffyz.xposed.EggsterReACTV.R;
 import Boffyz.xposed.EggsterReACTV.preferences.PreferenceManager;
-
+import Boffyz.xposed.EggsterReACTV.ThemeManager;
 import java.util.ArrayList;
 
 public class EggAdapter extends ArrayAdapter<Egg> {
@@ -50,20 +50,24 @@ public class EggAdapter extends ArrayAdapter<Egg> {
 
         selected = new PreferenceManager(context).getEasterEgg();
     }
+@Override
+public View getView(int position, View convertView, ViewGroup parent) {
+    final Egg egg = getItem(position);
+    if (convertView == null)
+        convertView = LayoutInflater.from(context).inflate(R.layout.item_easter_egg, parent, false);
 
-    @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-        // Get the data item for this position
-        final Egg egg = getItem(position);
-        // Check if an existing view is being reused, otherwise inflate the view
-        if (convertView == null)
-            convertView = LayoutInflater.from(context).inflate(R.layout.item_easter_egg, parent, false);
-
-        switchHandler(convertView, position);
-        itemHandler(convertView, egg);
-
-        return convertView;
+    if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(context))) {
+    convertView.setBackgroundResource(R.drawable.holo_list_selector);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        convertView.setForeground(null);
     }
+}
+
+    switchHandler(convertView, position);
+    itemHandler(convertView, egg);
+
+    return convertView;
+}
 
     private void itemHandler(View convertView, final Egg egg) {
         final TextView textView = (TextView) convertView.findViewById(R.id.egg_title);
@@ -154,5 +158,8 @@ public class EggAdapter extends ArrayAdapter<Egg> {
                 switchCompat.toggle();
             }
         });
+    }
+}
+  });
     }
 }
