@@ -20,6 +20,7 @@
 
     <!-- Holo / Cyanogen Theme -->
     <style name="AppTheme.NoActionBar.Holo"
+
         parent="Theme.AppCompat.NoActionBar">
 
         <item name="android:windowBackground">#FF000000</item>
@@ -27,7 +28,7 @@
         <item name="colorPrimary">#FF111111</item>
         <item name="colorPrimaryDark">#FF000000</item>
         <item name="colorAccent">#FF33B5E5</item>
-
+        <item name="alertDialogTheme">@style/HoloDialog</item>
         <item name="colorControlNormal">#FF9A9A9A</item>
         <item name="colorControlActivated">#FF33B5E5</item>
         <item name="colorControlHighlight">#4033B5E5</item>
