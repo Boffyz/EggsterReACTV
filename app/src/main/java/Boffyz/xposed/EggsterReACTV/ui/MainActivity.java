@@ -539,7 +539,24 @@ public class MainActivity extends AppCompatActivity {
                     TypedValue.COMPLEX_UNIT_DIP,
                     15,
                     getResources().getDisplayMetrics());
-               MainActivity.this,
+
+            im.setPadding(padding, padding, padding, padding);
+
+            setBorderlessBackground(im);
+            setClickHandlers(im, c);
+
+            contactPanel.addView(im);
+        }
+    }
+
+    private void setClickHandlers(View view, final Contact c) {
+
+        view.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View view) {
+
+                Toast.makeText(
+                        MainActivity.this,
                         Boffyz.xposed.EggsterReACTV.Languages.text(
                                 MainActivity.this,
                                 c.descriptionRes),
