@@ -489,7 +489,7 @@ public class MainActivity extends AppCompatActivity {
             root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.holo_dialog_bg);
         } else if (ThemeManager.CANDYCANE.equals(aboutTheme)) {
             root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.candy_dialog_bg);
-            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.candy_dialog_bg);
+            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.candy_contact_bg);
             // red bars use ?attr/colorPrimary — make sure text on them is white
             ((TextView) root.findViewById(R.id.languageRow)).setTextColor(0xFFFFFFFF);
             ((TextView) root.findViewById(R.id.themeRow)).setTextColor(0xFFFFFFFF);
