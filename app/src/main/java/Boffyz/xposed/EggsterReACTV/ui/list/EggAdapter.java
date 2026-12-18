@@ -52,22 +52,46 @@ public class EggAdapter extends ArrayAdapter<Egg> {
     }
 @Override
 public View getView(int position, View convertView, ViewGroup parent) {
-    final Egg egg = getItem(position);
-    if (convertView == null)
-        convertView = LayoutInflater.from(context).inflate(R.layout.item_easter_egg, parent, false);
+        final Egg egg = getItem(position);
+        String themeId = ThemeManager.getThemeId(context);
 
-    if (ThemeManager.HOLO.equals(ThemeManager.getThemeId(context))) {
-    convertView.setBackgroundResource(R.drawable.holo_list_selector);
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        convertView.setForeground(null);
+        int layoutRes = R.layout.item_easter_egg_material;
+        if (ThemeManager.GINGERBREAD.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_gb;
+        } else if (ThemeManager.HOLO.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_holo;
+        } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_cm;
+        } else if (ThemeManager.MATERIAL_YOU.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_material_you;
+        }
+
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(layoutRes, parent, false);
+        }
+
+        if (ThemeManager.HOLO.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.holo_list_selector);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                convertView.setForeground(null);
+            }
+        } else if (ThemeManager.GINGERBREAD.equals(themeId)) {
+            convertView.setBackgroundResource(0);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                convertView.setForeground(null);
+            }
+        } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.holo_list_selector);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                convertView.setForeground(null);
+            }
+        }
+
+        switchHandler(convertView, position);
+        itemHandler(convertView, egg);
+
+        return convertView;
     }
-}
-
-    switchHandler(convertView, position);
-    itemHandler(convertView, egg);
-
-    return convertView;
-}
 
     private void itemHandler(View convertView, final Egg egg) {
         final TextView textView = (TextView) convertView.findViewById(R.id.egg_title);
@@ -75,6 +99,10 @@ public View getView(int position, View convertView, ViewGroup parent) {
 
         String name = egg.getName();
         textView.setText(name);
+        TextView subtitle = (TextView) convertView.findViewById(R.id.egg_subtitle);
+        if (subtitle != null) {
+            subtitle.setText(R.string.cm_egg_subtitle);
+        }
 
         imageView.setImageResource(egg.getDrawableRes(context));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
