@@ -81,19 +81,6 @@ public class MainActivity extends AppCompatActivity {
             try {
                 int surface = com.google.android.material.color.MaterialColors.getColor(
                         eggList, com.google.android.material.R.attr.colorSurface);
-                int onSurface = com.google.android.material.color.MaterialColors.getColor(
-                        eggList, com.google.android.material.R.attr.colorOnSurface);
-                eggList.setBackgroundColor(surface);
-                eggList.setCacheColorHint(surface);
-                View rootContent = findViewById(android.R.id.content);
-                if (rootContent != null) rootContent.setBackgroundColor(surface);
-            } catch (Throwable ignored) {
-            }
-        }
-        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
-            try {
-                int surface = com.google.android.material.color.MaterialColors.getColor(
-                        eggList, com.google.android.material.R.attr.colorSurface);
                 eggList.setBackgroundColor(surface);
             } catch (Throwable ignored) {
             }
