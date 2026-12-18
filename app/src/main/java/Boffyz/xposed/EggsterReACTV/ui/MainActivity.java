@@ -661,7 +661,7 @@ Toast.makeText(
         if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
             return new MaterialAlertDialogBuilder(this);
         }
-        return dialogBuilder();
+        return new AlertDialog.Builder(this);
     }
 
 }
