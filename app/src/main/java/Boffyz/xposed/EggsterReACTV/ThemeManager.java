@@ -10,6 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.color.DynamicColors;
 import com.google.android.material.color.MaterialColors;
@@ -74,6 +75,9 @@ public final class ThemeManager {
         for (int i = 0; i < all.length; i++) {
             if (all[i].equals(current)) return i;
         }
+        for (int i = 0; i < all.length; i++) {
+            if (MATERIAL.equals(all[i])) return i;
+        }
         return 0;
     }
 
@@ -122,9 +126,8 @@ public final class ThemeManager {
             toolbar.setTitleTextColor(Color.WHITE);
             toolbar.setElevation(0f);
         } else if (MATERIAL.equals(id)) {
-            toolbar.setBackgroundColor(0xFF009688);
+            toolbar.setBackgroundResource(R.drawable.toolbar_bg);
             toolbar.setTitleTextColor(Color.WHITE);
-            toolbar.setElevation(4f);
         } else if (MATERIAL_YOU.equals(id)) {
             int surface = safeColor(toolbar,
                     com.google.android.material.R.attr.colorSurface, 0xFFFFFBFE);
@@ -177,11 +180,11 @@ public final class ThemeManager {
             if (themeRow != null) { themeRow.setBackgroundColor(0xFF111111); themeRow.setTextColor(0xFF00B4FF); }
             iconTint = 0xFF00B4FF;
         } else if (MATERIAL.equals(id)) {
-            if (scroll != null) scroll.setBackgroundResource(R.drawable.material_dialog_bg);
-            if (contacts != null) contacts.setBackgroundResource(R.drawable.material_dialog_bg);
-            if (langRow != null) { langRow.setBackgroundColor(0xFF009688); langRow.setTextColor(Color.WHITE); }
-            if (themeRow != null) { themeRow.setBackgroundColor(0xFF009688); themeRow.setTextColor(Color.WHITE); }
-            iconTint = 0xFF009688;
+            int primary = ContextCompat.getColor(context, R.color.colorPrimary);
+            int accent = ContextCompat.getColor(context, R.color.colorAccent);
+            if (langRow != null) { langRow.setBackgroundColor(primary); langRow.setTextColor(Color.WHITE); }
+            if (themeRow != null) { themeRow.setBackgroundColor(primary); themeRow.setTextColor(Color.WHITE); }
+            iconTint = accent;
         } else if (MATERIAL_YOU.equals(id)) {
             if (scroll != null) scroll.setBackgroundResource(R.drawable.m3_dialog_bg);
             if (contacts != null) contacts.setBackgroundResource(R.drawable.m3_dialog_bg);
