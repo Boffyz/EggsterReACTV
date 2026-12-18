@@ -74,15 +74,7 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         String themeId = ThemeManager.getThemeId(this);
-if (ThemeManager.HOLO.equals(themeId)) {
-    toolbar.setBackgroundResource(R.drawable.holo_toolbar);
-} else if (ThemeManager.CANDYCANE.equals(themeId)) {
-    toolbar.setBackgroundResource(R.drawable.candy_toolbar);
-    toolbar.setTitleTextColor(0xFFFFFFFF);
-} else if (ThemeManager.GINGERBREAD.equals(themeId)) {
-    toolbar.setBackgroundResource(R.drawable.gb_toolbar);
-    toolbar.setTitleTextColor(0xFF222222);
-}
+        ThemeManager.styleToolbar(toolbar);
 
         eggList = (ListView) findViewById(R.id.egg_list);
 
@@ -491,34 +483,7 @@ Toast.makeText(
 
         dialog.setContentView(root);
 
-        String aboutTheme = ThemeManager.getThemeId(this);
-        if (ThemeManager.HOLO.equals(aboutTheme)) {
-            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.holo_dialog_bg);
-            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.holo_dialog_bg);
-        } else if (ThemeManager.GINGERBREAD.equals(aboutTheme)) {
-            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.gb_dialog_bg);
-            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.gb_dialog_bg);
-            ((TextView) root.findViewById(R.id.languageRow)).setTextColor(0xFFFFFFFF);
-            ((TextView) root.findViewById(R.id.themeRow)).setTextColor(0xFFFFFFFF);
-        } else if (ThemeManager.MATERIAL_YOU.equals(aboutTheme)) {
-            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.m3_dialog_bg);
-            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.m3_dialog_bg);
-        } else if (ThemeManager.CANDYCANE.equals(aboutTheme)) {
-            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.candy_dialog_bg);
-            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.candy_contact_bg);
-            // red bars use ?attr/colorPrimary — make sure text on them is white
-            ((TextView) root.findViewById(R.id.languageRow)).setTextColor(0xFFFFFFFF);
-            ((TextView) root.findViewById(R.id.themeRow)).setTextColor(0xFFFFFFFF);
-
-            // tint the contact icons white so they stand out on the red panel
-            LinearLayout contactPanel = (LinearLayout) root.findViewById(R.id.contactPanel);
-            for (int i = 0; i < contactPanel.getChildCount(); i++) {
-                View child = contactPanel.getChildAt(i);
-                if (child instanceof ImageView) {
-                    ((ImageView) child).setColorFilter(0xFFFFFFFF);
-                }
-            }
-        }
+        ThemeManager.styleAboutDialog(root, MainActivity.this);
 
         dialog.getWindow().setLayout(
                 getResources().getDisplayMetrics().widthPixels,
