@@ -92,6 +92,8 @@ public final class ThemeManager {
         } else if (MATERIAL_YOU.equals(id)) {
             activity.setTheme(R.style.Theme_Eggster_MaterialYou);
             DynamicColors.applyToActivityIfAvailable(activity);
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(
+                    androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
         } else if (CANDYCANE.equals(id)) {
             activity.setTheme(R.style.AppTheme_NoActionBar_Candycane);
         } else {

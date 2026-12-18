@@ -94,26 +94,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
         textView.setText(name);
         if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(context))) {
             textView.setTextColor(com.google.android.material.color.MaterialColors.getColor(
-                textView, com.google.android.material.R.attr.colorOnSurface));
-        }
-        TextView subtitle = (TextView) convertView.findViewById(R.id.egg_subtitle);
-        if (subtitle != null) {
-            subtitle.setText(R.string.cm_egg_subtitle);
-        }
-
-        imageView.setImageResource(egg.getDrawableRes(context));
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
-            imageView.setElevation(0.5f);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && name.equals(Egg.N_PREVIEW.getName())) {
-            convertView.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public boolean onLongClick(View view) {
-                    textView.setText(new String(Character.toChars(0x1F31A)));
-                    imageView.setImageResource(R.drawable.logo_nm);
-                    return false;
-                }
-            });
+                    textView, com.google.android.material.R.attr.colorOnSurface));
         }
 
         imageView.setOnClickListener(new View.OnClickListener() {
