@@ -368,15 +368,14 @@ public class MainActivity extends AppCompatActivity {
                                                 .putBoolean("reopen_about", true)
                                                 .apply();
 
-                                        // proof: the language's name and the word "Screensavers" in that language
-                                        Toast.makeText(
-                                                getApplicationContext(),
-                                                Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)
-                                                        + ": "
-                                                        + Boffyz.xposed.EggsterReACTV.Languages.text(
-                                                                MainActivity.this,
-                                                                R.string.ss_title),
-                                                Toast.LENGTH_LONG).show();
+// language
+Toast.makeText(
+        getApplicationContext(),
+        Boffyz.xposed.EggsterReACTV.Languages.text(
+                MainActivity.this,
+                R.string.lang_toast,
+                Boffyz.xposed.EggsterReACTV.Languages.currentLabel(MainActivity.this)),
+        Toast.LENGTH_SHORT).show();
 
                                         recreate();
                                     }
@@ -623,6 +622,26 @@ public class MainActivity extends AppCompatActivity {
                 .setIncludeOwnLicense(true)
                 .setThemeResourceId(R.style.AppTheme_Dialog)
                 .build()
+                .show();
+    }
+
+    private void handleOldPreferences() {
+
+        SharedPreferences pref = getSharedPreferences(
+                "ver_info", Context.MODE_PRIVATE);
+
+        int ver = pref.getInt("version", 0);
+
+        if (ver < 11) {
+            new PreferenceManager(getApplicationContext()).clear();
+        }
+
+        pref.edit()
+                .putInt("version", BuildConfig.VERSION_CODE)
+                .commit();
+    }
+}
+    .build()
                 .show();
     }
 
