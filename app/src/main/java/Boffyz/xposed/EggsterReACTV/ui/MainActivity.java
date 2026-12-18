@@ -85,6 +85,10 @@ if (ThemeManager.HOLO.equals(themeId)) {
 
         eggList = (ListView) findViewById(R.id.egg_list);
 
+        if (ThemeManager.GINGERBREAD.equals(themeId)) {
+            eggList.setSelector(R.drawable.gb_list_selector);
+        }
+
         ArrayList<Egg> eggs = new ArrayList<>();
 
         for (Egg e : Egg.values()) {
@@ -94,11 +98,6 @@ if (ThemeManager.HOLO.equals(themeId)) {
         }
 
         final EggAdapter eggAdapter = new EggAdapter(this, eggs);
-        if (ThemeManager.GINGERBREAD.equals(themeId)) {
-    eggList.setSelector(R.drawable.gb_list_selector);
-}
-
-final EggAdapter eggAdapter = new EggAdapter(this, eggs);
 
 
         // "Extras" section (banner) at the bottom of the list
