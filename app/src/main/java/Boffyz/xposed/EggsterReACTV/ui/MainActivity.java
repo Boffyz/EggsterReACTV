@@ -641,23 +641,3 @@ Toast.makeText(
                 .commit();
     }
 }
-    .build()
-                .show();
-    }
-
-    private void handleOldPreferences() {
-
-        SharedPreferences pref = getSharedPreferences(
-                "ver_info", Context.MODE_PRIVATE);
-
-        int ver = pref.getInt("version", 0);
-
-        if (ver < 11) {
-            new PreferenceManager(getApplicationContext()).clear();
-        }
-
-        pref.edit()
-                .putInt("version", BuildConfig.VERSION_CODE)
-                .commit();
-    }
-}
