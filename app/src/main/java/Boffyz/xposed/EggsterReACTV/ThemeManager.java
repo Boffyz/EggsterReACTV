@@ -126,8 +126,9 @@ public final class ThemeManager {
             toolbar.setTitleTextColor(Color.WHITE);
             toolbar.setElevation(0f);
         } else if (MATERIAL.equals(id)) {
-            toolbar.setBackgroundResource(R.drawable.toolbar_bg);
+            toolbar.setBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimary));
             toolbar.setTitleTextColor(Color.WHITE);
+            toolbar.setElevation(0f);
         } else if (MATERIAL_YOU.equals(id)) {
             int surface = safeColor(toolbar,
                     com.google.android.material.R.attr.colorSurface, 0xFFFFFBFE);
