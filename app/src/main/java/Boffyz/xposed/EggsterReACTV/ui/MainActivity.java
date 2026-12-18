@@ -10,6 +10,7 @@ import android.os.Bundle;
 
 import Boffyz.xposed.EggsterReACTV.ThemeManager;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
 import androidx.appcompat.app.AlertDialog;
@@ -273,7 +274,7 @@ if (ThemeManager.HOLO.equals(themeId)) {
         if (isAppInstalled("tk.wasdennnoch.androidn_ify")
                 && !pref.hasWarned()) {
 
-            AlertDialog.Builder alert = new AlertDialog.Builder(this);
+            AlertDialog.Builder alert = dialogBuilder();
 
             alert.setTitle(R.string.warn_title);
             alert.setMessage(R.string.warn_message);
@@ -349,7 +350,7 @@ if (ThemeManager.HOLO.equals(themeId)) {
             @Override
             public void onClick(View v) {
 
-                new AlertDialog.Builder(MainActivity.this)
+                dialogBuilder()
                         .setTitle(Boffyz.xposed.EggsterReACTV.Languages.text(
                                 MainActivity.this,
                                 R.string.lang_dialog_title))
@@ -403,7 +404,7 @@ Toast.makeText(
             @Override
             public void onClick(View v) {
 
-                new AlertDialog.Builder(MainActivity.this)
+                dialogBuilder()
                         .setTitle("Theme")
                         .setSingleChoiceItems(
                                 ThemeManager.labels(),
@@ -494,6 +495,14 @@ Toast.makeText(
         if (ThemeManager.HOLO.equals(aboutTheme)) {
             root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.holo_dialog_bg);
             root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.holo_dialog_bg);
+        } else if (ThemeManager.GINGERBREAD.equals(aboutTheme)) {
+            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.gb_dialog_bg);
+            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.gb_dialog_bg);
+            ((TextView) root.findViewById(R.id.languageRow)).setTextColor(0xFFFFFFFF);
+            ((TextView) root.findViewById(R.id.themeRow)).setTextColor(0xFFFFFFFF);
+        } else if (ThemeManager.MATERIAL_YOU.equals(aboutTheme)) {
+            root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.m3_dialog_bg);
+            root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.m3_dialog_bg);
         } else if (ThemeManager.CANDYCANE.equals(aboutTheme)) {
             root.findViewById(R.id.scroll).setBackgroundResource(R.drawable.candy_dialog_bg);
             root.findViewById(R.id.contactPanel).setBackgroundResource(R.drawable.candy_contact_bg);
@@ -648,4 +657,11 @@ Toast.makeText(
                 .putInt("version", BuildConfig.VERSION_CODE)
                 .commit();
     }
+    private AlertDialog.Builder dialogBuilder() {
+        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+            return new MaterialAlertDialogBuilder(this);
+        }
+        return dialogBuilder();
+    }
+
 }
