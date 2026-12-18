@@ -8,7 +8,7 @@ public final class ThemeManager {
     public static final String PREF_NAME = "theme_prefs";
     public static final String KEY_THEME = "theme";
 
-    public static final String CLASSIC = "classic";
+    public static final String DEFAULT = "default";
     public static final String HOLO = "holo";
     public static final String GINGERBREAD = "gingerbread";
     public static final String MODERN = "modern";
@@ -18,8 +18,8 @@ public final class ThemeManager {
 
     public static String[] labels() {
         return new String[]{
-                "Classic",
-                "Holo / Cyanogen",
+                "Default",
+                "Holo",
                 "Gingerbread",
                 "Modern Material",
                 "Candy Cane"
@@ -27,12 +27,12 @@ public final class ThemeManager {
     }
 
     public static String[] ids() {
-        return new String[]{CLASSIC, HOLO, GINGERBREAD, MODERN, CANDYCANE};
+        return new String[]{DEFAULT, HOLO, GINGERBREAD, MODERN, CANDYCANE};
     }
 
     public static String getThemeId(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-                .getString(KEY_THEME, CLASSIC);
+                .getString(KEY_THEME, DEFAULT);
     }
 
     public static void setThemeId(Context context, String id) {

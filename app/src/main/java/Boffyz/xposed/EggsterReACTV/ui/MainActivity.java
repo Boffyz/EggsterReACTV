@@ -73,12 +73,15 @@ public class MainActivity extends AppCompatActivity {
         setSupportActionBar(toolbar);
 
         String themeId = ThemeManager.getThemeId(this);
-        if (ThemeManager.HOLO.equals(themeId)) {
-            toolbar.setBackgroundResource(R.drawable.holo_toolbar);
-        } else if (ThemeManager.CANDYCANE.equals(themeId)) {
-            toolbar.setBackgroundResource(R.drawable.candy_toolbar);
-            toolbar.setTitleTextColor(0xFFFFFFFF);
-        }
+if (ThemeManager.HOLO.equals(themeId)) {
+    toolbar.setBackgroundResource(R.drawable.holo_toolbar);
+} else if (ThemeManager.CANDYCANE.equals(themeId)) {
+    toolbar.setBackgroundResource(R.drawable.candy_toolbar);
+    toolbar.setTitleTextColor(0xFFFFFFFF);
+} else if (ThemeManager.GINGERBREAD.equals(themeId)) {
+    toolbar.setBackgroundResource(R.drawable.gb_toolbar);
+    toolbar.setTitleTextColor(0xFF222222);
+}
 
         eggList = (ListView) findViewById(R.id.egg_list);
 
@@ -91,6 +94,12 @@ public class MainActivity extends AppCompatActivity {
         }
 
         final EggAdapter eggAdapter = new EggAdapter(this, eggs);
+        if (ThemeManager.GINGERBREAD.equals(themeId)) {
+    eggList.setSelector(R.drawable.gb_list_selector);
+}
+
+final EggAdapter eggAdapter = new EggAdapter(this, eggs);
+
 
         // "Extras" section (banner) at the bottom of the list
         View extrasFooter = getLayoutInflater().inflate(
@@ -439,10 +448,10 @@ Toast.makeText(
 
                         TextView tv = (TextView) view;
 
-                        if (ayy < 5)
+                        if (ayy < 3)
                             tv.setText(tv.getText()
                                     + "\n\nthe plush on top of this text is a meowth plush from Japan");
-                        else if (ayy == 5)
+                        else if (ayy == 3)
                             tv.setText(tv.getText()
                                     + "\n\nbro");
 
