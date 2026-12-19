@@ -115,7 +115,7 @@ public class CustomLineageActivity extends Activity {
 
             if (mLogoBitmap != null) {
                 canvas.save();
-                float target = mRadius * 2.9f;
+                float target = mRadius * 3.5f;
                 float scale = target / Math.max(1,
                         Math.max(mLogoBitmap.getWidth(), mLogoBitmap.getHeight()));
                 float bw = mLogoBitmap.getWidth();

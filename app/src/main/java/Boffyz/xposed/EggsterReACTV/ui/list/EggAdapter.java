@@ -99,7 +99,9 @@ public View getView(int position, View convertView, ViewGroup parent) {
         }
         TextView subtitle = (TextView) convertView.findViewById(R.id.egg_subtitle);
         if (subtitle != null) {
-            subtitle.setText(R.string.cm_egg_subtitle);
+            String key = "cm_subtitle_" + egg.getId().toLowerCase(java.util.Locale.ROOT);
+            int resId = context.getResources().getIdentifier(key, "string", context.getPackageName());
+            subtitle.setText(resId != 0 ? resId : R.string.cm_egg_subtitle);
         }
 
         imageView.setImageResource(egg.getDrawableRes(context));
