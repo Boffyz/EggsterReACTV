@@ -452,6 +452,39 @@
                 android:exported="false"
                 android:label="Custom BeanBag"
                 android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <activity
+                android:name=".screensavers.Win95PreviewActivity"
+                android:exported="false"
+                android:configChanges="orientation|screenSize|keyboardHidden"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <service android:name=".screensavers.Win95MystifyService"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:label="@string/win95_mystify"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter><action android:name="android.service.dreams.DreamService"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/mystify_dream"/>
+        </service>
+
+        <service android:name=".screensavers.Win95PipesService"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:label="@string/win95_pipes"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter><action android:name="android.service.dreams.DreamService"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/pipes_dream"/>
+        </service>
+
+        <service android:name=".screensavers.Win95FlowerBoxService"
+                android:exported="true"
+                android:icon="@mipmap/ic_launcher"
+                android:label="@string/win95_flowerbox"
+                android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter><action android:name="android.service.dreams.DreamService"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+            <meta-data android:name="android.service.dream" android:resource="@xml/flowerbox_dream"/>
+        </service>
     </application>
 
 </manifest>

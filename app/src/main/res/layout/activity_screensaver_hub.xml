@@ -104,4 +104,52 @@
         </RelativeLayout>
 
     </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ss_win95_mystify"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:clickable="true"
+        android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/logo_screensavers" android:contentDescription="@null"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:textSize="16sp"
+            android:text="@string/win95_mystify"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ss_win95_pipes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:clickable="true"
+        android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/logo_screensavers" android:contentDescription="@null"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:textSize="16sp"
+            android:text="@string/win95_pipes"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ss_win95_flowerbox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="16dp"
+        android:clickable="true"
+        android:background="?attr/selectableItemBackground">
+        <ImageView android:layout_width="40dp" android:layout_height="40dp"
+            android:src="@drawable/logo_screensavers" android:contentDescription="@null"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:textSize="16sp"
+            android:text="@string/win95_flowerbox"/>
+    </LinearLayout>
 </LinearLayout>

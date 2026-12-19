@@ -73,4 +73,7 @@
     <string name="ss_more_soon">🌌</string>
     <string name="ss_dream_missing">This phone has no screensaver settings page.</string>
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
+    <string name="win95_mystify">Mystify (Windows 95)</string>
+    <string name="win95_pipes">3D Pipes (Windows 95)</string>
+    <string name="win95_flowerbox">3D FlowerBox (Windows 95)</string>
 </resources>
