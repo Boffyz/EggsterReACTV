@@ -115,7 +115,7 @@ public class CustomLineageActivity extends Activity {
 
             if (mLogoBitmap != null) {
                 canvas.save();
-                float target = mRadius * 2.2f;
+                float target = mRadius * 2.9f;
                 float scale = target / Math.max(1,
                         Math.max(mLogoBitmap.getWidth(), mLogoBitmap.getHeight()));
                 float bw = mLogoBitmap.getWidth();
@@ -151,21 +151,12 @@ public class CustomLineageActivity extends Activity {
         if (mTouchHeld > 0) {
             long held = System.currentTimeMillis() - mTouchHeld;
             if (held >= LONG_PRESS_TIMEOUT) {
-                final int taps = mTapCount;
                 mTouchHeld = 0;
                 mTapCount = 0;
                 mLayout.post(() -> {
                     try {
-                        if (taps >= 5) {
-                            startActivity(new Intent(CustomLineageActivity.this, Ocquarium.class)
-                                    .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
-                                            | Intent.FLAG_ACTIVITY_CLEAR_TASK
-                                            | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS));
-                        } else {
-                            startActivity(new Intent(CustomLineageActivity.this,
-                                    CustomBeanBag.class));
-                            finish();
-                        }
+                        startActivity(new Intent(CustomLineageActivity.this, CustomBeanBag.class));
+                        finish();
                     } catch (ActivityNotFoundException ex) {
                         Log.e("CustomLineageActivity", "No more eggs.", ex);
                     }
