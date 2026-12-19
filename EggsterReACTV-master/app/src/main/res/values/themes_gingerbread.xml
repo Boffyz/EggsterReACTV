@@ -64,12 +64,16 @@
     </style>
 
     <style name="Widget.Eggster.GB.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
+        <item name="android:background">@null</item>
         <item name="android:button">@drawable/gb_checkbox</item>
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="buttonTint">@null</item>
     </style>
 
     <style name="Widget.Eggster.GB.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
+        <item name="android:background">@null</item>
         <item name="android:button">@drawable/gb_radio</item>
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="buttonTint">@null</item>
@@ -82,6 +86,8 @@
     </style>
 
     <style name="Widget.Eggster.GB.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
+        <item name="android:background">@null</item>
         <item name="android:track">@drawable/gb_switch_track</item>
         <item name="android:thumb">@drawable/gb_switch_thumb</item>
     </style>
