@@ -272,7 +272,7 @@ private static Bitmap outlinedLineageIconCache;
             Canvas c = new Canvas(src);
             d.setBounds(0, 0, bw, bh);
             d.draw(c);
-            int pad = Math.max(2, Math.round(5 * getResources().getDisplayMetrics().density));
+            int pad = Math.max(2, Math.round(3.5 * getResources().getDisplayMetrics().density));
             Bitmap out = Bitmap.createBitmap(bw + pad * 2, bh + pad * 2, Bitmap.Config.ARGB_8888);
             Canvas oc = new Canvas(out);
             Paint white = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
