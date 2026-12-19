@@ -108,8 +108,6 @@ public View getView(int position, View convertView, ViewGroup parent) {
 
         convertView.setOnLongClickListener(null);
         imageView.setOnLongClickListener(null);
-        );
-        }
 
         imageView.setOnClickListener(new View.OnClickListener() {
             @Override
