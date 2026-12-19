@@ -91,6 +91,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
         final ImageView imageView = (ImageView) convertView.findViewById(R.id.egg_image);
 
         String name = egg.getName();
+        convertView.setTag(R.id.egg_title, name);
         textView.setText(name);
         if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(context))) {
             textView.setTextColor(com.google.android.material.color.MaterialColors.getColor(
@@ -112,7 +113,8 @@ public View getView(int position, View convertView, ViewGroup parent) {
             convertView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public boolean onLongClick(View view) {
-                    if (!Egg.N_PREVIEW.getName().equals(name)) return false;
+                    Object tag = view.getTag(R.id.egg_title);
+                    if (!Egg.N_PREVIEW.getName().equals(tag)) return false;
                     textView.setText(new String(Character.toChars(0x1F31A)));
                     imageView.setImageResource(R.drawable.logo_nm);
                     return false;
