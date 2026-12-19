@@ -112,6 +112,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
             convertView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public boolean onLongClick(View view) {
+                    if (!Egg.N_PREVIEW.getName().equals(name)) return false;
                     textView.setText(new String(Character.toChars(0x1F31A)));
                     imageView.setImageResource(R.drawable.logo_nm);
                     return false;
