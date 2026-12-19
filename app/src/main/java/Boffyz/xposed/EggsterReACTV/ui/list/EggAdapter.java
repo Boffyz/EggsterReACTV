@@ -74,7 +74,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
                 convertView.setForeground(null);
             }
         } else if (ThemeManager.GINGERBREAD.equals(themeId)) {
-            convertView.setBackgroundResource(0);
+            convertView.setBackgroundResource(R.drawable.gb_row_selector);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 convertView.setForeground(null);
             }
@@ -104,6 +104,9 @@ public View getView(int position, View convertView, ViewGroup parent) {
         imageView.setImageResource(egg.getDrawableRes(context));
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP)
             imageView.setElevation(0.5f);
+
+        convertView.setOnLongClickListener(null);
+        imageView.setOnLongClickListener(null);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && name.equals(Egg.N_PREVIEW.getName())) {
             convertView.setOnLongClickListener(new View.OnLongClickListener() {
