@@ -73,7 +73,16 @@
     <string name="ss_more_soon">🌌</string>
     <string name="ss_dream_missing">This phone has no screensaver settings page.</string>
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
-    <string name="win95_mystify">Mystify (Windows 95)</string>
-    <string name="win95_pipes">3D Pipes (Windows 95)</string>
-    <string name="win95_flowerbox">3D FlowerBox (Windows 95)</string>
+    <string name="ss_mystify_name">Mystify (Windows 95)</string>
+    <string name="ss_mystify_summary">Classic bouncing lines with fading trails</string>
+    <string name="ss_mystify_desc">Recreates the classic Windows 95 Mystify screensaver: colourful polygons bounce around and leave fading trails.</string>
+    <string name="ss_mystify_speed">Speed: %1$d</string>
+    <string name="ss_mystify_shapes">Shapes: %1$d</string>
+    <string name="ss_mystify_trail">Trail length: %1$d</string>
+    <string name="ss_mystify_palette_header">Colours</string>
+    <string name="ss_mystify_palette_classic">Classic (cyan &amp; magenta)</string>
+    <string name="ss_mystify_palette_terminal">Terminal green</string>
+    <string name="ss_mystify_palette_fire">Fire (orange &amp; yellow)</string>
+    <string name="ss_mystify_palette_rainbow">Rainbow</string>
+    <string name="ss_dream_unavailable">Could not open screen saver settings</string>
 </resources>

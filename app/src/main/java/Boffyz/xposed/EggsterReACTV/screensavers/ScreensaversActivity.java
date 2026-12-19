@@ -35,7 +35,6 @@ public class ScreensaversActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screensaver_hub);
-        bindWin95Screensavers();
 
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -56,6 +55,13 @@ public class ScreensaversActivity extends AppCompatActivity {
                 startActivity(new Intent(ScreensaversActivity.this, MazeSettingsActivity.class));
             }
         });
+
+        findViewById(R.id.hub_mystify).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(ScreensaversActivity.this, MystifySettingsActivity.class));
+            }
+        });
     }
 
     @Override
@@ -64,24 +70,5 @@ public class ScreensaversActivity extends AppCompatActivity {
         return true;
     }
 
-    private void bindWin95Screensavers() {
-        int[][] ids = {
-            { R.id.ss_win95_mystify, Win95DreamService.MODE_MYSTIFY },
-            { R.id.ss_win95_pipes, Win95DreamService.MODE_PIPES },
-            { R.id.ss_win95_flowerbox, Win95DreamService.MODE_FLOWERBOX }
-        };
-        for (final int[] pair : ids) {
-            View v = findViewById(pair[0]);
-            if (v != null) {
-                v.setOnClickListener(new View.OnClickListener() {
-                    @Override public void onClick(View view) {
-                        startActivity(new android.content.Intent(
-                                ScreensaversActivity.this, Win95PreviewActivity.class)
-                                .putExtra(Win95DreamService.EXTRA_MODE, pair[1]));
-                    }
-                });
-            }
-        }
-    }
 
 }
