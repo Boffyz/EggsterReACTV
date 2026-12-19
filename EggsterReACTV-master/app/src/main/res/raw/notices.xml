@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<notices>
+    <notice>
+        <name>Android Open Source Project</name>
+        <url>https://github.com/android/platform_frameworks_base/</url>
+        <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
+        <license>Apache Software License 2.0</license>
+    </notice>
+    <notice>
+        <name>AndroidX / Material Components</name>
+        <url>https://github.com/android/platform_frameworks_base/</url>
+        <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
+        <license>Apache Software License 2.0</license>
+    </notice>
+    <notice>
+        <name>Remote Preferences</name>
+        <url>https://github.com/apsun/RemotePreferences/</url>
+        <license>MIT License</license>
+    </notice>
+    <notice>
+        <name>Vector Old</name>
+        <url>https://github.com/seven332/VectorOld</url>
+    </notice>
+</notices>

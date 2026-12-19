@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Eggster.HoloLight" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#FFFFFFFF</item>
+        <item name="colorPrimary">#FFF3F3F3</item>
+        <item name="colorPrimaryDark">#FF000000</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FF7A7A7A</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="colorControlHighlight">#3333B5E5</item>
+        <item name="android:textColorPrimary">#FF333333</item>
+        <item name="android:textColorSecondary">#FF666666</item>
+        <item name="android:textColorHint">#FF999999</item>
+        <item name="android:listDivider">@drawable/holo_light_list_divider</item>
+        <item name="android:listSelector">@drawable/holo_list_selector</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.HoloLight.Dialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.HoloLight.Button</item>
+        <item name="switchStyle">@style/Widget.Eggster.HoloLight.Switch</item>
+        <item name="android:statusBarColor">#FF000000</item>
+        <item name="android:navigationBarColor">#FF000000</item>
+    </style>
+
+    <style name="Theme.Eggster.HoloLight.Dialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/holo_light_dialog_panel</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="colorAccent">#FF33B5E5</item>
+        <item name="colorControlNormal">#FF7A7A7A</item>
+        <item name="colorControlActivated">#FF33B5E5</item>
+        <item name="android:textColorPrimary">#FF333333</item>
+        <item name="android:textColorSecondary">#FF666666</item>
+        <item name="android:textColorAlertDialogListItem">#FF333333</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/holo_light_radio_selector</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.HoloLight.Button.Borderless</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.HoloLight.Button.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.HoloLight.Button.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.HoloLight.Button.Borderless</item>
+    </style>
+
+    <style name="Widget.Eggster.HoloLight.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/holo_light_btn</item>
+        <item name="android:textColor">#FF333333</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="backgroundTint">@null</item>
+    </style>
+
+    <style name="Widget.Eggster.HoloLight.Button.Borderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textColor">#FF33B5E5</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.Eggster.HoloLight.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/holo_light_switch_track</item>
+        <item name="android:thumb">@drawable/holo_switch_thumb</item>
+    </style>
+</resources>

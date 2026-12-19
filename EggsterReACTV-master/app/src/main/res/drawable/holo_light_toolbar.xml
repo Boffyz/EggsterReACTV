@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recreation of the Holo Light action bar: light surface with a cyan bottom rule. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="rectangle"><solid android:color="#FFF3F3F3"/></shape></item>
+    <item android:gravity="bottom" android:height="2dp">
+        <shape android:shape="rectangle"><solid android:color="#FF33B5E5"/></shape>
+    </item>
+</layer-list>
