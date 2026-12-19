@@ -85,7 +85,7 @@ public class CustomBeanBag extends Activity {
                 R.drawable.splash,
                 R.drawable.splash,
                 R.drawable.splash,
-                R.drawable.splashdroid,
+                R.drawable.splash,
         };
         static int COLORS[] = {
                 0xFF00CC00,
