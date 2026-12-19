@@ -14,6 +14,8 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
@@ -116,10 +118,24 @@ public class CustomLineageActivity extends Activity {
                 float target = mRadius * 2.2f;
                 float scale = target / Math.max(1,
                         Math.max(mLogoBitmap.getWidth(), mLogoBitmap.getHeight()));
-                canvas.translate(-mLogoBitmap.getWidth() * scale / 2f,
-                                 -mLogoBitmap.getHeight() * scale / 2f);
+                float bw = mLogoBitmap.getWidth();
+                float bh = mLogoBitmap.getHeight();
+                canvas.translate(-bw * scale / 2f, -bh * scale / 2f);
                 canvas.scale(scale, scale);
-                canvas.drawBitmap(mLogoBitmap, 0, 0, mLogoPaint);
+
+                Paint outlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                outlinePaint.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
+                Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                fillPaint.setColorFilter(new PorterDuffColorFilter(mPalette[mDarkest], PorterDuff.Mode.SRC_IN));
+
+                float o = Math.max(1f, bw / 48f);
+                for (float dx = -o; dx <= o; dx += o) {
+                    for (float dy = -o; dy <= o; dy += o) {
+                        if (dx == 0 && dy == 0) continue;
+                        canvas.drawBitmap(mLogoBitmap, dx, dy, outlinePaint);
+                    }
+                }
+                canvas.drawBitmap(mLogoBitmap, 0, 0, fillPaint);
                 canvas.restore();
             }
 

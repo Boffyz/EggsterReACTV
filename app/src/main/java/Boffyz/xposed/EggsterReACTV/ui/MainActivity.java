@@ -1,4 +1,10 @@
 package Boffyz.xposed.EggsterReACTV.ui;
+import android.graphics.drawable.Drawable;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.Paint;
+import android.graphics.Canvas;
+import android.graphics.Bitmap;
 
 import android.app.Dialog;
 import android.content.*;
@@ -236,12 +242,55 @@ public class MainActivity extends AppCompatActivity {
         if (image == null || title == null) return;
         if (lineageCustomRevealed) {
             title.setText("???");
-            image.setImageResource(R.drawable.custom_lineage_icon);
-            image.setColorFilter(0xFF000000);
+            Bitmap outlined = getOutlinedLineageIcon();
+            if (outlined != null) {
+                image.setImageBitmap(outlined);
+                image.clearColorFilter();
+            } else {
+                image.setImageResource(R.drawable.custom_lineage_icon);
+                image.setColorFilter(0xFF000000);
+            }
         } else {
             title.setText(R.string.extras_lineage_title);
             image.setImageResource(R.drawable.logo_lineage);
             image.clearColorFilter();
+        }
+    }
+
+private static Bitmap outlinedLineageIconCache;
+    private Bitmap getOutlinedLineageIcon() {
+        if (outlinedLineageIconCache != null) return outlinedLineageIconCache;
+        try {
+            Drawable d = getResources().getDrawable(R.drawable.custom_lineage_icon, getTheme());
+            int w = Math.max(1, d.getIntrinsicWidth());
+            int h = Math.max(1, d.getIntrinsicHeight());
+            int max = 128;
+            float scale = Math.min((float) max / w, (float) max / h);
+            int bw = Math.max(1, Math.round(w * scale));
+            int bh = Math.max(1, Math.round(h * scale));
+            Bitmap src = Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888);
+            Canvas c = new Canvas(src);
+            d.setBounds(0, 0, bw, bh);
+            d.draw(c);
+            int pad = Math.max(2, Math.round(3 * getResources().getDisplayMetrics().density));
+            Bitmap out = Bitmap.createBitmap(bw + pad * 2, bh + pad * 2, Bitmap.Config.ARGB_8888);
+            Canvas oc = new Canvas(out);
+            Paint white = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            white.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));
+            Paint black = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            black.setColorFilter(new PorterDuffColorFilter(0xFF000000, PorterDuff.Mode.SRC_IN));
+            int step = Math.max(1, pad / 2);
+            for (int dx = -pad; dx <= pad; dx += step) {
+                for (int dy = -pad; dy <= pad; dy += step) {
+                    if (dx == 0 && dy == 0) continue;
+                    oc.drawBitmap(src, pad + dx, pad + dy, white);
+                }
+            }
+            oc.drawBitmap(src, pad, pad, black);
+            outlinedLineageIconCache = out;
+            return out;
+        } catch (Throwable t) {
+            return null;
         }
     }
 
