@@ -14,10 +14,10 @@
         <item name="android:textColorHint">#FF808080</item>
         <item name="android:listDivider">@drawable/gb_divider</item>
         <item name="android:alertDialogTheme">@style/Theme.Eggster.Gingerbread.Dialog</item>
-                <item name="selectableItemBackground">@drawable/gb_row_selector</item>
-        <item name="selectableItemBackgroundBorderless">@drawable/gb_row_selector</item>
-        <item name="android:selectableItemBackground">@drawable/gb_row_selector</item>
-        <item name="android:selectableItemBackgroundBorderless">@drawable/gb_row_selector</item>
+                <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
         <item name="android:buttonStyle">@style/Widget.Eggster.GB.Button</item>
         <item name="android:checkboxStyle">@style/Widget.Eggster.GB.CheckBox</item>
         <item name="android:radioButtonStyle">@style/Widget.Eggster.GB.RadioButton</item>

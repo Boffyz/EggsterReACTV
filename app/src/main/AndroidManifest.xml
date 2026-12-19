@@ -442,6 +442,16 @@
                     android:resource="@xml/flying_dream"/>
         </service>
 
+        <activity
+                android:name=".eggs.lineage.custom.CustomLineageActivity"
+                android:exported="false"
+                android:label="Custom Lineage"
+                android:theme="@style/Theme.Wallpaper" />
+        <activity
+                android:name=".eggs.lineage.custom.CustomBeanBag"
+                android:exported="false"
+                android:label="Custom BeanBag"
+                android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
     </application>
 
 </manifest>

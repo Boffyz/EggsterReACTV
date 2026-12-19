@@ -44,6 +44,7 @@
                 android:layout_toEndOf="@+id/extras_lineage_image"
                 android:paddingLeft="10dp"
                 android:paddingRight="10dp"
+                android:id="@+id/extras_lineage_title"
                 android:text="@string/extras_lineage_title"
                 android:textSize="15sp"/>
 

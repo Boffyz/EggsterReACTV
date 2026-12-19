@@ -108,18 +108,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
 
         convertView.setOnLongClickListener(null);
         imageView.setOnLongClickListener(null);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && name.equals(Egg.N_PREVIEW.getName())) {
-            convertView.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public boolean onLongClick(View view) {
-                    Object tag = view.getTag(R.id.egg_title);
-                    if (!Egg.N_PREVIEW.getName().equals(tag)) return false;
-                    textView.setText(new String(Character.toChars(0x1F31A)));
-                    imageView.setImageResource(R.drawable.logo_nm);
-                    return false;
-                }
-            });
+        );
         }
 
         imageView.setOnClickListener(new View.OnClickListener() {

@@ -39,6 +39,7 @@ public class MainActivity extends AppCompatActivity {
     private ListView eggList;
     private int ayy; // lmao
     private int iconTaps;
+    private static boolean lineageCustomRevealed = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -147,15 +148,34 @@ public class MainActivity extends AppCompatActivity {
 
         final View row = footer.findViewById(R.id.extras_lineage);
 
-        footer.findViewById(R.id.extras_lineage_image)
-                .setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        startActivity(new Intent(
-                                MainActivity.this,
-                                Boffyz.xposed.EggsterReACTV.eggs.lineage.PlatLogoActivity.class));
-                    }
-                });
+        final ImageView lineageImage = (ImageView) footer.findViewById(R.id.extras_lineage_image);
+        final TextView lineageTitle = (TextView) footer.findViewById(R.id.extras_lineage_title);
+
+        applyLineageReveal(lineageImage, lineageTitle);
+
+        lineageImage.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (lineageCustomRevealed) {
+                    startActivity(new Intent(MainActivity.this,
+                            Boffyz.xposed.EggsterReACTV.eggs.lineage.custom.CustomLineageActivity.class));
+                } else {
+                    startActivity(new Intent(MainActivity.this,
+                            Boffyz.xposed.EggsterReACTV.eggs.lineage.PlatLogoActivity.class));
+                }
+            }
+        });
+
+        View.OnLongClickListener reveal = new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                lineageCustomRevealed = true;
+                applyLineageReveal(lineageImage, lineageTitle);
+                return true;
+            }
+        };
+        lineageImage.setOnLongClickListener(reveal);
+        row.setOnLongClickListener(reveal);
 
         if (!PreferenceManager.isModuleActive()) {
             lineageSwitch.setEnabled(false);
@@ -210,6 +230,19 @@ public class MainActivity extends AppCompatActivity {
                 lineageSwitch.toggle();
             }
         });
+    }
+
+    private void applyLineageReveal(ImageView image, TextView title) {
+        if (image == null || title == null) return;
+        if (lineageCustomRevealed) {
+            title.setText("???");
+            image.setImageResource(R.drawable.custom_lineage_icon);
+            image.setColorFilter(0xFF000000);
+        } else {
+            title.setText(R.string.extras_lineage_title);
+            image.setImageResource(R.drawable.logo_lineage);
+            image.clearColorFilter();
+        }
     }
 
     private boolean isAppInstalled(String uri) {
