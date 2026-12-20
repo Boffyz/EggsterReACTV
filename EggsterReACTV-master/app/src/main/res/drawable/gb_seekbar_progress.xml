@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recreation of the Android 2.3 scrubber track: dark groove, orange fill. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:gravity="center_vertical" android:height="8dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp"/>
+            <gradient android:startColor="#FF101010" android:endColor="#FF3A3A3A" android:angle="270"/>
+            <stroke android:width="1dp" android:color="#FF5A5A5A"/>
+        </shape>
+    </item>
+    <item android:id="@android:id/secondaryProgress" android:gravity="center_vertical" android:height="8dp">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="4dp"/>
+                <solid android:color="#FF6B6B6B"/>
+            </shape>
+        </clip>
+    </item>
+    <item android:id="@android:id/progress" android:gravity="center_vertical" android:height="8dp">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="4dp"/>
+                <gradient android:startColor="#FFFFC048" android:endColor="#FFFF8A00" android:angle="270"/>
+            </shape>
+        </clip>
+    </item>
+</layer-list>

@@ -132,6 +132,27 @@ public final class ThemeManager {
         row.setBackgroundResource(selector);
     }
 
+    /**
+     * Safety net for pre-Lollipop themes: removes any background (including AppCompat's ripple)
+     * from checkboxes, radio buttons and switches below {@code root}. Call after the view tree is built.
+     */
+    public static void stripRipples(View root) {
+        if (root == null) return;
+        String id = getThemeId(root.getContext());
+        if (!(GINGERBREAD.equals(id) || CYANOGENMOD.equals(id) || isStockHolo(id))) return;
+        stripRipplesRecursive(root);
+    }
+
+    private static void stripRipplesRecursive(View v) {
+        if (v instanceof android.widget.CompoundButton) {
+            v.setBackground(null);
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) stripRipplesRecursive(g.getChildAt(i));
+        }
+    }
+
     private static int safeColor(View view, int attr, int fallback) {
         try {
             return MaterialColors.getColor(view, attr);

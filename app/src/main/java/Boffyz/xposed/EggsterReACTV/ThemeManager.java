@@ -41,7 +41,7 @@ public final class ThemeManager {
                 "Gingerbread",
                 "Holo",
                 "CyanogenMod Holo",
-                "Material Design",
+                "Material Design (default)",
                 "Material You",
                 "Candy Cane"
         };

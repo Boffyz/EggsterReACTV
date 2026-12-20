@@ -50,6 +50,9 @@ public class MystifySettingsActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mystify);
+        findViewById(android.R.id.content).post(new Runnable() {
+            @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
+        });
         prefs = new MystifyPrefs(this);
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);

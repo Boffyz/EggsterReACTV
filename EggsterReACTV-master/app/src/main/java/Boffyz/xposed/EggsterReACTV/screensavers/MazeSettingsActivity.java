@@ -68,6 +68,9 @@ public class MazeSettingsActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maze_settings);
+        findViewById(android.R.id.content).post(new Runnable() {
+            @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
+        });
         prefs = new MazePrefs(this);
 
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
