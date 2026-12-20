@@ -298,6 +298,10 @@ public class CustomBeanBag extends Activity {
 
             public Bean(Context context, AttributeSet as) {
                 super(context, as);
+                // One plain hardware layer for the lifetime of the bean. The tint is applied as an
+                // ImageView colour filter in pickBean(), so reset() no longer tears down and
+                // rebuilds a GPU layer every time a bean flies off screen.
+                setLayerType(View.LAYER_TYPE_HARDWARE, null);
             }
 
             public String toString() {
@@ -320,19 +324,21 @@ public class CustomBeanBag extends Activity {
                 }
                 this.setImageDrawable(bean);
 
-                Paint pt = new Paint();
-                final int color = pickInt(COLORS);
-                ColorMatrix CM = new ColorMatrix();
-                float[] M = CM.getArray();
-                // we assume the color information is in the red channel
-                /* R */
-                M[0] = (float) ((color & 0x00FF0000) >> 16) / 0xFF;
-                /* G */
-                M[5] = (float) ((color & 0x0000FF00) >> 8) / 0xFF;
-                /* B */
-                M[10] = (float) ((color & 0x000000FF)) / 0xFF;
-                pt.setColorFilter(new ColorMatrixColorFilter(M));
-                setLayerType(View.LAYER_TYPE_HARDWARE, (beanId == R.drawable.jandycane) ? null : pt);
+                if (beanId == R.drawable.jandycane) {
+                    setColorFilter(null);
+                } else {
+                    final int color = pickInt(COLORS);
+                    ColorMatrix CM = new ColorMatrix();
+                    float[] M = CM.getArray();
+                    // we assume the color information is in the red channel
+                    /* R */
+                    M[0] = (float) ((color & 0x00FF0000) >> 16) / 0xFF;
+                    /* G */
+                    M[5] = (float) ((color & 0x0000FF00) >> 8) / 0xFF;
+                    /* B */
+                    M[10] = (float) ((color & 0x000000FF)) / 0xFF;
+                    setColorFilter(new ColorMatrixColorFilter(M));
+                }
             }
 
             public void reset() {
@@ -362,6 +368,7 @@ public class CustomBeanBag extends Activity {
             }
 
             public void update(float dt) {
+                if (dt <= 0f) return;
                 if (grabbed) {
 //                    final float interval = (SystemClock.uptimeMillis() - grabtime) / 1000f;
                     vx = (vx * 0.75f) + ((grabx - x) / dt) * 0.25f;
