@@ -67,6 +67,8 @@
         <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
         <item name="android:background">@null</item>
         <item name="android:button">@drawable/gb_checkbox</item>
+        <item name="buttonCompat">@drawable/gb_checkbox</item>
+        <item name="buttonTint">@null</item>
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="buttonTint">@null</item>
     </style>
@@ -75,6 +77,8 @@
         <!-- Gingerbread has no ripple: drop AppCompat's circular control highlight -->
         <item name="android:background">@null</item>
         <item name="android:button">@drawable/gb_radio</item>
+        <item name="buttonCompat">@drawable/gb_radio</item>
+        <item name="buttonTint">@null</item>
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="buttonTint">@null</item>
     </style>
