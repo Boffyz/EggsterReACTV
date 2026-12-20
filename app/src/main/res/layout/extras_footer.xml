@@ -13,7 +13,7 @@
             android:paddingRight="7dp"
             android:paddingBottom="8dp"
             android:text="@string/extras_title"
-            android:textColor="@color/colorAccent"
+            android:textColor="?attr/colorAccent"
             android:textSize="15sp"
             android:textStyle="bold"/>
 

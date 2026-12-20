@@ -22,4 +22,15 @@
         <name>Vector Old</name>
         <url>https://github.com/seven332/VectorOld</url>
     </notice>
+    <notice>
+        <name>Gingerbread theme assets (Android 2.3.7)</name>
+        <url>https://android.googlesource.com/platform/frameworks/base/</url>
+        <copyright>Copyright (C) 2010 The Android Open Source Project</copyright>
+        <license>Apache Software License 2.0</license>
+    </notice>
+    <notice>
+        <name>Holo, Holo Light, CyanogenMod and Paper themes</name>
+        <url>https://github.com/Boffyz/EggsterReACTV</url>
+        <copyright>Original recreations drawn for Eggster ReACTV. Not copied from, and not affiliated with, Google, CyanogenMod or any other vendor. See THEMES_LICENSES.md for which resources are original, adapted or recreated.</copyright>
+    </notice>
 </notices>
