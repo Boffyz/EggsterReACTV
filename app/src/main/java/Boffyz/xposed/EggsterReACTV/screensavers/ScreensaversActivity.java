@@ -43,6 +43,10 @@ public class ScreensaversActivity extends AppCompatActivity {
             getSupportActionBar().setTitle(R.string.ss_title);
         }
 
+        ThemeManager.styleRow(findViewById(R.id.hub_flying));
+        ThemeManager.styleRow(findViewById(R.id.hub_maze));
+        ThemeManager.styleRow(findViewById(R.id.hub_mystify));
+
         findViewById(R.id.hub_flying).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

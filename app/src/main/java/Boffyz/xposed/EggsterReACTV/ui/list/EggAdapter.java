@@ -58,7 +58,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
         int layoutRes = R.layout.item_easter_egg;
         if (ThemeManager.GINGERBREAD.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_gb;
-        } else if (ThemeManager.HOLO.equals(themeId)) {
+        } else if (ThemeManager.isStockHolo(themeId)) {
             layoutRes = R.layout.item_easter_egg_holo;
         } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_cm;
@@ -68,8 +68,9 @@ public View getView(int position, View convertView, ViewGroup parent) {
             convertView = LayoutInflater.from(context).inflate(layoutRes, parent, false);
         }
 
-        if (ThemeManager.HOLO.equals(themeId) || ThemeManager.CYANOGENMOD.equals(themeId)) {
-            convertView.setBackgroundResource(R.drawable.holo_list_selector);
+        if (ThemeManager.isStockHolo(themeId) || ThemeManager.CYANOGENMOD.equals(themeId)) {
+            convertView.setBackgroundResource(ThemeManager.CYANOGENMOD.equals(themeId)
+                    ? R.drawable.cm_list_selector : R.drawable.holo_list_selector);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 convertView.setForeground(null);
             }

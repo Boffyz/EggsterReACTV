@@ -12,7 +12,7 @@
         <item name="android:textColorSecondary">#FFB3B3B3</item>
         <item name="android:textColorHint">#FF808080</item>
         <item name="android:listDivider">@drawable/cm_divider</item>
-        <item name="android:listSelector">@drawable/holo_list_selector</item>
+        <item name="android:listSelector">@drawable/cm_list_selector</item>
         <item name="android:alertDialogTheme">@style/Theme.Eggster.CyanogenMod.Dialog</item>
         <item name="buttonStyle">@style/Widget.Eggster.CM.Button</item>
         <item name="switchStyle">@style/Widget.Eggster.CM.Switch</item>
@@ -29,7 +29,7 @@
         <item name="android:textColorPrimary">#FFFFFFFF</item>
         <item name="android:textColorSecondary">#FFB3B3B3</item>
         <item name="android:textColorAlertDialogListItem">#FFFFFFFF</item>
-        <item name="android:listChoiceIndicatorSingle">@drawable/holo_radio_selector</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/cm_radio_selector</item>
         <item name="buttonBarButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
         <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
         <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.CM.Button.Borderless</item>
@@ -37,7 +37,7 @@
     </style>
 
     <style name="Widget.Eggster.CM.Button" parent="Widget.AppCompat.Button">
-        <item name="android:background">@drawable/holo_btn</item>
+        <item name="android:background">@drawable/cm_btn</item>
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">36dp</item>
@@ -51,7 +51,7 @@
     </style>
 
     <style name="Widget.Eggster.CM.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
-        <item name="android:track">@drawable/holo_switch_track</item>
-        <item name="android:thumb">@drawable/holo_switch_thumb</item>
+        <item name="android:track">@drawable/cm_switch_track</item>
+        <item name="android:thumb">@drawable/cm_switch_thumb</item>
     </style>
 </resources>
