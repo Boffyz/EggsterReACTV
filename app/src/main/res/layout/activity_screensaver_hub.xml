@@ -118,7 +118,7 @@
                     android:layout_height="56dp"
                     android:contentDescription="@string/ss_mystify_name"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/logo_screensavers"/>
+                    android:src="@drawable/ic_mystify"/>
 
             <LinearLayout
                     android:layout_width="wrap_content"

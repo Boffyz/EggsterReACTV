@@ -4,7 +4,6 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -13,9 +12,13 @@ import java.util.Random;
 public class MystifyView extends View {
     private static final int MAX_SHAPES = 4;
     private static final int MAX_TRAIL = 40;
+    /** Trail frames are drawn in this many alpha groups instead of one draw call each. */
+    private static final int ALPHA_BUCKETS = 8;
+    /** Redraw at most ~70 times a second; 90/120Hz screens do not need more for this effect. */
+    private static final long MIN_FRAME_MS = 14;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final Path path = new Path();
+    private final float[] seg = new float[MAX_TRAIL * 16]; // 4 edges * 4 floats per trail frame
     private final Random rnd = new Random();
 
     private final float[][] px = new float[MAX_SHAPES][4];
@@ -171,27 +174,35 @@ public class MystifyView extends View {
         float stroke = Math.max(1.5f, 2.2f * density);
         paint.setStrokeWidth(stroke);
         int count = trailCount;
-        for (int f = 0; f < count; f++) {
-            int idx = (trailHead - count + f + trailLength) % trailLength;
-            int[] tf = trail[idx];
-            int alpha = 18 + (f * 230 / Math.max(1, count - 1));
-            if (alpha > 255) alpha = 255;
-            int base = 0;
-            for (int s = 0; s < shapes; s++) {
-                int c = colors[s % colors.length];
-                paint.setColor((c & 0x00FFFFFF) | (alpha << 24));
-                path.reset();
-                int o = base;
-                path.moveTo(tf[o], tf[o + 1]);
-                path.lineTo(tf[o + 2], tf[o + 3]);
-                path.lineTo(tf[o + 4], tf[o + 5]);
-                path.lineTo(tf[o + 6], tf[o + 7]);
-                path.close();
-                canvas.drawPath(path, paint);
-                base += 8;
+        int buckets = Math.min(ALPHA_BUCKETS, count);
+        for (int s = 0; s < shapes; s++) {
+            int rgb = colors[s % colors.length] & 0x00FFFFFF;
+            int o = s * 8;
+            for (int b = 0; b < buckets; b++) {
+                int from = b * count / buckets;
+                int to = (b + 1) * count / buckets;
+                if (to <= from) continue;
+                int n = 0;
+                for (int f = from; f < to; f++) {
+                    int[] tf = trail[(trailHead - count + f + trailLength) % trailLength];
+                    for (int e = 0; e < 4; e++) {
+                        int a = o + e * 2;
+                        int c2 = o + ((e + 1) & 3) * 2;
+                        seg[n++] = tf[a];
+                        seg[n++] = tf[a + 1];
+                        seg[n++] = tf[c2];
+                        seg[n++] = tf[c2 + 1];
+                    }
+                }
+                int mid = (from + to - 1) / 2;
+                int alpha = 18 + (mid * 230 / Math.max(1, count - 1));
+                if (alpha > 255) alpha = 255;
+                paint.setColor(rgb | (alpha << 24));
+                canvas.drawLines(seg, 0, n, paint);
             }
         }
 
-        postInvalidateOnAnimation();
+        long spentMs = (System.nanoTime() - now) / 1000000L;
+        postInvalidateDelayed(Math.max(1L, MIN_FRAME_MS - spentMs));
     }
 }
