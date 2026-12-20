@@ -12,26 +12,26 @@
     \nFork by Boffyz (AI-assisted, use gently)
     \noriginal Icon by DDRipper\n\nTested by:\n no one (if you\'re talking about this fork) since im the only one who tests and compiles it :)</string>
     <string name="cm_egg_subtitle">Preview this Android Easter egg</string>
-    <string name="cm_subtitle_gb">Android 2.3 · Gingerbread</string>
-    <string name="cm_subtitle_hc">Android 3.x · Honeycomb</string>
-    <string name="cm_subtitle_ics">Android 4.0 · Ice Cream Sandwich</string>
-    <string name="cm_subtitle_jb">Android 4.1–4.3 · Jelly Bean</string>
-    <string name="cm_subtitle_kk">Android 4.4 · KitKat</string>
+    <string name="cm_subtitle_gb">Android 2.3</string>
+    <string name="cm_subtitle_hc">Android 3.x</string>
+    <string name="cm_subtitle_ics">Android 4.0</string>
+    <string name="cm_subtitle_jb">Android 4.1–4.3</string>
+    <string name="cm_subtitle_kk">Android 4.4</string>
     <string name="cm_subtitle_l">Android L · Developer Preview</string>
-    <string name="cm_subtitle_lp">Android 5.x · Lollipop</string>
-    <string name="cm_subtitle_mm">Android 6.0 · Marshmallow</string>
-    <string name="cm_subtitle_n">Android N · Developer Preview</string>
-    <string name="cm_subtitle_neko">Android 7.0 · Cat collecting egg</string>
-    <string name="cm_subtitle_oreo">Android 8.0 · Oreo</string>
-    <string name="cm_subtitle_oreo81">Android 8.1 · Oreo</string>
-    <string name="cm_subtitle_pie">Android 9 · Pie</string>
-    <string name="cm_subtitle_ten">Android 10 · Android Q</string>
-    <string name="cm_subtitle_eleven">Android 11 · Red Velvet Cake</string>
-    <string name="cm_subtitle_twelve">Android 12 · Snow Cone</string>
-    <string name="cm_subtitle_thirteen">Android 13 · Tiramisu</string>
-    <string name="cm_subtitle_fourteen">Android 14 · Upside Down Cake</string>
-    <string name="cm_subtitle_fifteen">Android 15 · Vanilla Ice Cream</string>
-    <string name="cm_subtitle_sixteen">Android 16 · Baklava</string>
-    <string name="cm_subtitle_seventeen">Android 17 · Cinnamon Bun</string>
+    <string name="cm_subtitle_lp">Android 5.x</string>
+    <string name="cm_subtitle_mm">Android 6.0</string>
+    <string name="cm_subtitle_n">Android N</string>
+    <string name="cm_subtitle_neko">Android 7.0</string>
+    <string name="cm_subtitle_oreo">Android 8.0</string>
+    <string name="cm_subtitle_oreo81">Android 8.1</string>
+    <string name="cm_subtitle_pie">Android 9.0</string>
+    <string name="cm_subtitle_ten">Android 10</string>
+    <string name="cm_subtitle_eleven">Android 11</string>
+    <string name="cm_subtitle_twelve">Android 12</string>
+    <string name="cm_subtitle_thirteen">Android 13</string>
+    <string name="cm_subtitle_fourteen">Android 14</string>
+    <string name="cm_subtitle_fifteen">Android 15</string>
+    <string name="cm_subtitle_sixteen">Android 16</string>
+    <string name="cm_subtitle_seventeen">Android 17</string>
     <string name="cm_subtitle_lineage">LineageOS · Custom ROM egg</string>
 </resources>
