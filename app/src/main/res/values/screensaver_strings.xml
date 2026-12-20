@@ -71,11 +71,13 @@
     <string name="ss_dream_button">Use as my phone\'s screensaver</string>
     <string name="ss_dream_hint">This opens Android\'s own screensaver settings. Choose Flying Through Space (Eggster) there.</string>
     <string name="ss_more_soon">🌌</string>
-    <string name="ss_dream_missing">This phone has no screensaver settings page.</string>
+    <string name="ss_dream_missing">This phone has no screensaver settings page :(</string>
+
+    <!-- Mystify -->
     <string name="ss_dream_label">Flying Through Space (Eggster)</string>
-    <string name="ss_mystify_name">Mystify (Windows 95)</string>
+    <string name="ss_mystify_name">Mystify</string>
     <string name="ss_mystify_summary">Classic bouncing lines with fading trails</string>
-    <string name="ss_mystify_desc">Recreates the classic Windows 95 Mystify screensaver: colourful polygons bounce around and leave fading trails.</string>
+    <string name="ss_mystify_desc">Recreates the classic Mystify screensaver: colourful polygons bounce around and leave fading trails.</string>
     <string name="ss_mystify_speed">Speed: %1$d</string>
     <string name="ss_mystify_shapes">Shapes: %1$d</string>
     <string name="ss_mystify_trail">Trail length: %1$d</string>
