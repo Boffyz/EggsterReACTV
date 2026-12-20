@@ -109,6 +109,29 @@ public final class ThemeManager {
         return HOLO.equals(id) || HOLO_LIGHT.equals(id);
     }
 
+    /**
+     * Clickable list-style rows (e.g. the screensaver hub) are declared with a ripple foreground
+     * in XML. The pre-Lollipop themes had no ripple, so swap it for that theme's own pressed state.
+     */
+    public static void styleRow(View row) {
+        if (row == null) return;
+        String id = getThemeId(row.getContext());
+        int selector;
+        if (GINGERBREAD.equals(id)) {
+            selector = R.drawable.gb_row_selector;
+        } else if (CYANOGENMOD.equals(id)) {
+            selector = R.drawable.cm_list_selector;
+        } else if (isStockHolo(id)) {
+            selector = R.drawable.holo_list_selector;
+        } else {
+            return; // Paper / Material You / Candy Cane keep their ripple
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            row.setForeground(null); // View.setForeground needs API 23; older versions ignore the attribute
+        }
+        row.setBackgroundResource(selector);
+    }
+
     private static int safeColor(View view, int attr, int fallback) {
         try {
             return MaterialColors.getColor(view, attr);
