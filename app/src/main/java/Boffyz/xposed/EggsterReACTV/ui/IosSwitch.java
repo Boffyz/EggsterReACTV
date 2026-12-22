@@ -22,6 +22,7 @@ public class IosSwitch extends SwitchCompat {
     private final Paint thumbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint shinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint outlinePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF trackRect = new RectF();
     private float anim = 0f;
     private boolean ios7Style = false;
@@ -39,6 +40,9 @@ public class IosSwitch extends SwitchCompat {
         setFocusable(true);
         setText(null);
         setBackground(null);
+        textPaint.setColor(0xFFFFFFFF);
+        textPaint.setTextAlign(Paint.Align.LEFT);
+        textPaint.setFakeBoldText(true);
         try { setThumbDrawable(null); setTrackDrawable(null); } catch (Throwable ignored) {}
     }
 
@@ -103,6 +107,14 @@ public class IosSwitch extends SwitchCompat {
             outlinePaint.setStrokeWidth(1f * d);
             outlinePaint.setColor(0xFF808080);
             canvas.drawRoundRect(trackRect, trackRadius, trackRadius, outlinePaint);
+        }
+
+        // ---- "ON" label (iOS 6 only) ----
+        if (!ios7Style && anim > 0.02f) {
+            textPaint.setTextSize(15f * d);
+            textPaint.setAlpha((int) (255 * anim));
+            float baseline = trackTop + (trackH / 2f) - ((textPaint.descent() + textPaint.ascent()) / 2f);
+            canvas.drawText("ON", trackLeft + 8f * d, baseline, textPaint);
         }
 
         // ---- Thumb ----
