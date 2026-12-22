@@ -56,6 +56,11 @@ public View getView(int position, View convertView, ViewGroup parent) {
         String themeId = ThemeManager.getThemeId(context);
 
         int layoutRes = R.layout.item_easter_egg;
+        if (ThemeManager.IOS6.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_ios6;
+        } else if (ThemeManager.IOS7.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_ios7;
+        }
         if (ThemeManager.GINGERBREAD.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_gb;
         } else if (ThemeManager.isStockHolo(themeId)) {
@@ -74,6 +79,12 @@ public View getView(int position, View convertView, ViewGroup parent) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 convertView.setForeground(null);
             }
+        } else if (ThemeManager.IOS6.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.ios6_row_selector);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
+        } else if (ThemeManager.IOS7.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.ios7_row_selector);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
         } else if (ThemeManager.GINGERBREAD.equals(themeId)) {
             convertView.setBackgroundResource(R.drawable.gb_row_selector);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

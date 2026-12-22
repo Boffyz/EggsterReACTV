@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Eggster.iOS6" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">#FFE8E8E8</item>
+        <item name="colorPrimary">#FF3A6B9E</item>
+        <item name="colorPrimaryDark">#FF2B4A6F</item>
+        <item name="colorAccent">#FF007AFF</item>
+        <item name="colorControlNormal">#FF9A9A9A</item>
+        <item name="colorControlActivated">#FF3A6B9E</item>
+        <item name="colorControlHighlight">#FF3078CC</item>
+        <item name="android:textColorPrimary">#FF000000</item>
+        <item name="android:textColorSecondary">#FF505050</item>
+        <item name="android:textColorHint">#FF909090</item>
+        <item name="android:listDivider">@drawable/ios6_divider</item>
+        <item name="android:alertDialogTheme">@style/Theme.Eggster.iOS6.Dialog</item>
+        <item name="buttonStyle">@style/Widget.Eggster.iOS6.Button</item>
+        <item name="switchStyle">@style/Widget.Eggster.iOS6.Switch</item>
+        <item name="android:statusBarColor">#FF2B4A6F</item>
+        <item name="android:navigationBarColor">#FF2B4A6F</item>
+    </style>
+
+    <style name="Theme.Eggster.iOS6.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/ios6_dialog_bg</item>
+        <item name="colorAccent">#FF007AFF</item>
+        <item name="colorControlNormal">#FF9A9A9A</item>
+        <item name="colorControlActivated">#FF3A6B9E</item>
+        <item name="android:textColorPrimary">#FF000000</item>
+        <item name="android:textColorSecondary">#FF505050</item>
+        <item name="android:textColorAlertDialogListItem">#FF000000</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Eggster.iOS6.DialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Eggster.iOS6.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Widget.Eggster.iOS6.DialogButton</item>
+        <item name="buttonBarButtonStyle">@style/Widget.Eggster.iOS6.DialogButton</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS6.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/ios6_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS6.DialogButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/ios6_btn</item>
+        <item name="android:textColor">#FFFFFFFF</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:minWidth">72dp</item>
+    </style>
+
+    <style name="Widget.Eggster.iOS6.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:track">@drawable/ios6_switch_track</item>
+        <item name="android:thumb">@drawable/ios6_switch_thumb</item>
+    </style>
+</resources>

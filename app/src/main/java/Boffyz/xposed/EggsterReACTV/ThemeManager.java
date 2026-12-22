@@ -27,6 +27,8 @@ public final class ThemeManager {
     public static final String MATERIAL = "material";
     public static final String MATERIAL_YOU = "material_you";
     public static final String CANDYCANE = "candycane";
+    public static final String IOS6 = "ios6";
+    public static final String IOS7 = "ios7";
 
     private ThemeManager() {}
 
@@ -45,7 +47,9 @@ public final class ThemeManager {
                 "CyanogenMod Holo",
                 "Material Design (default)",
                 "Material You",
-                "Candy Cane"
+                "Candy Cane",
+                "iOS 6 Skeuomorphic",
+                "iOS 7 Flat"
         };
     }
 
@@ -57,7 +61,9 @@ public final class ThemeManager {
                 CYANOGENMOD,
                 MATERIAL,
                 MATERIAL_YOU,
-                CANDYCANE
+                CANDYCANE,
+                IOS6,
+                IOS7
         };
     }
 
@@ -99,6 +105,10 @@ public final class ThemeManager {
             DynamicColors.applyToActivityIfAvailable(activity);
         } else if (CANDYCANE.equals(id)) {
             activity.setTheme(R.style.AppTheme_NoActionBar_Candycane);
+        } else if (IOS6.equals(id)) {
+            activity.setTheme(R.style.Theme_Eggster_iOS6);
+        } else if (IOS7.equals(id)) {
+            activity.setTheme(R.style.Theme_Eggster_iOS7);
         } else {
             activity.setTheme(R.style.Theme_Eggster_Material);
         }
@@ -202,6 +212,15 @@ public final class ThemeManager {
             toolbar.setBackgroundResource(R.drawable.candy_toolbar);
             toolbar.setTitleTextColor(Color.WHITE);
             toolbar.setElevation(0f);
+        } else if (IOS6.equals(id)) {
+            toolbar.setBackgroundResource(R.drawable.ios6_navbar);
+            toolbar.setTitleTextColor(Color.WHITE);
+            toolbar.setElevation(2f);
+        } else if (IOS7.equals(id)) {
+            toolbar.setBackgroundResource(R.drawable.ios7_navbar);
+            toolbar.setTitleTextColor(Color.BLACK);
+            toolbar.setElevation(0f);
+            overflowTint = Color.BLACK;
         }
 
         Drawable overflow = toolbar.getOverflowIcon();
@@ -270,6 +289,18 @@ public final class ThemeManager {
             if (langRow != null) { langRow.setBackgroundColor(0xFFD32F2F); langRow.setTextColor(Color.WHITE); }
             if (themeRow != null) { themeRow.setBackgroundColor(0xFFD32F2F); themeRow.setTextColor(Color.WHITE); }
             iconTint = Color.WHITE;
+        } else if (IOS6.equals(id)) {
+            if (scroll != null) scroll.setBackgroundResource(R.drawable.ios6_dialog_bg);
+            if (contacts != null) contacts.setBackgroundResource(R.drawable.ios6_dialog_bg);
+            if (langRow != null) { langRow.setBackgroundColor(0xFF3A6B9E); langRow.setTextColor(Color.WHITE); }
+            if (themeRow != null) { themeRow.setBackgroundColor(0xFF3A6B9E); themeRow.setTextColor(Color.WHITE); }
+            iconTint = 0xFF3A6B9E;
+        } else if (IOS7.equals(id)) {
+            if (scroll != null) scroll.setBackgroundResource(R.drawable.ios7_dialog_bg);
+            if (contacts != null) contacts.setBackgroundResource(R.drawable.ios7_dialog_bg);
+            if (langRow != null) { langRow.setBackgroundColor(0xFFFFFFFF); langRow.setTextColor(0xFF007AFF); }
+            if (themeRow != null) { themeRow.setBackgroundColor(0xFFFFFFFF); themeRow.setTextColor(0xFF007AFF); }
+            iconTint = 0xFF007AFF;
         }
 
         if (contacts instanceof LinearLayout) {

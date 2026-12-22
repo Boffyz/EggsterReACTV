@@ -97,6 +97,11 @@ public class MainActivity extends AppCompatActivity {
             eggList.setSelector(R.drawable.gb_list_selector);
         }
 
+        if (ThemeManager.IOS6.equals(ThemeManager.getThemeId(this))) {
+            eggList.setBackgroundColor(0xFFE8E8E8);
+        } else if (ThemeManager.IOS7.equals(ThemeManager.getThemeId(this))) {
+            eggList.setBackgroundColor(0xFFEFEFF4);
+        }
         ArrayList<Egg> eggs = new ArrayList<>();
 
         for (Egg e : Egg.values()) {

@@ -33,4 +33,10 @@
         <url>https://github.com/Boffyz/EggsterReACTV</url>
         <copyright>Original recreations drawn for Eggster ReACTV. Not copied from, and not affiliated with, Google, CyanogenMod or any other vendor. See THEMES_LICENSES.md for which resources are original, adapted or recreated.</copyright>
     </notice>
+    <notice>
+        <name>iOS 6 / iOS 7 historical theme resources</name>
+        <url>https://github.com/Boffyz/EggsterReACTV</url>
+        <copyright>Eggster ReACTV project</copyright>
+        <license>Apache License, Version 2.0 (same as the project)</license>
+    </notice>
 </notices>
