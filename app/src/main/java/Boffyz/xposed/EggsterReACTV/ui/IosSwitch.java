@@ -55,7 +55,7 @@ public class IosSwitch extends SwitchCompat {
     @Override
     public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         float d = getResources().getDisplayMetrics().density;
-        int w = (int) (58 * d);
+        int w = (int) (62 * d);
         int h = (int) (36 * d);
         setMeasuredDimension(resolveSize(w, widthMeasureSpec), resolveSize(h, heightMeasureSpec));
     }
@@ -74,8 +74,8 @@ public class IosSwitch extends SwitchCompat {
         float h = getHeight();
         float d = getResources().getDisplayMetrics().density;
 
-        float trackW = 51f * d;
-        float trackH = 31f * d;
+        float trackW = 56f * d;
+        float trackH = 32f * d;
         float trackLeft = (w - trackW) / 2f;
         float trackTop = (h - trackH) / 2f;
         float trackRight = trackLeft + trackW;
@@ -109,16 +109,27 @@ public class IosSwitch extends SwitchCompat {
             canvas.drawRoundRect(trackRect, trackRadius, trackRadius, outlinePaint);
         }
 
-        // ---- "ON" label (iOS 6 only) ----
-        if (!ios7Style && anim > 0.02f) {
-            textPaint.setTextSize(15f * d);
-            textPaint.setAlpha((int) (255 * anim));
-            float baseline = trackTop + (trackH / 2f) - ((textPaint.descent() + textPaint.ascent()) / 2f);
-            canvas.drawText("ON", trackLeft + 8f * d, baseline, textPaint);
+        // ---- ON/OFF labels (iOS 6 only) ----
+        if (!ios7Style) {
+            textPaint.setTextSize(12f * d);
+            float baseline = trackTop + (trackH / 2f)
+                    - ((textPaint.descent() + textPaint.ascent()) / 2f);
+            if (anim > 0.02f) {
+                textPaint.setTextAlign(Paint.Align.LEFT);
+                textPaint.setColor(0xFFFFFFFF);
+                textPaint.setAlpha((int) (255 * anim));
+                canvas.drawText("ON", trackLeft + 4f * d, baseline, textPaint);
+            }
+            if (anim < 0.98f) {
+                textPaint.setTextAlign(Paint.Align.RIGHT);
+                textPaint.setColor(0xFF8E8E93);
+                textPaint.setAlpha((int) (255 * (1f - anim)));
+                canvas.drawText("OFF", trackRight - 4f * d, baseline, textPaint);
+            }
         }
 
         // ---- Thumb ----
-        float thumbD = 27f * d;
+        float thumbD = 28f * d;
         float thumbMargin = (trackH - thumbD) / 2f;
         float thumbTravel = trackW - thumbD - 4f * d;
         float thumbLeft = trackLeft + 2f * d + anim * thumbTravel;
