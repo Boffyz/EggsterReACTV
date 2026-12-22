@@ -43,7 +43,7 @@ public final class ThemeManager {
                 "Holo",
                 "Holo Light",
                 "CyanogenMod Holo",
-                "Material Design",
+                "Material Design (default)",
                 "Material You",
                 "Candy Cane"
         };
