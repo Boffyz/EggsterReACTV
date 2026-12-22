@@ -11,12 +11,6 @@ import android.util.AttributeSet;
 
 import androidx.appcompat.widget.SwitchCompat;
 
-/**
- * A CompoundButton (via SwitchCompat) that draws an iOS-style toggle:
- * - iOS 6: glossy blue gradient track + glossy thumb when on, white/gray when off
- * - iOS 7: flat green track when on, gray when off, plain white thumb
- * Detected automatically from the current ThemeManager theme.
- */
 public class IosSwitch extends SwitchCompat {
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint thumbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -25,7 +19,7 @@ public class IosSwitch extends SwitchCompat {
     private final Paint textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF trackRect = new RectF();
     private float anim = 0f;
-    private boolean ios7Style = false;
+    private int mode = 1; // 0=iOS6 glossy, 1=iOS7 light flat, 2=iOS7 dark flat
 
     public IosSwitch(Context context) { super(context); init(context); }
     public IosSwitch(Context context, AttributeSet attrs) { super(context, attrs); init(context); }
@@ -35,7 +29,9 @@ public class IosSwitch extends SwitchCompat {
 
     private void init(Context context) {
         String id = Boffyz.xposed.EggsterReACTV.ThemeManager.getThemeId(context);
-        ios7Style = Boffyz.xposed.EggsterReACTV.ThemeManager.IOS7.equals(id);
+        if (Boffyz.xposed.EggsterReACTV.ThemeManager.IOS6.equals(id)) mode = 0;
+        else if (Boffyz.xposed.EggsterReACTV.ThemeManager.IOS7_DARK.equals(id)) mode = 2;
+        else mode = 1;
         setClickable(true);
         setFocusable(true);
         setText(null);
@@ -84,13 +80,7 @@ public class IosSwitch extends SwitchCompat {
 
         trackRect.set(trackLeft, trackTop, trackRight, trackBottom);
 
-        // ---- Track ----
-        if (ios7Style) {
-            int off = 0xFFE5E5E5;
-            int on = 0xFF4CD964;
-            trackPaint.setShader(null);
-            trackPaint.setColor(lerpColor(off, on, anim));
-        } else {
+        if (mode == 0) {
             int offTop = 0xFFF0F0F0, offBottom = 0xFFD0D0D0;
             int onTop = 0xFF6AA6DA, onBottom = 0xFF2B5A87;
             int top = lerpColor(offTop, onTop, anim);
@@ -98,19 +88,25 @@ public class IosSwitch extends SwitchCompat {
             trackPaint.setShader(new LinearGradient(
                     trackLeft, trackTop, trackLeft, trackBottom,
                     top, bottom, Shader.TileMode.CLAMP));
+        } else {
+            trackPaint.setShader(null);
+            if (mode == 1) {
+                trackPaint.setColor(lerpColor(0xFFE5E5E5, 0xFF4CD964, anim));
+            } else {
+                trackPaint.setColor(lerpColor(0xFF3A3A3C, 0xFF4CD964, anim));
+            }
         }
         canvas.drawRoundRect(trackRect, trackRadius, trackRadius, trackPaint);
         trackPaint.setShader(null);
 
-        if (!ios7Style) {
+        if (mode == 0) {
             outlinePaint.setStyle(Paint.Style.STROKE);
             outlinePaint.setStrokeWidth(1f * d);
             outlinePaint.setColor(0xFF808080);
             canvas.drawRoundRect(trackRect, trackRadius, trackRadius, outlinePaint);
         }
 
-        // ---- ON/OFF labels (iOS 6 only) ----
-        if (!ios7Style) {
+        if (mode == 0) {
             textPaint.setTextSize(12f * d);
             float baseline = trackTop + (trackH / 2f)
                     - ((textPaint.descent() + textPaint.ascent()) / 2f);
@@ -128,7 +124,6 @@ public class IosSwitch extends SwitchCompat {
             }
         }
 
-        // ---- Thumb ----
         float thumbD = 28f * d;
         float thumbMargin = (trackH - thumbD) / 2f;
         float thumbTravel = trackW - thumbD - 4f * d;
@@ -137,11 +132,7 @@ public class IosSwitch extends SwitchCompat {
         float thumbCx = thumbLeft + thumbD / 2f;
         float thumbCy = thumbTop + thumbD / 2f;
 
-        if (ios7Style) {
-            thumbPaint.setShader(null);
-            thumbPaint.setColor(0xFFFFFFFF);
-            canvas.drawCircle(thumbCx, thumbCy, thumbD / 2f, thumbPaint);
-        } else {
+        if (mode == 0) {
             RadialGradient rg = new RadialGradient(
                     thumbCx, thumbCy - thumbD * 0.2f, thumbD * 0.9f,
                     0xFFFFFFFF, 0xFFD8D8D8, Shader.TileMode.CLAMP);
@@ -157,6 +148,10 @@ public class IosSwitch extends SwitchCompat {
             shinePaint.setColor(0x80FFFFFF);
             shinePaint.setStyle(Paint.Style.FILL);
             canvas.drawCircle(thumbCx, thumbCy - thumbD * 0.22f, thumbD * 0.32f, shinePaint);
+        } else {
+            thumbPaint.setShader(null);
+            thumbPaint.setColor(0xFFFFFFFF);
+            canvas.drawCircle(thumbCx, thumbCy, thumbD / 2f, thumbPaint);
         }
     }
 

@@ -22,13 +22,13 @@ public final class ThemeManager {
 
     public static final String GINGERBREAD = "gingerbread";
     public static final String HOLO = "holo";
-    public static final String HOLO_LIGHT = "holo_light";
     public static final String CYANOGENMOD = "cyanogenmod";
     public static final String MATERIAL = "material";
     public static final String MATERIAL_YOU = "material_you";
     public static final String CANDYCANE = "candycane";
     public static final String IOS6 = "ios6";
     public static final String IOS7 = "ios7";
+    public static final String IOS7_DARK = "ios7_dark";
 
     private ThemeManager() {}
 
@@ -43,13 +43,13 @@ public final class ThemeManager {
         return new String[]{
                 "Gingerbread",
                 "Holo",
-                "Holo Light",
                 "CyanogenMod Holo",
-                "Material Design (default)",
+                "Material Design",
                 "Material You",
                 "Candy Cane",
                 "iOS 6 Skeuomorphic",
-                "iOS 7 Flat"
+                "iOS 7 Flat",
+                "iOS 7 Dark"
         };
     }
 
@@ -57,13 +57,13 @@ public final class ThemeManager {
         return new String[]{
                 GINGERBREAD,
                 HOLO,
-                HOLO_LIGHT,
                 CYANOGENMOD,
                 MATERIAL,
                 MATERIAL_YOU,
                 CANDYCANE,
                 IOS6,
-                IOS7
+                IOS7,
+                IOS7_DARK
         };
     }
 
@@ -84,10 +84,7 @@ public final class ThemeManager {
         for (int i = 0; i < all.length; i++) {
             if (all[i].equals(current)) return i;
         }
-        for (int i = 0; i < all.length; i++) {
-            if (MATERIAL.equals(all[i])) return i;
-        }
-        return 0;
+        return 3;
     }
 
     public static void apply(Activity activity) {
@@ -96,8 +93,6 @@ public final class ThemeManager {
             activity.setTheme(R.style.Theme_Eggster_Gingerbread);
         } else if (HOLO.equals(id)) {
             activity.setTheme(R.style.Theme_Eggster_Holo);
-        } else if (HOLO_LIGHT.equals(id)) {
-            activity.setTheme(R.style.Theme_Eggster_HoloLight);
         } else if (CYANOGENMOD.equals(id)) {
             activity.setTheme(R.style.Theme_Eggster_CyanogenMod);
         } else if (MATERIAL_YOU.equals(id)) {
@@ -109,57 +104,10 @@ public final class ThemeManager {
             activity.setTheme(R.style.Theme_Eggster_iOS6);
         } else if (IOS7.equals(id)) {
             activity.setTheme(R.style.Theme_Eggster_iOS7);
+        } else if (IOS7_DARK.equals(id)) {
+            activity.setTheme(R.style.Theme_Eggster_iOS7Dark);
         } else {
             activity.setTheme(R.style.Theme_Eggster_Material);
-        }
-    }
-
-    /** True for both Holo variants (stock Holo Dark and Holo Light). CyanogenMod is intentionally excluded. */
-    public static boolean isStockHolo(String id) {
-        return HOLO.equals(id) || HOLO_LIGHT.equals(id);
-    }
-
-    /**
-     * Clickable list-style rows (e.g. the screensaver hub) are declared with a ripple foreground
-     * in XML. The pre-Lollipop themes had no ripple, so swap it for that theme's own pressed state.
-     */
-    public static void styleRow(View row) {
-        if (row == null) return;
-        String id = getThemeId(row.getContext());
-        int selector;
-        if (GINGERBREAD.equals(id)) {
-            selector = R.drawable.gb_row_selector;
-        } else if (CYANOGENMOD.equals(id)) {
-            selector = R.drawable.cm_list_selector;
-        } else if (isStockHolo(id)) {
-            selector = R.drawable.holo_list_selector;
-        } else {
-            return; // Paper / Material You / Candy Cane keep their ripple
-        }
-        if (android.os.Build.VERSION.SDK_INT >= 23) {
-            row.setForeground(null); // View.setForeground needs API 23; older versions ignore the attribute
-        }
-        row.setBackgroundResource(selector);
-    }
-
-    /**
-     * Safety net for pre-Lollipop themes: removes any background (including AppCompat's ripple)
-     * from checkboxes, radio buttons and switches below {@code root}. Call after the view tree is built.
-     */
-    public static void stripRipples(View root) {
-        if (root == null) return;
-        String id = getThemeId(root.getContext());
-        if (!(GINGERBREAD.equals(id) || CYANOGENMOD.equals(id) || isStockHolo(id))) return;
-        stripRipplesRecursive(root);
-    }
-
-    private static void stripRipplesRecursive(View v) {
-        if (v instanceof android.widget.CompoundButton) {
-            v.setBackground(null);
-        }
-        if (v instanceof android.view.ViewGroup) {
-            android.view.ViewGroup g = (android.view.ViewGroup) v;
-            for (int i = 0; i < g.getChildCount(); i++) stripRipplesRecursive(g.getChildAt(i));
         }
     }
 
@@ -185,20 +133,14 @@ public final class ThemeManager {
             toolbar.setBackgroundResource(R.drawable.holo_toolbar);
             toolbar.setTitleTextColor(Color.WHITE);
             toolbar.setElevation(0f);
-        } else if (HOLO_LIGHT.equals(id)) {
-            toolbar.setBackgroundResource(R.drawable.holo_light_toolbar);
-            toolbar.setTitleTextColor(0xFF333333);
-            toolbar.setElevation(0f);
-            overflowTint = 0xFF333333;
         } else if (CYANOGENMOD.equals(id)) {
             toolbar.setBackgroundResource(R.drawable.cm_toolbar);
             toolbar.setTitleTextColor(Color.WHITE);
             toolbar.setElevation(0f);
         } else if (MATERIAL.equals(id)) {
-            // Lollipop action bars floated at 4dp.
-            toolbar.setBackgroundColor(ContextCompat.getColor(context, R.color.paper_primary));
+            toolbar.setBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimary));
             toolbar.setTitleTextColor(Color.WHITE);
-            toolbar.setElevation(4f * context.getResources().getDisplayMetrics().density);
+            toolbar.setElevation(0f);
         } else if (MATERIAL_YOU.equals(id)) {
             int surface = safeColor(toolbar,
                     com.google.android.material.R.attr.colorSurface, 0xFFFFFBFE);
@@ -221,6 +163,11 @@ public final class ThemeManager {
             toolbar.setTitleTextColor(Color.BLACK);
             toolbar.setElevation(0f);
             overflowTint = Color.BLACK;
+        } else if (IOS7_DARK.equals(id)) {
+            toolbar.setBackgroundResource(R.drawable.ios7_dark_navbar);
+            toolbar.setTitleTextColor(Color.WHITE);
+            toolbar.setElevation(0f);
+            overflowTint = Color.WHITE;
         }
 
         Drawable overflow = toolbar.getOverflowIcon();
@@ -253,12 +200,6 @@ public final class ThemeManager {
             if (langRow != null) { langRow.setBackgroundColor(0xFF111111); langRow.setTextColor(Color.WHITE); }
             if (themeRow != null) { themeRow.setBackgroundColor(0xFF111111); themeRow.setTextColor(Color.WHITE); }
             iconTint = 0xFF33B5E5;
-        } else if (HOLO_LIGHT.equals(id)) {
-            if (scroll != null) scroll.setBackgroundResource(R.drawable.holo_light_dialog_panel);
-            if (contacts != null) contacts.setBackgroundResource(R.drawable.holo_light_dialog_panel);
-            if (langRow != null) { langRow.setBackgroundColor(0xFFF3F3F3); langRow.setTextColor(0xFF333333); }
-            if (themeRow != null) { themeRow.setBackgroundColor(0xFFF3F3F3); themeRow.setTextColor(0xFF333333); }
-            iconTint = 0xFF33B5E5;
         } else if (CYANOGENMOD.equals(id)) {
             if (scroll != null) scroll.setBackgroundResource(R.drawable.cm_dialog_bg);
             if (contacts != null) contacts.setBackgroundResource(R.drawable.cm_dialog_bg);
@@ -266,8 +207,8 @@ public final class ThemeManager {
             if (themeRow != null) { themeRow.setBackgroundColor(0xFF111111); themeRow.setTextColor(0xFF00B4FF); }
             iconTint = 0xFF00B4FF;
         } else if (MATERIAL.equals(id)) {
-            int primary = ContextCompat.getColor(context, R.color.paper_primary);
-            int accent = ContextCompat.getColor(context, R.color.paper_accent);
+            int primary = ContextCompat.getColor(context, R.color.colorPrimary);
+            int accent = ContextCompat.getColor(context, R.color.colorAccent);
             if (langRow != null) { langRow.setBackgroundColor(primary); langRow.setTextColor(Color.WHITE); }
             if (themeRow != null) { themeRow.setBackgroundColor(primary); themeRow.setTextColor(Color.WHITE); }
             iconTint = accent;
@@ -301,6 +242,12 @@ public final class ThemeManager {
             if (langRow != null) { langRow.setBackgroundColor(0xFFFFFFFF); langRow.setTextColor(0xFF007AFF); }
             if (themeRow != null) { themeRow.setBackgroundColor(0xFFFFFFFF); themeRow.setTextColor(0xFF007AFF); }
             iconTint = 0xFF007AFF;
+        } else if (IOS7_DARK.equals(id)) {
+            if (scroll != null) scroll.setBackgroundResource(R.drawable.ios7_dark_dialog_bg);
+            if (contacts != null) contacts.setBackgroundResource(R.drawable.ios7_dark_dialog_bg);
+            if (langRow != null) { langRow.setBackgroundColor(0xFF1C1C1E); langRow.setTextColor(0xFF0A84FF); }
+            if (themeRow != null) { themeRow.setBackgroundColor(0xFF1C1C1E); themeRow.setTextColor(0xFF0A84FF); }
+            iconTint = 0xFF0A84FF;
         }
 
         if (contacts instanceof LinearLayout) {

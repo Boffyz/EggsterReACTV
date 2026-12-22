@@ -101,6 +101,8 @@ public class MainActivity extends AppCompatActivity {
             eggList.setBackgroundColor(0xFFE8E8E8);
         } else if (ThemeManager.IOS7.equals(ThemeManager.getThemeId(this))) {
             eggList.setBackgroundColor(0xFFEFEFF4);
+        } else if (ThemeManager.IOS7_DARK.equals(ThemeManager.getThemeId(this))) {
+            eggList.setBackgroundColor(0xFF000000);
         }
         ArrayList<Egg> eggs = new ArrayList<>();
 
@@ -693,8 +695,7 @@ Toast.makeText(
     }
 
     private void showLicenses() {
-        final StringBuilder sb = new StringBuilder();
-        final String nl = System.lineSeparator();
+        final StringBuilder html = new StringBuilder();
         try {
             org.xmlpull.v1.XmlPullParser parser = android.util.Xml.newPullParser();
             parser.setInput(getResources().openRawResource(R.raw.notices), null);
@@ -717,26 +718,40 @@ Toast.makeText(
                 } else if (event == org.xmlpull.v1.XmlPullParser.END_TAG
                         && "notice".equals(parser.getName())) {
                     if (name != null && name.length() > 0) {
-                        if (sb.length() > 0) sb.append(nl).append(nl);
-                        sb.append(name);
+                        html.append("<p><b>").append(escapeHtml(name)).append("</b><br>");
                         if (copyright != null && copyright.length() > 0)
-                            sb.append(nl).append(copyright);
+                            html.append(escapeHtml(copyright)).append("<br>");
                         if (license != null && license.length() > 0)
-                            sb.append(nl).append(license);
-                        if (url != null && url.length() > 0)
-                            sb.append(nl).append(url);
+                            html.append(escapeHtml(license)).append("<br>");
+                        if (url != null && url.length() > 0) {
+                            String u = escapeHtml(url);
+                            html.append("<a href='").append(u).append("'>").append(u).append("</a>");
+                        }
+                        html.append("</p>");
                     }
                 }
                 event = parser.next();
             }
         } catch (Exception e) {
-            sb.append("Could not load notices: ").append(e.getMessage());
+            html.append("<p>Could not load notices: ").append(escapeHtml(String.valueOf(e.getMessage()))).append("</p>");
         }
-        dialogBuilder()
+        CharSequence formatted = androidx.core.text.HtmlCompat.fromHtml(
+                html.toString(), androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY);
+        AlertDialog dlg = dialogBuilder()
                 .setTitle("Licences")
-                .setMessage(sb.toString())
+                .setMessage(formatted)
                 .setPositiveButton(android.R.string.ok, null)
-                .show();
+                .create();
+        dlg.show();
+        TextView msg = dlg.findViewById(android.R.id.message);
+        if (msg != null) {
+            msg.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
+        }
+    }
+
+    private static String escapeHtml(String s) {
+        if (s == null) return "";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;");
     }
 
     private void handleOldPreferences() {

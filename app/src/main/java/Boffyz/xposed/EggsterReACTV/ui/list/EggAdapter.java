@@ -60,6 +60,8 @@ public View getView(int position, View convertView, ViewGroup parent) {
             layoutRes = R.layout.item_easter_egg_ios6;
         } else if (ThemeManager.IOS7.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_ios7;
+        } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_ios7_dark;
         }
         if (ThemeManager.GINGERBREAD.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_gb;
@@ -81,6 +83,9 @@ public View getView(int position, View convertView, ViewGroup parent) {
             }
         } else if (ThemeManager.IOS6.equals(themeId)) {
             convertView.setBackgroundResource(R.drawable.ios6_row_selector);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
+        } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.ios7_dark_row_selector);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
         } else if (ThemeManager.IOS7.equals(themeId)) {
             convertView.setBackgroundResource(R.drawable.ios7_row_selector);
