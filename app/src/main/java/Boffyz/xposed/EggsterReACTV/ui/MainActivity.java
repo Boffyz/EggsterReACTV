@@ -694,6 +694,7 @@ Toast.makeText(
 
     private void showLicenses() {
         final StringBuilder sb = new StringBuilder();
+        final String nl = System.lineSeparator();
         try {
             org.xmlpull.v1.XmlPullParser parser = android.util.Xml.newPullParser();
             parser.setInput(getResources().openRawResource(R.raw.notices), null);
@@ -716,19 +717,14 @@ Toast.makeText(
                 } else if (event == org.xmlpull.v1.XmlPullParser.END_TAG
                         && "notice".equals(parser.getName())) {
                     if (name != null && name.length() > 0) {
-                        if (sb.length() > 0) sb.append("
-
-");
+                        if (sb.length() > 0) sb.append(nl).append(nl);
                         sb.append(name);
                         if (copyright != null && copyright.length() > 0)
-                            sb.append("
-").append(copyright);
+                            sb.append(nl).append(copyright);
                         if (license != null && license.length() > 0)
-                            sb.append("
-").append(license);
+                            sb.append(nl).append(license);
                         if (url != null && url.length() > 0)
-                            sb.append("
-").append(url);
+                            sb.append(nl).append(url);
                     }
                 }
                 event = parser.next();
