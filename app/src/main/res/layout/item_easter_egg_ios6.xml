@@ -25,7 +25,7 @@
         android:maxLines="1"
         android:ellipsize="end" />
 
-    <androidx.appcompat.widget.SwitchCompat
+    <Boffyz.xposed.EggsterReACTV.ui.IosSwitch
         android:id="@+id/egg_select"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

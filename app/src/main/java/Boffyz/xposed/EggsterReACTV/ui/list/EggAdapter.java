@@ -135,7 +135,7 @@ public View getView(int position, View convertView, ViewGroup parent) {
     }
 
     private void switchHandler(View convertView, int position) {
-        final SwitchCompat switchCompat = (SwitchCompat) convertView.findViewById(R.id.egg_select);
+        final android.widget.CompoundButton switchCompat = (android.widget.CompoundButton) convertView.findViewById(R.id.egg_select);
 
         if (!PreferenceManager.isModuleActive()) {
             switchCompat.setEnabled(false);

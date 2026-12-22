@@ -17,6 +17,12 @@
         <item name="switchStyle">@style/Widget.Eggster.iOS6.Switch</item>
         <item name="android:statusBarColor">#FF2B4A6F</item>
         <item name="android:navigationBarColor">#FF2B4A6F</item>
+            <item name="android:windowAnimationStyle">@style/Animation.Eggster.iOS6</item>
+    
+            <item name="android:seekBarStyle">@style/Widget.Eggster.iOS6.SeekBar</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.iOS6.CheckBox</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.iOS6.RadioButton</item>
+    
     </style>
 
     <style name="Theme.Eggster.iOS6.Dialog" parent="Theme.AppCompat.Dialog.Alert">
@@ -53,5 +59,26 @@
     <style name="Widget.Eggster.iOS6.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
         <item name="android:track">@drawable/ios6_switch_track</item>
         <item name="android:thumb">@drawable/ios6_switch_thumb</item>
+    </style>
+    <style name="Animation.Eggster.iOS6" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/ios6_push_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/ios6_push_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/ios6_pop_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/ios6_pop_out</item>
+    </style>
+    <style name="Widget.Eggster.iOS6.SeekBar" parent="@android:style/Widget.SeekBar">
+        <item name="android:progressDrawable">@drawable/ios6_seekbar_track</item>
+        <item name="android:thumb">@drawable/ios6_seekbar_thumb</item>
+        <item name="android:maxHeight">8dp</item>
+        <item name="android:minHeight">8dp</item>
+        <item name="android:thumbOffset">13dp</item>
+    </style>
+    <style name="Widget.Eggster.iOS6.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/ios6_checkbox_selector</item>
+        <item name="buttonTint">@null</item>
+    </style>
+    <style name="Widget.Eggster.iOS6.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/ios6_radio_selector</item>
+        <item name="buttonTint">@null</item>
     </style>
 </resources>
