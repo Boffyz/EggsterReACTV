@@ -693,13 +693,54 @@ Toast.makeText(
     }
 
     private void showLicenses() {
+        final StringBuilder sb = new StringBuilder();
+        try {
+            org.xmlpull.v1.XmlPullParser parser = android.util.Xml.newPullParser();
+            parser.setInput(getResources().openRawResource(R.raw.notices), null);
+            int event = parser.getEventType();
+            String name = null, copyright = null, license = null, url = null;
+            while (event != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+                if (event == org.xmlpull.v1.XmlPullParser.START_TAG) {
+                    String tag = parser.getName();
+                    if ("notice".equals(tag)) {
+                        name = copyright = license = url = null;
+                    } else if ("name".equals(tag)) {
+                        name = parser.nextText();
+                    } else if ("copyright".equals(tag)) {
+                        copyright = parser.nextText();
+                    } else if ("license".equals(tag)) {
+                        license = parser.nextText();
+                    } else if ("url".equals(tag)) {
+                        url = parser.nextText();
+                    }
+                } else if (event == org.xmlpull.v1.XmlPullParser.END_TAG
+                        && "notice".equals(parser.getName())) {
+                    if (name != null && name.length() > 0) {
+                        if (sb.length() > 0) sb.append("
 
-        new LicensesDialog.Builder(this)
-                .setNotices(R.raw.notices)
-                .setIncludeOwnLicense(true)
-                .setThemeResourceId(R.style.AppTheme_Dialog)
-                .build()
-                .showAppCompat();
+");
+                        sb.append(name);
+                        if (copyright != null && copyright.length() > 0)
+                            sb.append("
+").append(copyright);
+                        if (license != null && license.length() > 0)
+                            sb.append("
+").append(license);
+                        if (url != null && url.length() > 0)
+                            sb.append("
+").append(url);
+                    }
+                }
+                event = parser.next();
+            }
+        } catch (Exception e) {
+            sb.append("Could not load notices: ").append(e.getMessage());
+        }
+        dialogBuilder()
+                .setTitle("Licences")
+                .setMessage(sb.toString())
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
     }
 
     private void handleOldPreferences() {
