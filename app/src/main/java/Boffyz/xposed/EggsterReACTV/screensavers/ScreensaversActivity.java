@@ -35,6 +35,7 @@ public class ScreensaversActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screensaver_hub);
+        clearIosRipple();
 
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
@@ -74,5 +75,18 @@ public class ScreensaversActivity extends AppCompatActivity {
         return true;
     }
 
+
+
+    private void clearIosRipple() {
+        String id = Boffyz.xposed.EggsterReACTV.ThemeManager.getThemeId(this);
+        if (Boffyz.xposed.EggsterReACTV.ThemeManager.IOS6.equals(id)
+                || Boffyz.xposed.EggsterReACTV.ThemeManager.IOS7.equals(id)) {
+            int[] rows = { R.id.hub_flying, R.id.hub_maze, R.id.hub_mystify };
+            for (int rowId : rows) {
+                View v = findViewById(rowId);
+                if (v != null) v.setForeground(null);
+            }
+        }
+    }
 
 }

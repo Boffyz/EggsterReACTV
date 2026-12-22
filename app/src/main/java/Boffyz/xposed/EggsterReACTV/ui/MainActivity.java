@@ -699,7 +699,7 @@ Toast.makeText(
                 .setIncludeOwnLicense(true)
                 .setThemeResourceId(R.style.AppTheme_Dialog)
                 .build()
-                .show();
+                .showAppCompat();
     }
 
     private void handleOldPreferences() {
