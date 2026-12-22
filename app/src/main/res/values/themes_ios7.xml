@@ -23,6 +23,13 @@
         <item name="android:checkboxStyle">@style/Widget.Eggster.iOS7.CheckBox</item>
         <item name="android:radioButtonStyle">@style/Widget.Eggster.iOS7.RadioButton</item>
     
+            <!-- ios_no_ripple: kill AppCompat Material ripple -->
+        <item name="colorControlHighlight">@android:color/transparent</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+        <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
     </style>
 
     <style name="Theme.Eggster.iOS7.Dialog" parent="Theme.AppCompat.Dialog.Alert">
