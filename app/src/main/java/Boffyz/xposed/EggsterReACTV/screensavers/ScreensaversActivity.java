@@ -77,14 +77,29 @@ public class ScreensaversActivity extends AppCompatActivity {
 
 
 
-    private void clearIosRipple() {
+private void clearIosRipple() {
         String id = Boffyz.xposed.EggsterReACTV.ThemeManager.getThemeId(this);
-        if (Boffyz.xposed.EggsterReACTV.ThemeManager.IOS6.equals(id)
-                || Boffyz.xposed.EggsterReACTV.ThemeManager.IOS7.equals(id)) {
-            int[] rows = { R.id.hub_flying, R.id.hub_maze, R.id.hub_mystify };
-            for (int rowId : rows) {
-                View v = findViewById(rowId);
-                if (v != null) v.setForeground(null);
+        boolean ios = Boffyz.xposed.EggsterReACTV.ThemeManager.IOS6.equals(id)
+                || Boffyz.xposed.EggsterReACTV.ThemeManager.IOS7.equals(id)
+                || Boffyz.xposed.EggsterReACTV.ThemeManager.IOS7_DARK.equals(id);
+        if (!ios) return;
+        View root = findViewById(android.R.id.content);
+        clearRippleRecursive(root);
+    }
+
+    private static void clearRippleRecursive(View v) {
+        if (v == null) return;
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            v.setForeground(null);
+        }
+        android.graphics.drawable.Drawable bg = v.getBackground();
+        if (bg instanceof android.graphics.drawable.RippleDrawable) {
+            v.setBackground(null);
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                clearRippleRecursive(g.getChildAt(i));
             }
         }
     }
