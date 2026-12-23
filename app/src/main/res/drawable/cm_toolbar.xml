@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
+    <!-- 1dp top glint -->
+    <item android:height="1dp" android:gravity="top">
         <shape android:shape="rectangle">
-            <gradient android:startColor="#FF0E4B5A" android:endColor="#FF061E25" android:angle="270"/>
+            <solid android:color="#33FFFFFF"/>
         </shape>
     </item>
-    <item android:gravity="bottom" android:height="2dp">
+    <!-- main Cyanbread cyan gradient (#12BDD0 -> #0A6F7C) -->
+    <item android:top="1dp" android:bottom="2dp">
         <shape android:shape="rectangle">
-            <solid android:color="#FF00B4FF"/>
+            <gradient
+                android:startColor="#FF14C9DC"
+                android:centerColor="#FF12BDD0"
+                android:endColor="#FF0A6F7C"
+                android:angle="270"/>
+        </shape>
+    </item>
+    <!-- Holo blue bottom line #00DDFF -->
+    <item android:height="2dp" android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF00DDFF"/>
         </shape>
     </item>
 </layer-list>
