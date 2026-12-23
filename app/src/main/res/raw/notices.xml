@@ -40,4 +40,10 @@
         <copyright>The CyanogenMod Project / The Android Open Source Project</copyright>
         <license>Apache License 2.0</license>
     </notice>
+    <notice>
+        <name>Android Open Source Project — Holo theme (frameworks/base themes_holo.xml)</name>
+        <url>https://android.googlesource.com/platform/frameworks/base/+/a95c8ab/core/res/res/values/themes_holo.xml</url>
+        <copyright>The Android Open Source Project</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
 </notices>

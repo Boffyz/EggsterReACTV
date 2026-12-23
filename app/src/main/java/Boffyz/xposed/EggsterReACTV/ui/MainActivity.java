@@ -1,4 +1,5 @@
 package Boffyz.xposed.EggsterReACTV.ui;
+import android.view.ViewGroup;
 import android.graphics.drawable.Drawable;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.PorterDuff;
@@ -769,11 +770,50 @@ Toast.makeText(
                 .putInt("version", BuildConfig.VERSION_CODE)
                 .commit();
     }
-    private AlertDialog.Builder dialogBuilder() {
-        if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
+private AlertDialog.Builder dialogBuilder() {
+        String id = ThemeManager.getThemeId(this);
+        if (ThemeManager.MATERIAL_YOU.equals(id)) {
             return new MaterialAlertDialogBuilder(this);
         }
+        if (ThemeManager.HOLO.equals(id) || ThemeManager.CYANOGENMOD.equals(id)) {
+            return new HoloAlertDialogBuilder(this);
+        }
         return new AlertDialog.Builder(this);
+    }
+
+    private static class HoloAlertDialogBuilder extends AlertDialog.Builder {
+        HoloAlertDialogBuilder(Context context) { super(context); }
+
+        @Override
+        public AlertDialog show() {
+            AlertDialog dialog = super.show();
+            if (dialog != null) applyTitleDivider(dialog);
+            return dialog;
+        }
+
+        private void applyTitleDivider(AlertDialog dialog) {
+            try {
+                Context ctx = dialog.getContext();
+                float d = ctx.getResources().getDisplayMetrics().density;
+                int dividerId = ctx.getResources().getIdentifier(
+                        "titleDivider", "id", "androidx.appcompat");
+                View divider = dividerId != 0 ? dialog.findViewById(dividerId) : null;
+                if (divider == null) {
+                    dividerId = ctx.getResources().getIdentifier(
+                            "titleDivider", "id", "android");
+                    if (dividerId != 0) divider = dialog.findViewById(dividerId);
+                }
+                if (divider != null) {
+                    divider.setBackgroundColor(0xFF33B5E5);
+                    ViewGroup.LayoutParams lp = divider.getLayoutParams();
+                    if (lp != null) {
+                        lp.height = Math.max(1, Math.round(2 * d));
+                        divider.setLayoutParams(lp);
+                    }
+                    divider.setVisibility(View.VISIBLE);
+                }
+            } catch (Throwable ignored) {}
+        }
     }
 
 }
