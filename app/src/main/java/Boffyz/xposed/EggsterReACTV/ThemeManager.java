@@ -84,7 +84,10 @@ public final class ThemeManager {
         for (int i = 0; i < all.length; i++) {
             if (all[i].equals(current)) return i;
         }
-        return 3;
+        for (int i = 0; i < all.length; i++) {
+            if (MATERIAL.equals(all[i])) return i;
+        }
+        return 0;
     }
 
     public static void apply(Activity activity) {
