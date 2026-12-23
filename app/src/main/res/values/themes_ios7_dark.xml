@@ -62,4 +62,20 @@
         <item name="android:thumb">@drawable/ios7_switch_thumb</item>
         <item name="android:background">@null</item>
     </style>
+
+    <style name="Widget.Eggster.iOS7Dark.SeekBar" parent="@android:style/Widget.SeekBar">
+        <item name="android:progressDrawable">@drawable/ios7_dark_seekbar_track</item>
+        <item name="android:thumb">@drawable/ios7_dark_seekbar_thumb</item>
+        <item name="android:maxHeight">4dp</item>
+        <item name="android:minHeight">4dp</item>
+        <item name="android:thumbOffset">13dp</item>
+    </style>
+    <style name="Widget.Eggster.iOS7Dark.CheckBox" parent="Widget.AppCompat.CompoundButton.CheckBox">
+        <item name="android:button">@drawable/ios7_dark_checkbox_selector</item>
+        <item name="buttonTint">@null</item>
+    </style>
+    <style name="Widget.Eggster.iOS7Dark.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@drawable/ios7_dark_radio_selector</item>
+        <item name="buttonTint">@null</item>
+    </style>
 </resources>
