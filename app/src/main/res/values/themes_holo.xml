@@ -65,8 +65,8 @@
     </style>
 
     <style name="Widget.Eggster.Holo.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
-        <item name="track">@drawable/holo_switch_track</item>
-        <item name="thumb">@drawable/holo_switch_thumb</item>
+        <item name="android:track">@drawable/holo_switch_track</item>
+        <item name="android:thumb">@drawable/holo_switch_thumb</item>
         <item name="android:background">@null</item>
 </style>
 
