@@ -345,6 +345,25 @@ public final class ThemeManager {
         }
         android.graphics.drawable.Drawable bg = v.getBackground();
         if (bg instanceof android.graphics.drawable.RippleDrawable) {
+            ((android.graphics.drawable.RippleDrawable) bg).setColor(
+                    android.content.res.ColorStateList.valueOf(0x00000000));
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                killRipplesRecursive(g.getChildAt(i));
+            }
+        }
+    }
+
+
+    private static void killRipplesRecursive(View v) {
+        if (v == null) return;
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            v.setForeground(null);
+        }
+        android.graphics.drawable.Drawable bg = v.getBackground();
+        if (bg instanceof android.graphics.drawable.RippleDrawable) {
             v.setBackground(null);
         }
         if (v instanceof android.view.ViewGroup) {

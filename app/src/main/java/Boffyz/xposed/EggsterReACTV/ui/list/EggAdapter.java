@@ -51,57 +51,59 @@ public class EggAdapter extends ArrayAdapter<Egg> {
         selected = new PreferenceManager(context).getEasterEgg();
     }
 @Override
-public View getView(int position, View convertView, ViewGroup parent) {
+@Override
+    public View getView(int position, View convertView, ViewGroup parent) {
         final Egg egg = getItem(position);
         String themeId = ThemeManager.getThemeId(context);
 
         int layoutRes = R.layout.item_easter_egg;
-        if (ThemeManager.IOS6.equals(themeId)) {
+        if (ThemeManager.GINGERBREAD.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_gb;
+        } else if (ThemeManager.HOLO.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_holo;
+        } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_cm;
+        } else if (ThemeManager.IOS6.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_ios6;
         } else if (ThemeManager.IOS7.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_ios7;
         } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_ios7_dark;
         }
-        if (ThemeManager.GINGERBREAD.equals(themeId)) {
-            layoutRes = R.layout.item_easter_egg_gb;
-        } else if (ThemeManager.isStockHolo(themeId)) {
-            layoutRes = R.layout.item_easter_egg_holo;
-        } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
-            layoutRes = R.layout.item_easter_egg_cm;
-        }
 
         if (convertView == null) {
             convertView = LayoutInflater.from(context).inflate(layoutRes, parent, false);
         }
 
-        if (ThemeManager.isStockHolo(themeId) || ThemeManager.CYANOGENMOD.equals(themeId)) {
-            convertView.setBackgroundResource(ThemeManager.CYANOGENMOD.equals(themeId)
-                    ? R.drawable.cm_list_selector : R.drawable.holo_list_selector);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                convertView.setForeground(null);
-            }
-        } else if (ThemeManager.IOS6.equals(themeId)) {
-            convertView.setBackgroundResource(R.drawable.ios6_row_selector);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
-        } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
-            convertView.setBackgroundResource(R.drawable.ios7_dark_row_selector);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
-        } else if (ThemeManager.IOS7.equals(themeId)) {
-            convertView.setBackgroundResource(R.drawable.ios7_row_selector);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) { convertView.setForeground(null); }
-        } else if (ThemeManager.GINGERBREAD.equals(themeId)) {
-            convertView.setBackgroundResource(R.drawable.gb_row_selector);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (!ThemeManager.MATERIAL.equals(themeId)
+                    && !ThemeManager.MATERIAL_YOU.equals(themeId)
+                    && !ThemeManager.CANDYCANE.equals(themeId)) {
                 convertView.setForeground(null);
             }
         }
 
+        if (ThemeManager.HOLO.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.holo_list_selector);
+        } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.cm_list_selector);
+        } else if (ThemeManager.GINGERBREAD.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.gb_row_selector);
+        } else if (ThemeManager.IOS6.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.ios6_row_selector);
+        } else if (ThemeManager.IOS7.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.ios7_row_selector);
+        } else if (ThemeManager.IOS7_DARK.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.ios7_dark_row_selector);
+        } else {
+            convertView.setBackgroundResource(0);
+        }
+
         switchHandler(convertView, position);
         itemHandler(convertView, egg);
-
         return convertView;
     }
+
 
     private void itemHandler(View convertView, final Egg egg) {
         final TextView textView = (TextView) convertView.findViewById(R.id.egg_title);
