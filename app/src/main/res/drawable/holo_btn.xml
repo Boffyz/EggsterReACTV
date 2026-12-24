@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_pressed="true">
-        <shape android:shape="rectangle">
-            <corners android:radius="2dp"/>
-            <gradient android:startColor="#FF444444" android:endColor="#FF2A2A2A" android:angle="270"/>
-            <stroke android:width="1dp" android:color="#FF33B5E5"/>
-        </shape>
-    </item>
-    <item>
-        <shape android:shape="rectangle">
-            <corners android:radius="2dp"/>
-            <gradient android:startColor="#FF333333" android:endColor="#FF1E1E1E" android:angle="270"/>
-            <stroke android:width="1dp" android:color="#FF33B5E5"/>
-        </shape>
-    </item>
+    <item android:state_enabled="false" android:state_focused="true" android:drawable="@drawable/btn_default_disabled_focused_holo_dark"/>
+    <item android:state_enabled="false" android:drawable="@drawable/btn_default_disabled_holo_dark"/>
+    <item android:state_pressed="true" android:drawable="@drawable/btn_default_pressed_holo_dark"/>
+    <item android:state_focused="true" android:drawable="@drawable/btn_default_focused_holo_dark"/>
+    <item android:drawable="@drawable/btn_default_normal_holo_dark"/>
 </selector>

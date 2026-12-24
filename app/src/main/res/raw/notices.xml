@@ -46,4 +46,10 @@
         <copyright>The Android Open Source Project</copyright>
         <license>Apache License 2.0</license>
     </notice>
+    <notice>
+        <name>Android Open Source Project — Holo framework drawables (android-4.4.4_r1)</name>
+        <url>https://github.com/aosp-mirror/platform_frameworks_base/tree/android-4.4.4_r1/core/res/res</url>
+        <copyright>The Android Open Source Project</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
 </notices>

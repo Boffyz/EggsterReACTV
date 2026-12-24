@@ -1,22 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:height="1dp" android:gravity="top">
-        <shape android:shape="rectangle">
-            <solid android:color="#22FFFFFF"/>
-        </shape>
-    </item>
-    <item android:top="1dp" android:bottom="2dp">
-        <shape android:shape="rectangle">
-            <gradient
-                android:startColor="#FF252525"
-                android:centerColor="#FF1C1C1C"
-                android:endColor="#FF121212"
-                android:angle="270"/>
-        </shape>
-    </item>
-    <item android:height="2dp" android:gravity="bottom">
-        <shape android:shape="rectangle">
-            <solid android:color="#FF33B5E5"/>
-        </shape>
-    </item>
+    <item android:drawable="@drawable/ab_solid_dark_holo"/>
 </layer-list>
