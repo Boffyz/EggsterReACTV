@@ -329,4 +329,30 @@ public final class ThemeManager {
             }
         }
     }
+
+    public static void killIosRipples(View root) {
+        if (root == null) return;
+        String id = getThemeId(root.getContext());
+        if (IOS6.equals(id) || IOS7.equals(id) || IOS7_DARK.equals(id)) {
+            killRipplesRecursive(root);
+        }
+    }
+
+    private static void killRipplesRecursive(View v) {
+        if (v == null) return;
+        if (android.os.Build.VERSION.SDK_INT >= 23) {
+            v.setForeground(null);
+        }
+        android.graphics.drawable.Drawable bg = v.getBackground();
+        if (bg instanceof android.graphics.drawable.RippleDrawable) {
+            v.setBackground(null);
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                killRipplesRecursive(g.getChildAt(i));
+            }
+        }
+    }
+
 }

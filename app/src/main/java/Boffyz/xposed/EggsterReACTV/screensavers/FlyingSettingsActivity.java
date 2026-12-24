@@ -77,6 +77,8 @@ public class FlyingSettingsActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screensavers);
+        ThemeManager.killIosRipples(getWindow().getDecorView());
+        getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
         findViewById(android.R.id.content).post(new Runnable() {
             @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
         });
@@ -84,6 +86,7 @@ public class FlyingSettingsActivity extends AppCompatActivity {
 
         final Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+        ThemeManager.styleToolbar(toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_saver_name);

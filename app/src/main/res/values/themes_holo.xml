@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">        <item name="android:selectableItemBackgroundBorderless">@drawable/holo_list_selector</item>
+        <item name="android:selectableItemBackground">@drawable/holo_list_selector</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/holo_list_selector</item>
+        <item name="selectableItemBackground">@drawable/holo_list_selector</item>
+
         <item name="android:windowBackground">#FF000000</item>
         <item name="colorPrimary">#FF111111</item>
         <item name="colorPrimaryDark">#FF000000</item>

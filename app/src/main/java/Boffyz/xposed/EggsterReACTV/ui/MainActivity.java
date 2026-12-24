@@ -75,6 +75,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_main);
+        ThemeManager.killIosRipples(getWindow().getDecorView());
+        getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
 
         handleOldPreferences();
 

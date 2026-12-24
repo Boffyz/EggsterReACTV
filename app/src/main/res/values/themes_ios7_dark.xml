@@ -28,7 +28,13 @@
         <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.Eggster.iOS7Dark.Dialog" parent="Theme.AppCompat.Dialog.Alert">
+    <style name="Theme.Eggster.iOS7Dark.Dialog" parent="Theme.AppCompat.Dialog.Alert">        <item name="android:selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="android:selectableItemBackground">@android:color/transparent</item>
+        <item name="selectableItemBackgroundBorderless">@android:color/transparent</item>
+        <item name="selectableItemBackground">@android:color/transparent</item>
+        <item name="android:colorControlHighlight">@android:color/transparent</item>
+        <item name="colorControlHighlight">@android:color/transparent</item>
+
         <item name="android:windowBackground">@drawable/ios7_dark_dialog_bg</item>
         <item name="colorAccent">#FF0A84FF</item>
         <item name="colorControlNormal">#FF8E8E93</item>
@@ -42,7 +48,9 @@
         <item name="buttonBarButtonStyle">@style/Widget.Eggster.iOS7Dark.DialogButton</item>
     </style>
 
-    <style name="Widget.Eggster.iOS7Dark.Button" parent="Widget.AppCompat.Button">
+    <style name="Widget.Eggster.iOS7Dark.Button" parent="Widget.AppCompat.Button">        <item name="android:backgroundTint">@null</item>
+        <item name="backgroundTint">@null</item>
+
         <item name="android:background">@drawable/ios7_dark_btn</item>
         <item name="android:textColor">#FFFFFFFF</item>
         <item name="android:textAllCaps">false</item>
