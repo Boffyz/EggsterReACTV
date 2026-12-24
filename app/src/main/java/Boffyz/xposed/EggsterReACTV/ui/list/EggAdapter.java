@@ -51,8 +51,7 @@ public class EggAdapter extends ArrayAdapter<Egg> {
         selected = new PreferenceManager(context).getEasterEgg();
     }
 @Override
-@Override
-    public View getView(int position, View convertView, ViewGroup parent) {
+public View getView(int position, View convertView, ViewGroup parent) {
         final Egg egg = getItem(position);
         String themeId = ThemeManager.getThemeId(context);
 
