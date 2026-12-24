@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Eggster.iOS7" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:windowBackground">#FFEFEFF4</item>
+        <item name="android:windowBackground">@drawable/ios7_grouped_bg</item>
         <item name="colorPrimary">#FFF8F8F8</item>
         <item name="colorPrimaryDark">#FFC7C7CC</item>
         <item name="colorAccent">#FF007AFF</item>
@@ -94,5 +94,11 @@
     <style name="Widget.Eggster.iOS7.RadioButton" parent="Widget.AppCompat.CompoundButton.RadioButton">
         <item name="android:button">@drawable/ios7_radio_selector</item>
         <item name="buttonTint">@null</item>
+    </style>
+
+    <style name="TextAppearance.Eggster.iOS7.Title" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">#FF000000</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

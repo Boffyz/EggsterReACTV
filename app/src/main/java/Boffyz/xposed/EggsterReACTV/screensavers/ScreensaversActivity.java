@@ -35,6 +35,7 @@ public class ScreensaversActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screensaver_hub);
+        Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
         ThemeManager.killIosRipples(getWindow().getDecorView());
         getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
         clearIosRipple();

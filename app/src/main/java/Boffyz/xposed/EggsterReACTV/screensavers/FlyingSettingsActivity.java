@@ -77,6 +77,7 @@ public class FlyingSettingsActivity extends AppCompatActivity {
         ThemeManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_screensavers);
+        Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
         ThemeManager.killIosRipples(getWindow().getDecorView());
         getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
         findViewById(android.R.id.content).post(new Runnable() {

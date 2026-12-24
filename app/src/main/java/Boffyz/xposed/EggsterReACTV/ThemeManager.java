@@ -225,7 +225,8 @@ public final class ThemeManager {
             toolbar.setBackgroundResource(R.drawable.ios7_navbar);
             toolbar.setTitleTextColor(Color.BLACK);
             toolbar.setElevation(0f);
-            overflowTint = Color.BLACK;
+            overflowTint = 0xFF007AFF;
+            try { toolbar.setTitleTextAppearance(context, R.style.TextAppearance_Eggster_iOS7_Title); } catch (Throwable ignored) {}
         } else if (IOS7_DARK.equals(id)) {
             toolbar.setBackgroundResource(R.drawable.ios7_dark_navbar);
             toolbar.setTitleTextColor(Color.WHITE);
@@ -237,6 +238,13 @@ public final class ThemeManager {
         if (overflow != null) {
             overflow.setTint(overflowTint);
             toolbar.setOverflowIcon(overflow);
+        }
+        if (IOS7.equals(id) || IOS7_DARK.equals(id)) {
+            Drawable navIcon = toolbar.getNavigationIcon();
+            if (navIcon != null) {
+                navIcon.setTint(IOS7.equals(id) ? 0xFF007AFF : Color.WHITE);
+                toolbar.setNavigationIcon(navIcon);
+            }
         }
     }
 
@@ -357,5 +365,32 @@ public final class ThemeManager {
     }
 
 
+
+
+    public static void styleIosGroupedHeaders(View root) {
+        if (root == null) return;
+        String id = getThemeId(root.getContext());
+        if (!IOS7.equals(id) && !IOS7_DARK.equals(id)) return;
+        styleHeadersRecursive(root);
+    }
+
+    private static void styleHeadersRecursive(View v) {
+        if (v instanceof TextView) {
+            Object tag = v.getTag();
+            if ("ios_section_header".equals(tag)) {
+                TextView tv = (TextView) v;
+                tv.setText(tv.getText().toString().toUpperCase());
+                tv.setTextColor(0xFF6D6D72);
+                tv.setTextSize(13);
+                tv.setBackgroundResource(R.drawable.ios7_group_header_bg);
+                int pad = Math.round(16 * tv.getResources().getDisplayMetrics().density);
+                tv.setPadding(pad, pad / 2, pad, pad / 2);
+            }
+        }
+        if (v instanceof android.view.ViewGroup) {
+            android.view.ViewGroup g = (android.view.ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) styleHeadersRecursive(g.getChildAt(i));
+        }
+    }
 
 }

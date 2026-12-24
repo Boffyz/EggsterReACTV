@@ -103,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         if (ThemeManager.IOS6.equals(ThemeManager.getThemeId(this))) {
             eggList.setBackgroundColor(0xFFE8E8E8);
         } else if (ThemeManager.IOS7.equals(ThemeManager.getThemeId(this))) {
-            eggList.setBackgroundColor(0xFFEFEFF4);
+            eggList.setBackgroundResource(R.drawable.ios7_grouped_bg);
         } else if (ThemeManager.IOS7_DARK.equals(ThemeManager.getThemeId(this))) {
             eggList.setBackgroundColor(0xFF000000);
         }
