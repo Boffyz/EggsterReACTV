@@ -584,6 +584,7 @@ Toast.makeText(
         dialog.setContentView(root);
 
         ThemeManager.styleAboutDialog(root, MainActivity.this);
+        ThemeManager.styleAboutRipple(root);
 
         dialog.getWindow().setLayout(
                 getResources().getDisplayMetrics().widthPixels,

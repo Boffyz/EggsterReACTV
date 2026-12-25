@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.os.SystemClock;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -11,14 +12,10 @@ import java.util.Random;
 
 public class MystifyView extends View {
     private static final int MAX_SHAPES = 4;
-    private static final int MAX_TRAIL = 40;
-    /** Trail frames are drawn in this many alpha groups instead of one draw call each. */
-    private static final int ALPHA_BUCKETS = 8;
-    /** Redraw at most ~70 times a second; 90/120Hz screens do not need more for this effect. */
-    private static final long MIN_FRAME_MS = 14;
+    private static final int MAX_TRAIL = 30;
+    private static final int TARGET_FRAME_MS = 33; // ~30 fps cap for weak SoCs
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final float[] seg = new float[MAX_TRAIL * 16]; // 4 edges * 4 floats per trail frame
     private final Random rnd = new Random();
 
     private final float[][] px = new float[MAX_SHAPES][4];
@@ -30,15 +27,18 @@ public class MystifyView extends View {
     private int trailHead = 0;
     private int trailCount = 0;
 
+    private final float[] segBuf = new float[16];
+
     private int shapes = 2;
-    private int trailLength = 22;
-    private int speedLevel = 6;
+    private int trailLength = 14;
+    private int speedLevel = 5;
     private int paletteIndex = 0;
     private int[] colors = {0xFF00FFFF, 0xFFFF00FF};
 
     private float density = 1f;
     private boolean initialized = false;
-    private long lastFrame = 0;
+    private long lastFrameMs = 0;
+    private long lastDrawMs = 0;
     private float lastSpeedPx = 0f;
 
     public MystifyView(Context context) { this(context, null); }
@@ -108,7 +108,7 @@ public class MystifyView extends View {
     }
 
     private float speedPixels() {
-        return (40f + speedLevel * 14f) * density;
+        return (30f + speedLevel * 10f) * density;
     }
 
     private void initShapes(int w, int h) {
@@ -127,6 +127,7 @@ public class MystifyView extends View {
         trailHead = 0;
         trailCount = 0;
         initialized = true;
+        lastFrameMs = SystemClock.uptimeMillis();
     }
 
     @Override
@@ -139,13 +140,19 @@ public class MystifyView extends View {
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         int w = getWidth(), h = getHeight();
-        if (w <= 0 || h <= 0) { postInvalidateOnAnimation(); return; }
+        if (w <= 0 || h <= 0) { postInvalidateDelayed(TARGET_FRAME_MS); return; }
         if (!initialized) initShapes(w, h);
 
-        long now = System.nanoTime();
-        if (lastFrame == 0) lastFrame = now;
-        float dt = (now - lastFrame) / 1000000000f;
-        lastFrame = now;
+        long nowMs = SystemClock.uptimeMillis();
+        if (lastDrawMs != 0 && nowMs - lastDrawMs < TARGET_FRAME_MS) {
+            postInvalidateDelayed(TARGET_FRAME_MS - (nowMs - lastDrawMs));
+            return;
+        }
+        lastDrawMs = nowMs;
+
+        if (lastFrameMs == 0) lastFrameMs = nowMs;
+        float dt = (nowMs - lastFrameMs) / 1000f;
+        lastFrameMs = nowMs;
         if (dt > 0.05f) dt = 0.05f;
         if (dt <= 0f) dt = 0.016f;
 
@@ -171,38 +178,33 @@ public class MystifyView extends View {
         trailHead = (trailHead + 1) % trailLength;
         if (trailCount < trailLength) trailCount++;
 
-        float stroke = Math.max(1.5f, 2.2f * density);
+        float stroke = Math.max(1.5f, 2.0f * density);
         paint.setStrokeWidth(stroke);
+
         int count = trailCount;
-        int buckets = Math.min(ALPHA_BUCKETS, count);
-        for (int s = 0; s < shapes; s++) {
-            int rgb = colors[s % colors.length] & 0x00FFFFFF;
-            int o = s * 8;
-            for (int b = 0; b < buckets; b++) {
-                int from = b * count / buckets;
-                int to = (b + 1) * count / buckets;
-                if (to <= from) continue;
-                int n = 0;
-                for (int f = from; f < to; f++) {
-                    int[] tf = trail[(trailHead - count + f + trailLength) % trailLength];
-                    for (int e = 0; e < 4; e++) {
-                        int a = o + e * 2;
-                        int c2 = o + ((e + 1) & 3) * 2;
-                        seg[n++] = tf[a];
-                        seg[n++] = tf[a + 1];
-                        seg[n++] = tf[c2];
-                        seg[n++] = tf[c2 + 1];
-                    }
-                }
-                int mid = (from + to - 1) / 2;
-                int alpha = 18 + (mid * 230 / Math.max(1, count - 1));
-                if (alpha > 255) alpha = 255;
-                paint.setColor(rgb | (alpha << 24));
-                canvas.drawLines(seg, 0, n, paint);
+        for (int f = 0; f < count; f++) {
+            int idx = (trailHead - count + f + trailLength) % trailLength;
+            int[] tf = trail[idx];
+            int alpha = 18 + (f * 230 / Math.max(1, count - 1));
+            if (alpha > 255) alpha = 255;
+            int base = 0;
+            for (int s = 0; s < shapes; s++) {
+                int c = colors[s % colors.length];
+                paint.setColor((c & 0x00FFFFFF) | (alpha << 24));
+                int o = base;
+                segBuf[0] = tf[o];     segBuf[1] = tf[o + 1];
+                segBuf[2] = tf[o + 2]; segBuf[3] = tf[o + 3];
+                segBuf[4] = tf[o + 2]; segBuf[5] = tf[o + 3];
+                segBuf[6] = tf[o + 4]; segBuf[7] = tf[o + 5];
+                segBuf[8] = tf[o + 4]; segBuf[9] = tf[o + 5];
+                segBuf[10] = tf[o + 6]; segBuf[11] = tf[o + 7];
+                segBuf[12] = tf[o + 6]; segBuf[13] = tf[o + 7];
+                segBuf[14] = tf[o];     segBuf[15] = tf[o + 1];
+                canvas.drawLines(segBuf, 0, 16, paint);
+                base += 8;
             }
         }
 
-        long spentMs = (System.nanoTime() - now) / 1000000L;
-        postInvalidateDelayed(Math.max(1L, MIN_FRAME_MS - spentMs));
+        postInvalidateDelayed(TARGET_FRAME_MS);
     }
 }

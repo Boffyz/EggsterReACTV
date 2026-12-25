@@ -22,7 +22,7 @@ public class MystifySettingsActivity extends AppCompatActivity {
     private static final int SHAPES_MIN = 1;
     private static final int SHAPES_MAX = 4;
     private static final int TRAIL_MIN = 5;
-    private static final int TRAIL_MAX = 40;
+    private static final int TRAIL_MAX = 30;
 
     private android.content.res.Resources localizedResources;
 

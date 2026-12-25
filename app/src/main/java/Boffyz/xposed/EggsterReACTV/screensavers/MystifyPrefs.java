@@ -16,14 +16,14 @@ public final class MystifyPrefs {
         prefs = context.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
-    public int getSpeed() { return clamp(prefs.getInt(KEY_SPEED, 6), 1, 30); }
+    public int getSpeed() { return clamp(prefs.getInt(KEY_SPEED, 5), 1, 30); }
     public void setSpeed(int v) { prefs.edit().putInt(KEY_SPEED, clamp(v, 1, 30)).apply(); }
 
     public int getShapes() { return clamp(prefs.getInt(KEY_SHAPES, 2), 1, 4); }
     public void setShapes(int v) { prefs.edit().putInt(KEY_SHAPES, clamp(v, 1, 4)).apply(); }
 
-    public int getTrail() { return clamp(prefs.getInt(KEY_TRAIL, 22), 5, 40); }
-    public void setTrail(int v) { prefs.edit().putInt(KEY_TRAIL, clamp(v, 5, 40)).apply(); }
+    public int getTrail() { return clamp(prefs.getInt(KEY_TRAIL, 14), 5, 30); }
+    public void setTrail(int v) { prefs.edit().putInt(KEY_TRAIL, clamp(v, 5, 30)).apply(); }
 
     public int getPalette() { return clamp(prefs.getInt(KEY_PALETTE, 0), 0, 3); }
     public void setPalette(int v) { prefs.edit().putInt(KEY_PALETTE, clamp(v, 0, 3)).apply(); }

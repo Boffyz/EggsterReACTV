@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">        <item name="android:selectableItemBackgroundBorderless">@drawable/holo_selectable_bg</item>
-        <item name="android:selectableItemBackground">@drawable/holo_selectable_bg</item>
-        <item name="selectableItemBackgroundBorderless">@drawable/holo_selectable_bg</item>
+    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:listSelector">@drawable/holo_list_selector</item>
         <item name="selectableItemBackground">@drawable/holo_selectable_bg</item>
+        <item name="selectableItemBackgroundBorderless">@drawable/holo_selectable_bg</item>
+        <item name="android:selectableItemBackground">@drawable/holo_selectable_bg</item>
+        <item name="android:selectableItemBackgroundBorderless">@drawable/holo_selectable_bg</item>
+        <item name="colorControlHighlight">#6633B5E5</item>
+        <item name="android:colorControlHighlight">#6633B5E5</item>
+        <item name="android:colorPressedHighlight">#FF33B5E5</item>
+        <item name="android:colorLongPressedHighlight">#FF00DDFF</item>
+
 
         <item name="android:windowBackground">#FF000000</item>
         <item name="colorPrimary">#FF111111</item>
@@ -11,12 +18,10 @@
         <item name="colorAccent">#FF33B5E5</item>
         <item name="colorControlNormal">#FFBEBEBE</item>
         <item name="colorControlActivated">#FF33B5E5</item>
-        <item name="colorControlHighlight">#3333B5E5</item>
         <item name="android:textColorPrimary">#FFFFFFFF</item>
         <item name="android:textColorSecondary">#FFBEBEBE</item>
         <item name="android:textColorHint">#FF808080</item>
         <item name="android:listDivider">@drawable/holo_list_divider</item>
-        <item name="android:listSelector">@drawable/holo_selectable_bg</item>
         <item name="android:alertDialogTheme">@style/Theme.Eggster.Holo.Dialog</item>
         <item name="buttonStyle">@style/Widget.Eggster.Holo.Button</item>
         <item name="switchStyle">@style/Widget.Eggster.Holo.Switch</item>
