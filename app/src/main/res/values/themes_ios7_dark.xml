@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.iOS7Dark" parent="Theme.AppCompat.NoActionBar">        <item name="android:radioButtonStyle">@style/Widget.Eggster.iOS7Dark.RadioButton</item>
+    <style name="Theme.Eggster.iOS7Dark" parent="Theme.AppCompat.NoActionBar">        <item name="seekBarStyle">@style/Widget.Eggster.iOS7Dark.SeekBar</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.iOS7Dark.RadioButton</item>
         <item name="android:checkboxStyle">@style/Widget.Eggster.iOS7Dark.CheckBox</item>
         <item name="android:seekBarStyle">@style/Widget.Eggster.iOS7Dark.SeekBar</item>
 
@@ -72,8 +73,8 @@
     </style>
 
     <style name="Widget.Eggster.iOS7Dark.SeekBar" parent="@android:style/Widget.SeekBar">
-        <item name="android:progressDrawable">@drawable/ios7_seekbar_track</item>
-        <item name="android:thumb">@drawable/ios7_seekbar_thumb</item>
+        <item name="android:progressDrawable">@drawable/ios7_dark_seekbar_track</item>
+        <item name="android:thumb">@drawable/ios7_dark_seekbar_thumb</item>
         <item name="android:maxHeight">4dp</item>
         <item name="android:minHeight">4dp</item>
         <item name="android:thumbOffset">13dp</item>

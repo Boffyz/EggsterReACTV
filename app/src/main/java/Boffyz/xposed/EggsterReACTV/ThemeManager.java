@@ -381,25 +381,30 @@ public final class ThemeManager {
         if (root == null) return;
         String id = getThemeId(root.getContext());
         if (!IOS7.equals(id) && !IOS7_DARK.equals(id)) return;
-        styleHeadersRecursive(root);
+        styleHeadersRecursive(root, IOS7_DARK.equals(id));
     }
 
-    private static void styleHeadersRecursive(View v) {
+    private static void styleHeadersRecursive(View v, boolean dark) {
         if (v instanceof TextView) {
             Object tag = v.getTag();
             if ("ios_section_header".equals(tag)) {
                 TextView tv = (TextView) v;
                 tv.setText(tv.getText().toString().toUpperCase());
-                tv.setTextColor(0xFF6D6D72);
                 tv.setTextSize(13);
-                tv.setBackgroundResource(R.drawable.ios7_group_header_bg);
+                if (dark) {
+                    tv.setTextColor(0xFF8E8E93);
+                    tv.setBackgroundColor(0x00000000);
+                } else {
+                    tv.setTextColor(0xFF6D6D72);
+                    tv.setBackgroundResource(R.drawable.ios7_group_header_bg);
+                }
                 int pad = Math.round(16 * tv.getResources().getDisplayMetrics().density);
                 tv.setPadding(pad, pad / 2, pad, pad / 2);
             }
         }
         if (v instanceof android.view.ViewGroup) {
             android.view.ViewGroup g = (android.view.ViewGroup) v;
-            for (int i = 0; i < g.getChildCount(); i++) styleHeadersRecursive(g.getChildAt(i));
+            for (int i = 0; i < g.getChildCount(); i++) styleHeadersRecursive(g.getChildAt(i), dark);
         }
     }
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.iOS6" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.Eggster.iOS6" parent="Theme.AppCompat.Light.NoActionBar">        <item name="seekBarStyle">@style/Widget.Eggster.iOS6.SeekBar</item>
+
         <item name="android:windowBackground">#FFE8E8E8</item>
         <item name="colorPrimary">#FF3A6B9E</item>
         <item name="colorPrimaryDark">#FF2B4A6F</item>

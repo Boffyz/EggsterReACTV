@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.iOS7" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="Theme.Eggster.iOS7" parent="Theme.AppCompat.Light.NoActionBar">        <item name="seekBarStyle">@style/Widget.Eggster.iOS7.SeekBar</item>
+
         <item name="android:windowBackground">@drawable/ios7_grouped_bg</item>
         <item name="colorPrimary">#FFF8F8F8</item>
         <item name="colorPrimaryDark">#FFC7C7CC</item>
