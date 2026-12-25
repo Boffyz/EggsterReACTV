@@ -7,7 +7,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.graphics.drawable.RippleDrawable;
-import android.graphics.ColorDrawable;
+import android.graphics.drawable.ColorDrawable;
 import android.content.res.ColorStateList;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
