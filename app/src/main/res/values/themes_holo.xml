@@ -101,5 +101,6 @@
 
     <style name="Widget.Eggster.PopupMenu.Holo" parent="Widget.AppCompat.PopupMenu">
         <item name="android:popupBackground">@drawable/holo_popup_bg</item>
-    </style>
+            <item name="android:itemTextAppearance">@style/TextAppearance.Eggster.Popup.Holo</item>
+</style>
 </resources>

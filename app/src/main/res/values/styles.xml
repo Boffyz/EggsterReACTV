@@ -191,4 +191,15 @@
         <item name="android:navigationBarColor">#FFB71C1C</item>
     </style>
 
+
+    <style name="ThemeOverlay.Eggster.Popup.Holo" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+        <item name="android:colorBackground">#FF222222</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:popupBackground">@drawable/holo_popup_bg</item>
+    </style>
+
+    <style name="TextAppearance.Eggster.Popup.Holo" parent="TextAppearance.AppCompat">
+        <item name="android:textColor">#FFFFFFFF</item>
+    </style>
 </resources>

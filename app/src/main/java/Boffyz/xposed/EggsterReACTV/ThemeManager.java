@@ -455,4 +455,25 @@ public final class ThemeManager {
         v.setBackground(rd);
     }
 
+
+    public static int getPopupTheme(Context context) {
+        String id = getThemeId(context);
+        if (HOLO.equals(id) || CYANOGENMOD.equals(id) || GINGERBREAD.equals(id)
+                || IOS7_DARK.equals(id) || MATERIAL.equals(id)) {
+            return R.style.ThemeOverlay_Eggster_Popup_Holo;
+        }
+        if (HOLO_LIGHT.equals(id) || IOS6.equals(id) || IOS7.equals(id)
+                || CANDYCANE.equals(id)) {
+            return R.style.ThemeOverlay_AppCompat_Light;
+        }
+        if (MATERIAL_YOU.equals(id)) {
+            int night = context.getResources().getConfiguration().uiMode
+                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+            return night == android.content.res.Configuration.UI_MODE_NIGHT_YES
+                    ? R.style.ThemeOverlay_Eggster_Popup_Holo
+                    : R.style.ThemeOverlay_AppCompat_Light;
+        }
+        return R.style.ThemeOverlay_Eggster_Popup_Holo;
+    }
+
 }

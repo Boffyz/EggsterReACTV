@@ -64,6 +64,11 @@ public class FlowerBoxView extends View {
         invalidate();
     }
 
+    @Override protected void onSizeChanged(int w, int h, int ow, int oh) {
+        super.onSizeChanged(w, h, ow, oh);
+        posInit = false;
+    }
+
     @Override protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         int w = getWidth(), h = getHeight();
@@ -79,16 +84,8 @@ public class FlowerBoxView extends View {
         float dt = lastTime == 0 ? 0.016f : (now - lastTime) / 1000f;
         lastTime = now;
         if (dt > 0.1f) dt = 0.1f;
-        time += dt * (0.35f + speed * 0.12f);
 
-        float rotY = time * 0.7f;
-        float rotX = 0.45f + 0.30f * (float) Math.sin(time * 0.55f);
-        float cy = (float) Math.cos(rotY), syr = (float) Math.sin(rotY);
-        float cx = (float) Math.cos(rotX), sxr = (float) Math.sin(rotX);
-
-        float focal = Math.min(w, h) * 0.44f;
-        float camDist = 4.2f;
-        // bounce position
+        // ----- bounce movement (original Windows 98 behaviour) -----
         if (!posInit) {
             boxX = w / 2f;
             boxY = h / 2f;
@@ -97,21 +94,30 @@ public class FlowerBoxView extends View {
             velY = (float) Math.sin(ang);
             posInit = true;
         }
-        // velocity magnitude follows current speed slider (keeps direction)
-        float curSpeed = (40f + speed * 25f) * density;
+        float curSpeed = (55f + speed * 30f) * density;
         float mag = (float) Math.sqrt(velX * velX + velY * velY);
-        if (mag < 0.01f) { velX = 1f; velY = 0f; mag = 1f; }
+        if (mag < 0.001f) { velX = 1f; velY = 0f; mag = 1f; }
         velX = velX / mag * curSpeed;
         velY = velY / mag * curSpeed;
         boxX += velX * dt;
         boxY += velY * dt;
-        // bounce off screen edges (approx radius of bloomed cube)
+
         float bounceR = Math.min(w, h) * 0.22f;
         if (boxX - bounceR < 0) { boxX = bounceR; velX = Math.abs(velX); }
         if (boxX + bounceR > w) { boxX = w - bounceR; velX = -Math.abs(velX); }
         if (boxY - bounceR < 0) { boxY = bounceR; velY = Math.abs(velY); }
         if (boxY + bounceR > h) { boxY = h - bounceR; velY = -Math.abs(velY); }
+
         float ox = boxX, oy = boxY;
+
+        time += dt * (0.35f + speed * 0.12f);
+        float rotY = time * 0.7f;
+        float rotX = 0.45f + 0.30f * (float) Math.sin(time * 0.55f);
+        float cy = (float) Math.cos(rotY), syr = (float) Math.sin(rotY);
+        float cx = (float) Math.cos(rotX), sxr = (float) Math.sin(rotX);
+
+        float focal = Math.min(w, h) * 0.44f;
+        float camDist = 4.2f;
 
         for (int f = 0; f < 6; f++) {
             float nfx, nfy, nfz;
@@ -160,7 +166,6 @@ public class FlowerBoxView extends View {
             faceDepth[f] = sz[f * PER_FACE + mid];
         }
 
-        // painter sort: far to near
         for (int a = 0; a < 6; a++) faceOrder[a] = a;
         for (int a = 1; a < 6; a++) {
             int key = faceOrder[a]; float kd = faceDepth[key]; int b = a - 1;
@@ -198,9 +203,7 @@ public class FlowerBoxView extends View {
 
                     float hue = (time * 36f * colorSpeed + f * 42f + (((i + j) & 1) * 22f)) % 360f;
                     if (hue < 0) hue += 360f;
-                    hsv[0] = hue;
-                    hsv[1] = 0.82f;
-                    hsv[2] = val;
+                    hsv[0] = hue; hsv[1] = 0.82f; hsv[2] = val;
                     fill.setColor(Color.HSVToColor(hsv));
 
                     path.reset();
