@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_checked="true">
-        <shape android:shape="rectangle">
-            <size android:width="40dp" android:height="16dp"/>
-            <corners android:radius="2dp"/>
-            <solid android:color="#FF33B5E5"/>
-        </shape>
-    </item>
-    <item>
-        <shape android:shape="rectangle">
-            <size android:width="40dp" android:height="16dp"/>
-            <corners android:radius="2dp"/>
-            <solid android:color="#FFC8C8C8"/>
-        </shape>
-    </item>
+    <item android:state_focused="true" android:drawable="@drawable/switch_bg_focused_holo_light"/>
+    <item android:state_enabled="false" android:drawable="@drawable/switch_bg_disabled_holo_light"/>
+    <item android:drawable="@drawable/switch_bg_holo_light"/>
 </selector>

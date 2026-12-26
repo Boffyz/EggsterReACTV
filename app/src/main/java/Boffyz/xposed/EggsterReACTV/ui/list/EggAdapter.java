@@ -60,6 +60,8 @@ public View getView(int position, View convertView, ViewGroup parent) {
             layoutRes = R.layout.item_easter_egg_gb;
         } else if (ThemeManager.HOLO.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_holo;
+        } else if (ThemeManager.HOLO_LIGHT.equals(themeId)) {
+            layoutRes = R.layout.item_easter_egg_holo_light;
         } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
             layoutRes = R.layout.item_easter_egg_cm;
         } else if (ThemeManager.IOS6.equals(themeId)) {
@@ -84,6 +86,8 @@ public View getView(int position, View convertView, ViewGroup parent) {
 
         if (ThemeManager.HOLO.equals(themeId)) {
             convertView.setBackgroundResource(R.drawable.holo_list_selector);
+        } else if (ThemeManager.HOLO_LIGHT.equals(themeId)) {
+            convertView.setBackgroundResource(R.drawable.holo_light_list_selector);
         } else if (ThemeManager.CYANOGENMOD.equals(themeId)) {
             convertView.setBackgroundResource(R.drawable.cm_list_selector);
         } else if (ThemeManager.GINGERBREAD.equals(themeId)) {
