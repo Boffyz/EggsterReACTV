@@ -58,6 +58,13 @@ public class ScreensaversActivity extends AppCompatActivity {
                 startActivity(new Intent(ScreensaversActivity.this, FlyingSettingsActivity.class));
             }
         });
+
+        findViewById(R.id.hub_flowerbox).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(ScreensaversActivity.this, FlowerBoxSettingsActivity.class));
+            }
+        });
         findViewById(R.id.hub_maze).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -72,14 +79,6 @@ public class ScreensaversActivity extends AppCompatActivity {
             }
         });
     }
-
-
-        findViewById(R.id.hub_flowerbox).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(ScreensaversActivity.this, FlowerBoxSettingsActivity.class));
-            }
-        });
 
     @Override
     public boolean onSupportNavigateUp() {
