@@ -244,24 +244,7 @@ public final class ThemeManager {
             toolbar.setOverflowIcon(overflow);
         }
 
-        // Per-theme popup menu text color (fixes 3-dot menu text black on dark Holo)
-        try {
-            if (HOLO.equals(id) || CYANOGENMOD.equals(id) || GINGERBREAD.equals(id)
-                    || IOS7_DARK.equals(id) || MATERIAL.equals(id)) {
-                toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Dark_ActionBar);
-            } else if (HOLO_LIGHT.equals(id) || IOS6.equals(id) || IOS7.equals(id)
-                    || CANDYCANE.equals(id)) {
-                toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Light);
-            } else if (MATERIAL_YOU.equals(id)) {
-                int night = context.getResources().getConfiguration().uiMode
-                    & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
-                if (night == android.content.res.Configuration.UI_MODE_NIGHT_YES) {
-                    toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Dark_ActionBar);
-                } else {
-                    toolbar.setPopupTheme(R.style.ThemeOverlay_AppCompat_Light);
-                }
-            }
-        } catch (Throwable ignored) {}
+        toolbar.setPopupTheme(getPopupTheme(context));
         if (IOS7.equals(id) || IOS7_DARK.equals(id)) {
             Drawable navIcon = toolbar.getNavigationIcon();
             if (navIcon != null) {

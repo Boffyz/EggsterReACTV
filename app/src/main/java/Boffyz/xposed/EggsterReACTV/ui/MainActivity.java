@@ -81,11 +81,11 @@ public class MainActivity extends AppCompatActivity {
         handleOldPreferences();
 
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
+        toolbar.setPopupTheme(ThemeManager.getPopupTheme(this));
         setSupportActionBar(toolbar);
 
         String themeId = ThemeManager.getThemeId(this);
         ThemeManager.styleToolbar(toolbar);
-        toolbar.setPopupTheme(ThemeManager.getPopupTheme(this));
 
         eggList = (ListView) findViewById(R.id.egg_list);
         if (ThemeManager.MATERIAL_YOU.equals(ThemeManager.getThemeId(this))) {
