@@ -157,10 +157,33 @@ public class MainActivity extends AppCompatActivity {
     private CompoundButton.OnCheckedChangeListener lineageListener;
 
     /** The LineageOS row in Extras: tap the logo to open it, flip the switch to use it as the egg. */
+
+    private CompoundButton getLineageSwitch(View footer) {
+        CompoundButton sw = (CompoundButton) footer.findViewById(R.id.extras_lineage_select);
+        String id = ThemeManager.getThemeId(this);
+        boolean ios = ThemeManager.IOS6.equals(id)
+                || ThemeManager.IOS7.equals(id)
+                || ThemeManager.IOS7_DARK.equals(id);
+        if (ios && sw != null && !(sw instanceof Boffyz.xposed.EggsterReACTV.ui.IosSwitch)) {
+            SwitchCompat old = (SwitchCompat) sw;
+            Boffyz.xposed.EggsterReACTV.ui.IosSwitch replacement =
+                    new Boffyz.xposed.EggsterReACTV.ui.IosSwitch(this);
+            replacement.setId(R.id.extras_lineage_select);
+            replacement.setLayoutParams(old.getLayoutParams());
+            replacement.setChecked(old.isChecked());
+            replacement.setEnabled(old.isEnabled());
+            ViewGroup parent = (ViewGroup) old.getParent();
+            int idx = parent.indexOfChild(old);
+            parent.removeView(old);
+            parent.addView(replacement, idx);
+            sw = replacement;
+        }
+        return sw;
+    }
+
     private void setupExtrasLineage(View footer, final EggAdapter adapter) {
 
-        final SwitchCompat lineageSwitch =
-                (SwitchCompat) footer.findViewById(R.id.extras_lineage_select);
+        final CompoundButton lineageSwitch = getLineageSwitch(footer);
 
         final View row = footer.findViewById(R.id.extras_lineage);
 

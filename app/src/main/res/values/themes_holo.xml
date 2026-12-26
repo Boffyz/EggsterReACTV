@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">        <item name="popupMenuStyle">@style/Widget.Eggster.PopupMenu.Holo</item>
+    <style name="Theme.Eggster.Holo" parent="Theme.AppCompat.NoActionBar">
+        <item name="switchStyle">@style/Widget.Eggster.Holo.Switch</item>
+        <item name="android:seekBarStyle">@style/Widget.Eggster.Holo.SeekBar</item>
+        <item name="seekBarStyle">@style/Widget.Eggster.Holo.SeekBar</item>
+        <item name="android:radioButtonStyle">@style/Widget.Eggster.Holo.RadioButton</item>
+        <item name="radioButtonStyle">@style/Widget.Eggster.Holo.RadioButton</item>
+        <item name="android:checkboxStyle">@style/Widget.Eggster.Holo.CheckBox</item>
+        <item name="checkboxStyle">@style/Widget.Eggster.Holo.CheckBox</item>
+        <item name="android:textColorSecondary">#FFBEBEBE</item>
+        <item name="android:textColorPrimary">#FFFFFFFF</item>        <item name="popupMenuStyle">@style/Widget.Eggster.PopupMenu.Holo</item>
         <item name="actionOverflowMenuStyle">@style/Widget.Eggster.PopupMenu.Holo</item>
 
         <item name="android:listSelector">@drawable/holo_list_selector</item>
@@ -20,19 +29,10 @@
         <item name="colorAccent">#FF33B5E5</item>
         <item name="colorControlNormal">#FFBEBEBE</item>
         <item name="colorControlActivated">#FF33B5E5</item>
-        <item name="android:textColorPrimary">#FFFFFFFF</item>
-        <item name="android:textColorSecondary">#FFBEBEBE</item>
         <item name="android:textColorHint">#FF808080</item>
         <item name="android:listDivider">@drawable/holo_list_divider</item>
         <item name="android:alertDialogTheme">@style/Theme.Eggster.Holo.Dialog</item>
         <item name="buttonStyle">@style/Widget.Eggster.Holo.Button</item>
-        <item name="switchStyle">@style/Widget.Eggster.Holo.Switch</item>
-        <item name="checkboxStyle">@style/Widget.Eggster.Holo.CheckBox</item>
-        <item name="radioButtonStyle">@style/Widget.Eggster.Holo.RadioButton</item>
-        <item name="seekBarStyle">@style/Widget.Eggster.Holo.SeekBar</item>
-        <item name="android:checkboxStyle">@style/Widget.Eggster.Holo.CheckBox</item>
-        <item name="android:radioButtonStyle">@style/Widget.Eggster.Holo.RadioButton</item>
-        <item name="android:seekBarStyle">@style/Widget.Eggster.Holo.SeekBar</item>
         <item name="android:statusBarColor">#FF000000</item>
         <item name="android:navigationBarColor">#FF000000</item>
     </style>
