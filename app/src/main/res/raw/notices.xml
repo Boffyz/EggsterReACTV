@@ -52,4 +52,10 @@
         <copyright>The Android Open Source Project</copyright>
         <license>Apache License 2.0</license>
     </notice>
+    <notice>
+        <name>Windows 98 3D Flower Box (original reimplementation for Eggster ReACTV)</name>
+        <url>https://github.com/Boffyz/EggsterReACTV</url>
+        <copyright>Eggster ReACTV project</copyright>
+        <license>Apache License, Version 2.0 (same as the project)</license>
+    </notice>
 </notices>

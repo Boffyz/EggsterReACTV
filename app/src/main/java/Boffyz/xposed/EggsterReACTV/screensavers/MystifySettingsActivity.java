@@ -17,73 +17,40 @@ import Boffyz.xposed.EggsterReACTV.R;
 import Boffyz.xposed.EggsterReACTV.ThemeManager;
 
 public class MystifySettingsActivity extends AppCompatActivity {
-    private static final int SPEED_MIN = 1;
-    private static final int SPEED_MAX = 15;
-    private static final int SHAPES_MIN = 1;
-    private static final int SHAPES_MAX = 1;
-    private static final int TRAIL_MIN = 5;
-    private static final int TRAIL_MAX = 10;
-
-    private android.content.res.Resources localizedResources;
-
-    @Override
-    public android.content.res.Resources getResources() {
-        if (getBaseContext() == null) return super.getResources();
-        if (localizedResources == null) {
-            localizedResources = Boffyz.xposed.EggsterReACTV.Languages.localize(super.getResources(), this);
-        }
-        return localizedResources;
-    }
+    private static final int SPEED_MIN = 1, SPEED_MAX = 20;
+    private static final int SHAPES_MIN = 1, SHAPES_MAX = 4;
+    private static final int TRAIL_MIN = 4, TRAIL_MAX = 30;
+    private static final int FPS_MIN = 10, FPS_MAX = 60;
 
     private MystifyPrefs prefs;
     private MystifyView preview;
 
-    private abstract static class SliderListener implements SeekBar.OnSeekBarChangeListener {
-        abstract void onValue(int progress);
-        @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) { onValue(progress); }
-        @Override public void onStartTrackingTouch(SeekBar seekBar) {}
-        @Override public void onStopTrackingTouch(SeekBar seekBar) {}
+    private abstract static class SL implements SeekBar.OnSeekBarChangeListener {
+        abstract void onValue(int p);
+        @Override public void onProgressChanged(SeekBar s, int p, boolean u) { onValue(p); }
+        @Override public void onStartTrackingTouch(SeekBar s) {}
+        @Override public void onStopTrackingTouch(SeekBar s) {}
     }
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    @Override protected void onCreate(Bundle b) {
         ThemeManager.apply(this);
-        super.onCreate(savedInstanceState);
+        super.onCreate(b);
         setContentView(R.layout.activity_mystify);
-        Boffyz.xposed.EggsterReACTV.ThemeManager.styleIosGroupedHeaders(getWindow().getDecorView());
-        ThemeManager.killIosRipples(getWindow().getDecorView());
-        getWindow().getDecorView().post(new Runnable() { @Override public void run() { ThemeManager.killIosRipples(getWindow().getDecorView()); } });
-        findViewById(android.R.id.content).post(new Runnable() {
-            @Override public void run() { ThemeManager.stripRipples(findViewById(android.R.id.content)); }
-        });
         prefs = new MystifyPrefs(this);
-
-        Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        ThemeManager.styleToolbar(toolbar);
+        Toolbar tb = (Toolbar) findViewById(R.id.toolbar);
+        setSupportActionBar(tb);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
             getSupportActionBar().setTitle(R.string.ss_mystify_name);
         }
-
         preview = (MystifyView) findViewById(R.id.preview);
-
         setupSliders();
         setupPalette();
         setupButtons();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (preview != null) preview.reload();
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
-    }
+    @Override protected void onResume() { super.onResume(); if (preview != null) preview.reload(); }
+    @Override public boolean onSupportNavigateUp() { finish(); return true; }
 
     private void setupSliders() {
         final TextView speedLabel = (TextView) findViewById(R.id.speed_label);
@@ -91,11 +58,10 @@ public class MystifySettingsActivity extends AppCompatActivity {
         speedSeek.setMax(SPEED_MAX - SPEED_MIN);
         speedSeek.setProgress(prefs.getSpeed() - SPEED_MIN);
         speedLabel.setText(getString(R.string.ss_mystify_speed, prefs.getSpeed()));
-        speedSeek.setOnSeekBarChangeListener(new SliderListener() {
-            @Override void onValue(int progress) {
-                int value = SPEED_MIN + progress;
-                prefs.setSpeed(value);
-                speedLabel.setText(getString(R.string.ss_mystify_speed, value));
+        speedSeek.setOnSeekBarChangeListener(new SL() {
+            @Override void onValue(int p) {
+                int v = SPEED_MIN + p; prefs.setSpeed(v);
+                speedLabel.setText(getString(R.string.ss_mystify_speed, v));
                 preview.reload();
             }
         });
@@ -105,11 +71,10 @@ public class MystifySettingsActivity extends AppCompatActivity {
         shapesSeek.setMax(SHAPES_MAX - SHAPES_MIN);
         shapesSeek.setProgress(prefs.getShapes() - SHAPES_MIN);
         shapesLabel.setText(getString(R.string.ss_mystify_shapes, prefs.getShapes()));
-        shapesSeek.setOnSeekBarChangeListener(new SliderListener() {
-            @Override void onValue(int progress) {
-                int value = SHAPES_MIN + progress;
-                prefs.setShapes(value);
-                shapesLabel.setText(getString(R.string.ss_mystify_shapes, value));
+        shapesSeek.setOnSeekBarChangeListener(new SL() {
+            @Override void onValue(int p) {
+                int v = SHAPES_MIN + p; prefs.setShapes(v);
+                shapesLabel.setText(getString(R.string.ss_mystify_shapes, v));
                 preview.reload();
             }
         });
@@ -119,14 +84,28 @@ public class MystifySettingsActivity extends AppCompatActivity {
         trailSeek.setMax(TRAIL_MAX - TRAIL_MIN);
         trailSeek.setProgress(prefs.getTrail() - TRAIL_MIN);
         trailLabel.setText(getString(R.string.ss_mystify_trail, prefs.getTrail()));
-        trailSeek.setOnSeekBarChangeListener(new SliderListener() {
-            @Override void onValue(int progress) {
-                int value = TRAIL_MIN + progress;
-                prefs.setTrail(value);
-                trailLabel.setText(getString(R.string.ss_mystify_trail, value));
+        trailSeek.setOnSeekBarChangeListener(new SL() {
+            @Override void onValue(int p) {
+                int v = TRAIL_MIN + p; prefs.setTrail(v);
+                trailLabel.setText(getString(R.string.ss_mystify_trail, v));
                 preview.reload();
             }
         });
+
+        final TextView fpsLabel = (TextView) findViewById(R.id.fps_label);
+        final SeekBar fpsSeek = (SeekBar) findViewById(R.id.fps_seek);
+        if (fpsLabel != null && fpsSeek != null) {
+            fpsSeek.setMax(FPS_MAX - FPS_MIN);
+            fpsSeek.setProgress(prefs.getFps() - FPS_MIN);
+            fpsLabel.setText(getString(R.string.ss_mystify_fps, prefs.getFps()));
+            fpsSeek.setOnSeekBarChangeListener(new SL() {
+                @Override void onValue(int p) {
+                    int v = FPS_MIN + p; prefs.setFps(v);
+                    fpsLabel.setText(getString(R.string.ss_mystify_fps, v));
+                    preview.reload();
+                }
+            });
+        }
     }
 
     private void setupPalette() {
@@ -138,11 +117,11 @@ public class MystifySettingsActivity extends AppCompatActivity {
         else if (p == 3) id = R.id.palette_rainbow;
         group.check(id);
         group.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(RadioGroup radioGroup, int checkedId) {
+            @Override public void onCheckedChanged(RadioGroup g, int c) {
                 int val = 0;
-                if (checkedId == R.id.palette_terminal) val = 1;
-                else if (checkedId == R.id.palette_fire) val = 2;
-                else if (checkedId == R.id.palette_rainbow) val = 3;
+                if (c == R.id.palette_terminal) val = 1;
+                else if (c == R.id.palette_fire) val = 2;
+                else if (c == R.id.palette_rainbow) val = 3;
                 prefs.setPalette(val);
                 preview.reload();
             }
@@ -157,9 +136,8 @@ public class MystifySettingsActivity extends AppCompatActivity {
         });
         findViewById(R.id.dream_button).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                try {
-                    startActivity(new Intent(Settings.ACTION_DREAM_SETTINGS));
-                } catch (ActivityNotFoundException e) {
+                try { startActivity(new Intent(Settings.ACTION_DREAM_SETTINGS)); }
+                catch (ActivityNotFoundException e) {
                     Toast.makeText(MystifySettingsActivity.this, R.string.ss_dream_unavailable, Toast.LENGTH_SHORT).show();
                 }
             }
