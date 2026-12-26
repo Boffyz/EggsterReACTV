@@ -58,4 +58,10 @@
         <copyright>Eggster ReACTV project</copyright>
         <license>Apache License, Version 2.0 (same as the project)</license>
     </notice>
+    <notice>
+        <name>AndroidEasterEggs (dynamic colour fallback reference)</name>
+        <url>https://github.com/hushenghao/AndroidEasterEggs</url>
+        <copyright>hushenghao</copyright>
+        <license>Apache License 2.0</license>
+    </notice>
 </notices>

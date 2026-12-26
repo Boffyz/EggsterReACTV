@@ -1,4 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Eggster.MaterialYou" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.Eggster.MaterialYou" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#FF6750A4</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorPrimaryContainer">#FFEADDFF</item>
+        <item name="colorOnPrimaryContainer">#FF21005D</item>
+        <item name="colorSecondary">#FF625B71</item>
+        <item name="colorOnSecondary">#FFFFFFFF</item>
+        <item name="colorSecondaryContainer">#FFE8DEF8</item>
+        <item name="colorOnSecondaryContainer">#FF1D192B</item>
+        <item name="colorSurface">#FFFFFBFE</item>
+        <item name="colorOnSurface">#FF1C1B1F</item>
+        <item name="colorSurfaceVariant">#FFE7E0EC</item>
+        <item name="colorOnSurfaceVariant">#FF49454F</item>
+        <item name="colorOutline">#FF79747E</item>
+        <item name="android:textColorPrimary">?attr/colorOnSurface</item>
+        <item name="android:textColorSecondary">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textColorHint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:windowBackground">?attr/colorSurface</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+
+    <style name="ThemeOverlay.Eggster.MaterialYou.Safe">
+        <item name="colorPrimary">#FF6750A4</item>
+        <item name="colorOnPrimary">#FFFFFFFF</item>
+        <item name="colorSurface">#FFFFFBFE</item>
+        <item name="colorOnSurface">#FF1C1B1F</item>
+        <item name="colorSurfaceVariant">#FFE7E0EC</item>
+        <item name="colorOnSurfaceVariant">#FF49454F</item>
+        <item name="android:windowBackground">#FFFFFBFE</item>
+    </style>
+
+    <color name="m3_fallback_surface">#FFFFFBFE</color>
+    <color name="m3_fallback_on_surface">#FF1C1B1F</color>
+    <color name="m3_fallback_surface_variant">#FFE7E0EC</color>
+    <color name="m3_fallback_on_surface_variant">#FF49454F</color>
 </resources>

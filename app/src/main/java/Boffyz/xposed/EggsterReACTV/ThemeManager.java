@@ -109,7 +109,7 @@ public final class ThemeManager {
             activity.setTheme(R.style.Theme_Eggster_CyanogenMod);
         } else if (MATERIAL_YOU.equals(id)) {
             activity.setTheme(R.style.Theme_Eggster_MaterialYou);
-            DynamicColors.applyToActivityIfAvailable(activity);
+            DynamicColorHelper.applyMaterialYou(activity);
         } else if (CANDYCANE.equals(id)) {
             activity.setTheme(R.style.AppTheme_NoActionBar_Candycane);
         } else if (IOS6.equals(id)) {
