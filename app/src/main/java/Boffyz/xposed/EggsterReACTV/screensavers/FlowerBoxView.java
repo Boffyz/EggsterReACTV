@@ -37,6 +37,12 @@ public class FlowerBoxView extends View {
     private long lastTime = 0;
     private long lastDraw = 0;
 
+    private float boxX = 0f;
+    private float boxY = 0f;
+    private float velX = 0f;
+    private float velY = 0f;
+    private boolean posInit = false;
+
     public FlowerBoxView(Context c) { this(c, null); }
     public FlowerBoxView(Context c, AttributeSet a) {
         super(c, a);
@@ -82,7 +88,30 @@ public class FlowerBoxView extends View {
 
         float focal = Math.min(w, h) * 0.44f;
         float camDist = 4.2f;
-        float ox = w / 2f, oy = h / 2f;
+        // bounce position
+        if (!posInit) {
+            boxX = w / 2f;
+            boxY = h / 2f;
+            double ang = Math.random() * Math.PI * 2.0;
+            velX = (float) Math.cos(ang);
+            velY = (float) Math.sin(ang);
+            posInit = true;
+        }
+        // velocity magnitude follows current speed slider (keeps direction)
+        float curSpeed = (40f + speed * 25f) * density;
+        float mag = (float) Math.sqrt(velX * velX + velY * velY);
+        if (mag < 0.01f) { velX = 1f; velY = 0f; mag = 1f; }
+        velX = velX / mag * curSpeed;
+        velY = velY / mag * curSpeed;
+        boxX += velX * dt;
+        boxY += velY * dt;
+        // bounce off screen edges (approx radius of bloomed cube)
+        float bounceR = Math.min(w, h) * 0.22f;
+        if (boxX - bounceR < 0) { boxX = bounceR; velX = Math.abs(velX); }
+        if (boxX + bounceR > w) { boxX = w - bounceR; velX = -Math.abs(velX); }
+        if (boxY - bounceR < 0) { boxY = bounceR; velY = Math.abs(velY); }
+        if (boxY + bounceR > h) { boxY = h - bounceR; velY = -Math.abs(velY); }
+        float ox = boxX, oy = boxY;
 
         for (int f = 0; f < 6; f++) {
             float nfx, nfy, nfz;
