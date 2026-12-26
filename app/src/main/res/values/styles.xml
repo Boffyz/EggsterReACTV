@@ -157,12 +157,7 @@
         <item name="android:track">@drawable/holo_switch_track</item>
         <item name="android:thumb">@drawable/holo_switch_thumb</item>
     </style>
-
-    <style name="Widget.Eggster.PopupMenu.Holo" parent="Widget.AppCompat.PopupMenu">
-        <item name="android:popupBackground">@drawable/holo_popup_bg</item>
-    </style>
-
-    <!-- Material You (Android 12+) -->
+<!-- Material You (Android 12+) -->
     <style name="AppTheme.NoActionBar.MaterialYou" parent="Theme.Material3.DayNight.NoActionBar" />
 
     <!-- Candy Cane -->
